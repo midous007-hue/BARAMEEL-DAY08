@@ -244,7 +244,7 @@ Deno.serve(async (req: Request) => {
     if (action === "order") {
       const orderId = String(body.order_id || "");
       const { data: order, error } = await admin.from("orders")
-        .select("id,order_no,paper_no,notebook_serial,items_qty,total_egp,total_marks,discount_egp,marks_redeemed,redeem_egp,paid_egp,change_egp,status,method,created_at,paid_at")
+        .select("id,order_no,printed_order_no,paper_no,notebook_serial,items_qty,total_egp,total_marks,discount_egp,marks_redeemed,redeem_egp,paid_egp,change_egp,status,method,created_at,paid_at")
         .eq("id", orderId).eq("cashier_id", cashierId).maybeSingle();
       if (error) throw error;
       if (!order) return json({ ok: false, code: "ORDER_NOT_FOUND" }, 404);
@@ -279,7 +279,7 @@ Deno.serve(async (req: Request) => {
   } catch (error) {
     console.error("[cashier-api] action failed", action, error);
     const code = errCode(error);
-    const status = ["SHIFT_ALREADY_ACTIVE","NOTEBOOK_ALREADY_IN_USE","NOTEBOOK_NOT_ASSIGNED","SHIFT_NOT_ACTIVE",
+    const status = ["SHIFT_ALREADY_ACTIVE","NOTEBOOK_ALREADY_IN_USE","NOTEBOOK_NOT_ASSIGNED","NOTEBOOK_FULL","NOTEBOOK_ORDER_RANGE_OVERLAP","NOTEBOOK_START_NUMBER_INVALID","SHIFT_NOT_ACTIVE",
       "ORDER_NOT_PENDING","ORDER_EXPIRED","PAYMENT_BELOW_DUE","ITEM_INVALID","ORDER_ITEMS_REQUIRED"].includes(code) ? 409 : 400;
     return json({ ok: false, code, message: code.replaceAll("_"," ") }, status);
   }

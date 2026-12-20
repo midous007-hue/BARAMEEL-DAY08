@@ -137,46 +137,58 @@
     if (params.get("expired")) notice($("loginError"), "YOUR SESSION ENDED. PLEASE LOG IN AGAIN.", "warning");
   }
 
-  // Shift start — keep this screen visible when a shift is already open.
+  // Shift start — one physical notebook per shift; the field is its first order number.
   const shiftStartForm = $("shiftStartForm");
   if (shiftStartForm) {
     bindLogout();
     const notebookRows = $("notebookRows");
-    const addNotebook = $("addNotebook");
+    const changeNotebookButton = $("addNotebook");
+    const actionLabel = $("notebookActionLabel");
     const errorEl = $("shiftStartError");
     let activeShift = null;
+    let currentFirstOrderNo = "";
 
-    function addNotebookRow(value = "") {
+    function renderFirstOrderInput(value = "") {
+      notebookRows.innerHTML = "";
       const row = document.createElement("div");
       row.className = "notebook-row";
       const input = document.createElement("input");
+      input.id = "firstOrderNumber";
       input.className = "input";
       input.type = "text";
+      input.inputMode = "numeric";
+      input.pattern = "[0-9]*";
       input.placeholder = "";
       input.autocomplete = "off";
       input.enterKeyHint = "done";
+      input.maxLength = 18;
+      input.value = value;
+      input.addEventListener("input", () => {
+        input.value = input.value.replace(/[^0-9]/g, "").slice(0, 18);
+      });
       input.addEventListener("keydown", event => {
         if (event.key === "Enter") {
           event.preventDefault();
           input.blur();
         }
       });
-      input.value = value;
-      input.maxLength = 40;
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "notebook-remove";
-      remove.textContent = "×";
-      remove.setAttribute("aria-label", "Remove notebook");
-      remove.addEventListener("click", () => {
-        if (notebookRows.children.length > 1) row.remove();
-      });
-      row.append(input, remove);
+      row.append(input);
       notebookRows.append(row);
+      return input;
     }
 
-    if (addNotebook) addNotebook.addEventListener("click", () => addNotebookRow());
-    if (notebookRows && !notebookRows.children.length) addNotebookRow();
+    const initialInput = renderFirstOrderInput();
+
+    if (changeNotebookButton) {
+      changeNotebookButton.addEventListener("click", () => {
+        if (!activeShift) return;
+        const input = $("firstOrderNumber");
+        if (!input) return;
+        input.value = "";
+        if (actionLabel) actionLabel.textContent = "ENTER THE NEW FIRST ORDER NUMBER";
+        input.focus();
+      });
+    }
 
     (async () => {
       try {
@@ -185,32 +197,30 @@
 
         if (me.shift) {
           activeShift = me.shift;
-          const startedAt = me.shift.started_at
-            ? new Date(me.shift.started_at)
-            : new Date();
+          const startedAt = me.shift.started_at ? new Date(me.shift.started_at) : new Date();
           setText("shiftStartTime", startedAt.toLocaleString("en-EG", {
-            dateStyle: "medium",
-            timeStyle: "short"
+            dateStyle: "medium", timeStyle: "short"
           }));
 
-          const assignedBooks = (me.shift.notebooks || [])
-            .map(book => String(book.notebook_serial || "").trim())
-            .filter(Boolean);
+          const currentBook =
+            (me.shift.notebooks || []).find(book => book.is_current) ||
+            (me.shift.notebooks || [])[0] ||
+            null;
+          currentFirstOrderNo = String(
+            currentBook?.notebook_serial || me.shift.current_notebook || ""
+          ).trim();
+          renderFirstOrderInput(currentFirstOrderNo);
 
-          notebookRows.innerHTML = "";
-          if (assignedBooks.length) {
-            assignedBooks.forEach(serial => addNotebookRow(serial));
-          } else {
-            addNotebookRow(me.shift.current_notebook || "");
-          }
-
+          if (changeNotebookButton) changeNotebookButton.disabled = false;
+          if (actionLabel) actionLabel.textContent = "CHANGE NOTEBOOK";
           notice(errorEl, "");
         } else {
           setText("shiftStartTime", new Date().toLocaleString("en-EG", {
-            dateStyle: "medium",
-            timeStyle: "short"
+            dateStyle: "medium", timeStyle: "short"
           }));
-          if (!notebookRows.children.length) addNotebookRow();
+          renderFirstOrderInput();
+          if (changeNotebookButton) changeNotebookButton.disabled = true;
+          if (actionLabel) actionLabel.textContent = "50 FORMS • ORIGINAL + COPY";
         }
       } catch (error) {
         notice(errorEl, friendly(error.code || error.message));
@@ -219,51 +229,25 @@
 
     shiftStartForm.addEventListener("submit", async event => {
       event.preventDefault();
-      // Typing a notebook serial and pressing Enter must never skip Shift Start.
       if (event.submitter && event.submitter.id !== "startShiftButton") return;
       if (!event.submitter && document.activeElement?.matches("#notebookRows input")) return;
       notice(errorEl, "");
-      const notebooks = [...notebookRows.querySelectorAll("input")]
-        .map(input => input.value.trim())
-        .filter(Boolean);
-      const button = $("startShiftButton");
-      button.disabled = true;
 
+      const firstOrderNo = String($("firstOrderNumber")?.value || "").trim();
+      const button = $("startShiftButton");
+      if (!/^[1-9][0-9]{0,17}$/.test(firstOrderNo) || Number(firstOrderNo) > 9223372036854775758) {
+        notice(errorEl, "ENTER A VALID FIRST ORDER NUMBER (DIGITS ONLY).");
+        $("firstOrderNumber")?.focus();
+        return;
+      }
+
+      button.disabled = true;
       try {
         if (activeShift) {
-          if (!notebooks.length) {
-            notice(errorEl, "ENTER OR KEEP AT LEAST ONE NOTEBOOK SERIAL.");
-            return;
+          if (firstOrderNo !== currentFirstOrderNo) {
+            await api("add_notebook", { serial: firstOrderNo });
           }
-
-          const assigned = new Set(
-            (activeShift.notebooks || [])
-              .map(book => String(book.notebook_serial || "").trim())
-          );
-          const newlyAdded = [];
-
-          for (const serial of notebooks) {
-            if (assigned.has(serial)) continue;
-            await api("add_notebook", { serial });
-            assigned.add(serial);
-            newlyAdded.push(serial);
-          }
-
-          const selectedNotebook =
-            newlyAdded[newlyAdded.length - 1] ||
-            notebooks[0] ||
-            activeShift.current_notebook;
-
-          if (selectedNotebook) {
-            await api("set_notebook", { serial: selectedNotebook });
-          }
-
           location.replace("./pos.html");
-          return;
-        }
-
-        if (!notebooks.length) {
-          notice(errorEl, "ENTER AT LEAST ONE NOTEBOOK SERIAL.");
           return;
         }
 
@@ -272,7 +256,6 @@
           $("openingFloat").value || "0"
         );
         if (floatValue === null) return;
-
         if (!/^\\d+(?:\\.\\d{1,2})?$/.test(floatValue.trim())) {
           notice(errorEl, "ENTER A VALID OPENING CASH AMOUNT.");
           return;
@@ -281,7 +264,7 @@
         $("openingFloat").value = floatValue.trim();
         await api("start_shift", {
           opening_float: parseNum($("openingFloat").value),
-          notebooks
+          notebooks: [firstOrderNo]
         });
         location.replace("./pos.html");
       } catch (error) {
@@ -369,8 +352,9 @@
         button.setAttribute("aria-label", item.code + " " + item.name + ", " + fmt(item.marks,0) + " Marks");
         if (qty) {
           const badge = document.createElement("span");
-          badge.className = "item-qty-badge";
+          badge.className = "item-qty-value";
           badge.textContent = qty;
+          badge.dataset.digits = String(String(qty).length);
           button.append(badge);
         }
         let holdTimer = null, didHold = false;
@@ -666,7 +650,7 @@
     const issued = loadIssued();
     if (!issued) location.replace("./pos.html");
     else {
-      setText("slipOrderNo", issued.order_no);
+      setText("slipOrderNo", issued.printed_order_no || issued.order_no);
       setText("slipPaperNo", issued.paper_no);
       setText("slipNotebook", issued.notebook_serial);
       setText("slipTotalQty", fmt(issued.items_qty,0));
