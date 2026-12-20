@@ -9,11 +9,14 @@ permalink: /cashier/shift-start.html
 </head><body class="art-page">
 <main class="art-screen shift-start-screen">
 <img class="screen-art" src="./assets/screens/02-shift-start.webp" alt="BARAMEEL SHIFT START">
+<div class="shift-notebook-caption">FIRST ORDER NUMBER</div>
 <form id="shiftStartForm">
 <strong id="cashierName" class="shift-cashier-name">—</strong>
 <strong id="shiftStartTime" class="shift-time-value">—</strong>
 <div id="notebookRows" class="shift-notebook-rows"></div>
-<button id="addNotebook" class="art-button shift-add-notebook" type="button" aria-label="Add another notebook"></button>
+<button id="addNotebook" class="art-button shift-add-notebook" type="button" aria-label="Change notebook">
+  <span id="notebookActionLabel" class="shift-notebook-action-label">50 FORMS • ORIGINAL + COPY</span>
+</button>
 <input id="openingFloat" type="hidden" value="0">
 <p id="shiftStartError" class="art-message shift-error" role="alert"></p>
 <button id="startShiftButton" class="art-button shift-submit" type="submit" aria-label="Start shift"></button>
