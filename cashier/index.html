@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0e2a3d">
+  <title>BARAMEEL CASHIER</title>
+  <link rel="stylesheet" href="./styles.css?v=1">
+  <script src="../config.js?v=20261220-cashier-1"></script>
+</head>
+<body class="cashier-body">
+  <main class="login-shell">
+    <section class="login-hero">
+      <img class="brand-logo" src="../assets/menu-families-home/barameel-neon-crown-logo.webp" alt="BARAMEEL">
+      <div class="cashier-ribbon"><span></span>CASHIER<span></span></div>
+    </section>
+    <form id="loginForm" class="login-form" autocomplete="on">
+      <label for="cashierCode">CASHIER CODE</label>
+      <div class="field">
+        <span class="field-icon" aria-hidden="true">▣</span>
+        <input id="cashierCode" name="username" type="text" inputmode="text" autocomplete="username"
+          autocapitalize="none" spellcheck="false" placeholder="Enter cashier code" required maxlength="40">
+      </div>
+      <label for="pin">PIN</label>
+      <div class="field">
+        <span class="field-icon lock" aria-hidden="true">◆</span>
+        <input id="pin" name="password" type="password" inputmode="numeric" autocomplete="current-password"
+          placeholder="Enter PIN" required minlength="4" maxlength="12">
+        <button id="togglePin" class="visibility-button" type="button" aria-label="Show PIN">◉</button>
+      </div>
+      <p id="loginError" class="form-message" role="alert" aria-live="polite"></p>
+      <button id="loginButton" class="primary-button" type="submit"><span>LOG IN</span><b aria-hidden="true">➜</b></button>
+      <p class="login-footnote">AUTHORIZED BARAMEEL STAFF ONLY</p>
+    </form>
+  </main>
+  <script src="./app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Righteous&family=Roboto+Condensed:wght@700;800;900&display=swap');
+:root{--navy:#0e2a3d;--ink:#071a20;--cream:#f7ecd8;--gold:#f5bd35;--orange:#e84a1b;--teal:#3faaa0;--line:#0e2a3d}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:'Roboto Condensed',Arial,sans-serif;color:var(--navy)}
+body.cashier-body{min-height:100vh;background:var(--cream);display:flex;justify-content:center;align-items:stretch;overflow-x:hidden}
+.login-shell,.workspace-shell{width:min(100%,560px);min-height:100vh;background:var(--cream);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.login-hero{height:43vh;min-height:250px;max-height:420px;background:var(--navy);border-radius:0 0 50% 12%/0 0 14% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px 55px;position:relative}
+.login-hero:after{content:"";height:17px;position:absolute;bottom:-1px;left:-5%;width:110%;background:linear-gradient(to bottom,var(--teal) 0 27%,var(--gold) 27% 63%,var(--orange) 63% 100%);clip-path:ellipse(72% 50% at 50% 0)}
+.brand-logo{display:block;width:min(90%,410px);max-height:190px;object-fit:contain;filter:drop-shadow(0 8px 0 rgba(0,0,0,.2))}
+.cashier-ribbon{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px;padding:8px 28px;background:var(--gold);border-radius:999px;color:var(--navy);font-family:'Righteous',sans-serif;font-size:clamp(24px,6vw,36px);font-weight:900;letter-spacing:.08em}
+.cashier-ribbon span{width:32px;height:5px;border-radius:5px;background:var(--navy)}
+.login-form{padding:clamp(36px,8vh,70px) clamp(24px,7vw,42px) 30px;display:flex;flex-direction:column;gap:12px;flex:1}
+.login-form label{font-size:clamp(21px,5vw,28px);font-weight:900;letter-spacing:.025em;margin-top:12px}
+.field{height:78px;min-height:66px;border:4px solid var(--navy);border-radius:28px;background:#fffdf7;display:flex;align-items:center;padding:0 19px;gap:15px;box-shadow:0 3px 0 rgba(14,42,61,.08)}
+.field-icon{font-size:32px;min-width:33px;text-align:center;border-right:3px solid #c9c9c4;padding-right:16px;color:var(--navy)}
+.field-icon.lock{font-size:25px}
+.field input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--navy);font:700 22px 'Roboto Condensed',Arial,sans-serif}
+.field input::placeholder{color:#777e82;opacity:1}
+.visibility-button{border:0;background:transparent;color:var(--navy);font-size:27px;padding:8px;cursor:pointer}
+.primary-button{margin-top:32px;min-height:92px;border:4px solid var(--navy);border-radius:42px;background:var(--gold);color:var(--navy);box-shadow:0 9px 0 var(--navy);display:flex;align-items:center;justify-content:center;gap:28px;font:900 clamp(36px,9vw,54px) 'Roboto Condensed',Arial,sans-serif;letter-spacing:.025em;cursor:pointer}
+.primary-button b{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold);font-size:36px}
+.primary-button:disabled{opacity:.65;cursor:wait}
+.form-message{min-height:24px;margin:0;color:#b51e17;font-size:16px;font-weight:800}
+.login-footnote{text-align:center;margin:24px 0 10px;font-weight:900;letter-spacing:.12em;color:#52616a;font-size:12px}
+.workspace-shell{padding:26px 22px 42px;gap:24px}
+.workspace-header{display:flex;align-items:center;flex-direction:column;padding:15px 10px 24px;background:var(--navy);border-radius:26px}
+.workspace-header img{width:min(76%,330px);max-height:130px;object-fit:contain}
+.workspace-header .cashier-ribbon{font-size:20px;margin-top:12px}
+.workspace-card{background:#fffaf0;border:3px solid var(--navy);border-radius:26px;padding:25px;box-shadow:0 7px 0 rgba(14,42,61,.12)}
+.eyebrow{margin:0;font-size:14px;font-weight:900;letter-spacing:.15em;color:#68747b}
+.workspace-card h1{margin:6px 0;font-family:'Righteous',sans-serif;font-size:44px;text-transform:uppercase}
+.muted{color:#64727a;font-weight:800}
+.workspace-status{display:inline-flex;align-items:center;gap:9px;margin:18px 0 12px;padding:10px 14px;border-radius:999px;background:#e6f5d4;font-weight:900}
+.status-dot{width:10px;height:10px;border-radius:50%;background:#1cae51}
+.coming-soon{margin:15px 0 24px;padding:18px;background:#e7f2f5;border:2px solid #9fc7cf;border-radius:18px;line-height:1.45}
+.coming-soon strong{font-size:19px}.coming-soon p{margin:8px 0 0;color:#354b56;font-size:17px}
+.secondary-button{width:100%;min-height:60px;border:3px solid var(--navy);border-radius:22px;background:#fffaf0;color:var(--navy);font:900 22px 'Roboto Condensed',Arial,sans-serif;cursor:pointer}
+@media(min-width:700px){body.cashier-body{padding:22px 0}.login-shell,.workspace-shell{min-height:calc(100vh - 44px);border-radius:28px;box-shadow:0 10px 38px rgba(0,0,0,.13)}}
+@media(max-height:760px){.login-hero{min-height:220px;height:34vh}.login-form{padding-top:28px}.field{height:66px}.primary-button{margin-top:16px;min-height:76px}}
