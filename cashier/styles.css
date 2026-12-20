@@ -1,3 +1,7 @@
+---
+layout: null
+permalink: /cashier/styles.css
+---
 @import url('https://fonts.googleapis.com/css2?family=Righteous&family=Roboto+Condensed:wght@700;800;900&display=swap');
 :root{--navy:#0e2a3d;--ink:#071a20;--cream:#f7ecd8;--gold:#f5bd35;--orange:#e84a1b;--teal:#3faaa0;--line:#0e2a3d}
 *{box-sizing:border-box}

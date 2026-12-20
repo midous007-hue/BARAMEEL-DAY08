@@ -1,3 +1,7 @@
+---
+layout: null
+permalink: /cashier/app.js
+---
 (() => {
   const API = String(window.BARAMEEL_API_BASE || "").replace(/\/$/, "") + "/cashier-auth";
   const PUBLIC_KEY = String(window.BARAMEEL_SUPABASE_PUBLISHABLE_KEY || "");

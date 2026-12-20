@@ -1,0 +1,3 @@
+# Explicitly retain the independent cashier application in the GitHub Pages output.
+include:
+  - cashier
