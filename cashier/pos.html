@@ -1,0 +1,120 @@
+---
+layout: null
+permalink: /cashier/pos.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b2b43"><title>BARAMEEL — CASHIER</title>
+  <link rel="stylesheet" href="./styles.css?v=cashier-v4"><script src="../config.js?v=cashier-v4"></script>
+</head>
+<body>
+  <main class="cashier-app" id="posRoot">
+    <header class="app-header">
+      <button class="round-icon light" data-logout type="button" aria-label="Log out">☰</button>
+      <div class="brand"><img src="../assets/menu-families-home/barameel-neon-crown-logo.webp" alt="BARAMEEL"></div>
+      <button class="round-icon" id="shiftEndButton" type="button" aria-label="End shift">⏻</button>
+    </header>
+    <div class="pos-meta">
+      <div><span>CASHIER</span><strong id="cashierBadge">—</strong></div>
+      <div><span>NOTEBOOK</span><strong><select id="notebookSelect" class="select small-button" style="min-height:30px;background:#fff;color:#0b2b43;padding:2px 6px;width:100%"></select></strong></div>
+      <div><span>SHIFT START</span><strong id="shiftStarted">—</strong></div>
+    </div>
+    <div class="tabbar">
+      <button id="cdTab" class="tab active" type="button">CD SYSTEM</button>
+      <button id="qrTab" class="tab" type="button">QR SCAN</button>
+    </div>
+
+    <section id="cdPanel">
+      <div class="row between" style="margin:2px 0 10px">
+        <h1 class="page-title" style="margin:0;flex:1">ITEM ENTRY</h1>
+        <button id="addNotebookQuick" class="secondary small-button" type="button">＋ NOTEBOOK</button>
+      </div>
+      <div id="itemGrid" class="family-list"></div>
+    </section>
+
+    <section id="qrPanel" class="hidden">
+      <h1 class="page-title"><span class="title-icon">▣</span> QR SCAN</h1>
+      <div class="qr-panel">
+        <div class="eyebrow" style="color:#f5dba8">SCAN CUSTOMER ORDER QR</div>
+        <div id="orderScanner" class="scanner-box"></div>
+        <div id="orderScannerFallback" class="scan-hint">CAMERA OPENS WHEN YOU ENTER THIS TAB.</div>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <label class="form-label" for="orderManual">ENTER ORDER QR CODE / ORDER ID</label>
+        <div class="row">
+          <input id="orderManual" class="input" placeholder="Paste QR value or order ID">
+          <button id="orderManualButton" class="primary small-button" type="button">LOAD</button>
+        </div>
+        <p id="qrScanMessage" class="form-message" aria-live="polite"></p>
+        <div id="qrOrderLoaded" class="hidden">
+          <div class="stat-strip">
+            <div class="stat"><span>ORDER</span><strong id="qrOrderNumber">—</strong></div>
+            <div class="stat"><span>ITEMS</span><strong id="qrOrderItems">—</strong></div>
+            <div class="stat"><span>EXPIRES</span><strong id="qrExpiry">—</strong></div>
+          </div>
+          <div id="qrOrderTotal" class="page-title" style="font-size:20px;margin-bottom:0">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pos-bottom">
+      <div class="pos-totals">
+        <div class="total-pill"><span>SUBTOTAL (MARKS)</span><strong id="totalMarks">0 MARKS</strong></div>
+        <div class="total-pill"><span>TOTAL (EGP)</span><strong id="totalEgp">EGP 0</strong></div>
+        <div class="total-pill"><span>TOTAL ITEMS</span><strong id="totalQty">0</strong></div>
+      </div>
+      <div class="redeem-line">
+        <span>★ REDEEM CUSTOMER MARKS</span>
+        <strong id="redeemValue">NO MARKS REDEEMED</strong>
+        <button id="redeemButton" class="secondary small-button" type="button">SCAN</button>
+      </div>
+      <div id="redeemSummary" class="hidden muted" style="font-size:12px;font-weight:800;margin:-3px 0 7px">Marks are deducted only after the order is issued.</div>
+      <div class="payment-row">
+        <div id="discountField" class="form-field hidden" style="margin:0">
+          <label class="form-label" for="discountEgp">DISCOUNT (EGP)</label>
+          <input id="discountEgp" class="input" type="number" min="0" step="0.01" value="0">
+        </div>
+        <div class="form-field" style="margin:0">
+          <label class="form-label" for="cashReceived">CASH RECEIVED (EGP)</label>
+          <input id="cashReceived" class="input big" type="number" min="0" step="0.01" placeholder="0.00">
+        </div>
+        <div class="form-field" style="margin:0">
+          <label class="form-label">CHANGE</label>
+          <div id="changeValue" class="input big" style="background:#e5f4d3">EGP 0</div>
+        </div>
+      </div>
+      <div class="row between" style="margin-top:6px">
+        <strong id="amountDue">EGP 0</strong>
+        <span id="paymentWarning" class="form-message" style="text-align:right"></span>
+      </div>
+      <button id="reviewOrderButton" class="success full" type="button" disabled>REVIEW ORDER　🛒</button>
+    </section>
+
+    <div id="redeemModal" class="modal-backdrop">
+      <div class="modal">
+        <div class="row between"><h2>REDEEM MARKS</h2><button id="redeemCancel" class="secondary small-button" type="button">CLOSE</button></div>
+        <p class="muted">Scan the customer BARAMEEL player QR. Marks will be deducted only when you issue this order.</p>
+        <div class="qr-panel">
+          <div id="marksScanner" class="scanner-box"></div>
+          <div id="marksScannerFallback" class="scan-hint">ALLOW CAMERA ACCESS OR ENTER THE PLAYER CODE.</div>
+        </div>
+        <div class="form-field" style="margin-top:12px">
+          <label class="form-label" for="redeemManual">PLAYER QR / CODE</label>
+          <div class="row"><input id="redeemManual" class="input" placeholder="BM-XXXXXXXX"><button id="redeemManualButton" class="primary small-button" type="button">CHECK</button></div>
+        </div>
+        <p id="redeemMessage" class="form-message"></p>
+        <div id="redeemResult" class="panel hidden">
+          <strong id="redeemCustomerName">—</strong>
+          <div class="row between"><span>CUSTOMER MARKS</span><strong id="redeemCustomerBalance">—</strong></div>
+          <div class="row between"><span>VALUE</span><strong id="redeemCustomerValue">—</strong></div>
+        </div>
+        <div class="modal-actions"><button id="redeemClear" class="secondary" type="button">REMOVE</button><button id="redeemConfirm" class="success full" type="button" disabled>USE MARKS</button></div>
+      </div>
+    </div>
+  </main>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="./app.js?v=cashier-v4"></script>
+</body>
+</html>

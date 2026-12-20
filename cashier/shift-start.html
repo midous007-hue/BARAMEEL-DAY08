@@ -1,0 +1,53 @@
+---
+layout: null
+permalink: /cashier/shift-start.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b2b43"><title>BARAMEEL — SHIFT START</title>
+  <link rel="stylesheet" href="./styles.css?v=cashier-v4"><script src="../config.js?v=cashier-v4"></script>
+</head>
+<body>
+  <main class="cashier-app">
+    <header class="app-header">
+      <button class="round-icon light" data-logout type="button" aria-label="Log out">↩</button>
+      <div class="brand"><img src="../assets/menu-families-home/barameel-neon-crown-logo.webp" alt="BARAMEEL"></div>
+      <button class="round-icon" data-logout type="button" aria-label="Log out">⇥</button>
+    </header>
+    <h1 class="page-title"><span class="title-icon">▦</span> SHIFT START</h1>
+    <section class="panel shift-card">
+      <div class="shift-identity">
+        <div class="shift-icon">♟</div>
+        <div><div class="eyebrow">CASHIER</div><strong id="cashierName">—</strong></div>
+      </div>
+      <div class="shift-identity">
+        <div class="shift-icon">◷</div>
+        <div><div class="eyebrow">SHIFT START TIME</div><strong id="shiftStartTime">—</strong></div>
+      </div>
+      <form id="shiftStartForm">
+        <div class="shift-identity">
+          <div class="shift-icon">▤</div>
+          <div style="width:100%">
+            <label class="form-label" for="openingFloat">OPENING FLOAT (START CASH) — EGP</label>
+            <input id="openingFloat" class="input big" type="number" min="0" step="0.01" value="0" required>
+          </div>
+        </div>
+        <div class="shift-identity">
+          <div class="shift-icon">▣</div>
+          <div style="width:100%">
+            <div class="form-label">NOTEBOOK SERIAL</div>
+            <div id="notebookRows"></div>
+            <button id="addNotebook" class="secondary full small-button" type="button">＋ ADD ANOTHER NOTEBOOK</button>
+          </div>
+        </div>
+        <p class="muted" style="font-weight:700;margin:5px 0 14px">Use the printed serial on each notebook. Paper numbers continue automatically when the same notebook is used again.</p>
+        <p id="shiftStartError" class="form-message" role="alert"></p>
+        <button id="startShiftButton" class="success full" type="submit">START SHIFT　➜</button>
+      </form>
+    </section>
+  </main>
+  <script src="./app.js?v=cashier-v4"></script>
+</body>
+</html>

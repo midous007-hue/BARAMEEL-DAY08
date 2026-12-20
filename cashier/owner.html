@@ -1,0 +1,77 @@
+---
+layout: null
+permalink: /cashier/owner.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2b43">
+  <title>BARAMEEL — OWNER CONSOLE</title><link rel="stylesheet" href="./styles.css?v=cashier-v4"><script src="../config.js?v=cashier-v4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="owner-shell">
+    <header class="app-header">
+      <a class="round-icon light" href="./index.html" style="display:grid;place-items:center;text-decoration:none">←</a>
+      <div class="brand"><img src="../assets/menu-families-home/barameel-neon-crown-logo.webp" alt="BARAMEEL"></div>
+      <span></span>
+    </header>
+    <h1 class="page-title">OWNER CONSOLE</h1>
+    <section id="ownerLoginPanel" class="panel owner-login">
+      <div class="panel-title">OWNER SIGN IN</div>
+      <form id="ownerLoginForm">
+        <div class="form-field"><label class="form-label" for="ownerEmailInput">OWNER EMAIL</label><input id="ownerEmailInput" class="input" type="email" autocomplete="username" required></div>
+        <div class="form-field"><label class="form-label" for="ownerPasswordInput">PASSWORD</label><input id="ownerPasswordInput" class="input" type="password" autocomplete="current-password" required></div>
+        <div class="form-field"><label class="form-label" for="ownerBootstrapCode">ONE-TIME OWNER ACTIVATION CODE</label><input id="ownerBootstrapCode" class="input" type="password" autocomplete="off" placeholder="Required only for first Owner setup"></div>
+        <p class="muted">Sign in with an existing Supabase Auth account. The one-time code is used only to claim the first Owner account, then it becomes invalid.</p>
+        <p id="ownerLoginError" class="form-message"></p>
+        <button id="ownerLoginButton" class="success full" type="submit">SIGN IN AS OWNER</button>
+      </form>
+    </section>
+    <section id="ownerPanel" class="hidden">
+      <div class="panel">
+        <div class="row between"><div><div class="eyebrow">SIGNED IN</div><strong id="ownerEmail">OWNER</strong></div><button id="ownerLogout" class="secondary small-button" type="button">LOG OUT</button></div>
+        <div class="owner-tabs" style="margin-top:14px">
+          <button class="tab active" data-owner-tab="cashiers" type="button">CASHIERS</button>
+          <button class="tab" data-owner-tab="items" type="button">ITEMS & PRICES</button>
+          <button class="tab" data-owner-tab="audit" type="button">AUDIT LOG</button>
+        </div>
+        <p id="ownerPanelError" class="form-message"></p>
+      </div>
+      <section id="ownerCashiers" class="panel" style="margin-top:12px">
+        <div class="panel-title">CASHIER ACCESS MANAGEMENT</div>
+        <h3 id="cashierFormTitle">ADD CASHIER</h3>
+        <form id="cashierForm" class="owner-inline">
+          <input id="cashierId" type="hidden">
+          <div><label class="form-label" for="cashierNameInput">NAME</label><input id="cashierNameInput" class="input" required></div>
+          <div><label class="form-label" for="cashierCodeInput">CASHIER CODE</label><input id="cashierCodeInput" class="input" required></div>
+          <div><label class="form-label" for="cashierPinInput">PIN (4–12 DIGITS)</label><input id="cashierPinInput" class="input" inputmode="numeric" minlength="4" maxlength="12"></div>
+          <div class="row" style="grid-column:1/-1"><button class="success" type="submit">SAVE CASHIER</button><button id="clearCashierForm" class="secondary" type="button">CLEAR</button></div>
+        </form>
+        <div class="table-wrap" style="margin-top:13px"><table class="owner-table"><thead><tr><th>Name</th><th>Code</th><th>Status</th><th>Actions</th></tr></thead><tbody id="cashierTableBody"></tbody></table></div>
+      </section>
+      <section id="ownerItems" class="panel hidden" style="margin-top:12px">
+        <div class="panel-title gold">ITEM CATALOGUE & PRICES</div>
+        <p class="muted">Marks are the primary price. EGP is calculated from the current setting (10 Marks = 1 EGP).</p>
+        <h3 id="itemFormTitle">ADD / UPDATE ITEM</h3>
+        <form id="itemForm" class="owner-inline">
+          <div><label class="form-label" for="itemCodeInput">CODE</label><input id="itemCodeInput" class="input" required></div>
+          <div><label class="form-label" for="itemNameInput">ENGLISH NAME</label><input id="itemNameInput" class="input" required></div>
+          <div><label class="form-label" for="itemArabicInput">ARABIC NAME</label><input id="itemArabicInput" class="input"></div>
+          <div><label class="form-label" for="itemFamilyInput">FAMILY CODE</label><input id="itemFamilyInput" class="input"></div>
+          <div><label class="form-label" for="itemFamilyNameInput">FAMILY NAME</label><input id="itemFamilyNameInput" class="input"></div>
+          <div><label class="form-label" for="itemMarksInput">PRICE (MARKS)</label><input id="itemMarksInput" class="input" type="number" min="0" step="1" required></div>
+          <div><label class="form-label" for="itemSortInput">ORDER</label><input id="itemSortInput" class="input" type="number" value="0"></div>
+          <div class="row" style="grid-column:1/-1"><button class="success" type="submit">SAVE ITEM</button><button id="clearItemForm" class="secondary" type="button">CLEAR</button></div>
+        </form>
+        <div class="table-wrap" style="margin-top:13px"><table class="owner-table"><thead><tr><th>Code</th><th>Name</th><th>Marks</th><th>EGP</th><th>Status</th><th>Actions</th></tr></thead><tbody id="itemsTableBody"></tbody></table></div>
+      </section>
+      <section id="ownerAudit" class="panel hidden" style="margin-top:12px">
+        <div class="panel-title">OWNER AUDIT LOG</div>
+        <div class="table-wrap"><table class="owner-table"><thead><tr><th>Time</th><th>Event</th><th>Details</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+      </section>
+    </section>
+  </main>
+  <script src="./app.js?v=cashier-v4"></script>
+</body>
+</html>

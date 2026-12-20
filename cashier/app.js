@@ -1,85 +1,775 @@
----
-layout: null
-permalink: /cashier/app.js
----
 (() => {
-  const API = String(window.BARAMEEL_API_BASE || "").replace(/\/$/, "") + "/cashier-auth";
+  "use strict";
+  const API_BASE = String(window.BARAMEEL_API_BASE || "").replace(/\/$/, "");
   const PUBLIC_KEY = String(window.BARAMEEL_SUPABASE_PUBLISHABLE_KEY || "");
   const SESSION_KEY = "barameel.cashier.session.v1";
+  const DRAFT_KEY = "barameel.cashier.draft.v1";
+  const ORDER_KEY = "barameel.cashier.issued-order.v1";
+  const $ = (id) => document.getElementById(id);
+  const readSession = () => { try { return sessionStorage.getItem(SESSION_KEY) || ""; } catch { return ""; } };
+  const writeSession = (value) => { try { sessionStorage.setItem(SESSION_KEY, value); } catch {} };
+  const removeSession = () => { try { sessionStorage.removeItem(SESSION_KEY); } catch {} };
+  const fmt = (n, digits = 2) => Number(n || 0).toLocaleString("en-EG", { minimumFractionDigits: 0, maximumFractionDigits: digits });
+  const money = (n) => "EGP " + fmt(n, 2);
+  const byId = (id) => $(id);
+  const setText = (id, value) => { document.querySelectorAll('[id="' + id + '"]').forEach(el => { el.textContent = value == null ? "" : String(value); }); };
+  const parseNum = (value) => Number.isFinite(Number(value)) ? Number(value) : 0;
+  const saveDraft = (data) => { try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch {} };
+  const loadDraft = () => { try { return JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null"); } catch { return null; } };
+  const saveIssued = (data) => { try { sessionStorage.setItem(ORDER_KEY, JSON.stringify(data)); } catch {} };
+  const loadIssued = () => { try { return JSON.parse(sessionStorage.getItem(ORDER_KEY) || "null"); } catch { return null; } };
+  const clearDraft = () => { try { sessionStorage.removeItem(DRAFT_KEY); } catch {} };
+  const clearIssued = () => { try { sessionStorage.removeItem(ORDER_KEY); } catch {} };
 
-  async function request(payload, token = "") {
-    const headers = { "Content-Type": "application/json", apikey: PUBLIC_KEY };
+  async function post(url, payload, token = "") {
+    const headers = { "Content-Type": "application/json", "apikey": PUBLIC_KEY };
     if (token) headers.Authorization = "Bearer " + token;
-    const response = await fetch(API, {
-      method: "POST", headers, body: JSON.stringify(payload), cache: "no-store"
-    });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok || !result.ok) {
-      const error = new Error(result.message || result.code || "REQUEST_FAILED");
-      error.code = result.code || "REQUEST_FAILED";
+    const response = await fetch(url, { method: "POST", headers, body: JSON.stringify(payload), cache: "no-store" });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || data.ok === false) {
+      const error = new Error(data.message || data.code || "REQUEST_FAILED");
+      error.code = data.code || "REQUEST_FAILED";
       error.status = response.status;
       throw error;
     }
-    return result;
+    return data;
+  }
+  async function api(action, payload = {}) {
+    const token = readSession();
+    if (!token) throw Object.assign(new Error("SESSION_REQUIRED"), { code: "SESSION_REQUIRED" });
+    return post(API_BASE + "/cashier-api", { action, ...payload }, token);
+  }
+  async function authApi(action, payload = {}, token = "") {
+    return post(API_BASE + "/cashier-auth", { action, ...payload }, token || readSession());
+  }
+  function notice(el, message, kind = "error") {
+    if (!el) return;
+    el.textContent = message || "";
+    el.style.color = kind === "success" ? "#14744f" : kind === "warning" ? "#946200" : "#bd251b";
+  }
+  function friendly(code) {
+    const map = {
+      SESSION_REQUIRED: "PLEASE LOG IN AGAIN.",
+      SESSION_INVALID: "YOUR SESSION EXPIRED. PLEASE LOG IN AGAIN.",
+      CASHIER_DISABLED: "THIS CASHIER ACCOUNT HAS BEEN DISABLED.",
+      INVALID_CREDENTIALS: "INCORRECT CASHIER CODE OR PIN.",
+      RATE_LIMITED: "TOO MANY ATTEMPTS. TRY AGAIN IN 15 MINUTES.",
+      SHIFT_ALREADY_ACTIVE: "YOU ALREADY HAVE AN OPEN SHIFT.",
+      SHIFT_NOT_ACTIVE: "START A SHIFT BEFORE CREATING AN ORDER.",
+      NOTEBOOK_REQUIRED: "ENTER AT LEAST ONE NOTEBOOK SERIAL.",
+      NOTEBOOK_ALREADY_IN_USE: "THIS NOTEBOOK IS ALREADY IN USE BY ANOTHER OPEN SHIFT.",
+      NOTEBOOK_NOT_ASSIGNED: "SELECT A NOTEBOOK ASSIGNED TO THIS SHIFT.",
+      ITEM_INVALID: "ONE OF THE ITEMS IS UNAVAILABLE. REFRESH THE SCREEN.",
+      ORDER_ITEMS_REQUIRED: "ADD AT LEAST ONE ITEM TO THE ORDER.",
+      PAYMENT_BELOW_DUE: "CASH RECEIVED IS LESS THAN THE AMOUNT DUE.",
+      ORDER_EXPIRED: "THIS CUSTOMER ORDER HAS EXPIRED. SCAN A NEW QR.",
+      ORDER_NOT_PENDING: "THIS QR ORDER IS NO LONGER PENDING.",
+      ORDER_NOT_FOUND: "ORDER NOT FOUND.",
+      CUSTOMER_QR_INVALID: "THIS IS NOT A BARAMEEL CUSTOMER QR.",
+      CUSTOMER_NOT_FOUND: "CUSTOMER CODE NOT FOUND.",
+      CUSTOMER_QR_MISMATCH: "THE MARKS QR DOES NOT MATCH THIS CUSTOMER ORDER.",
+      MARKS_RATE_NOT_CONFIGURED: "MARKS CONVERSION IS NOT CONFIGURED."
+    };
+    return map[code] || String(code || "REQUEST_FAILED").replaceAll("_", " ");
+  }
+  async function ensureSession() {
+    try {
+      const result = await api("me");
+      if (result.shift) return result;
+      return result;
+    } catch (error) {
+      removeSession();
+      location.replace("./index.html?expired=1");
+      throw error;
+    }
+  }
+  async function logout() {
+    const token = readSession();
+    try { if (token) await authApi("logout", {}, token); } catch {}
+    removeSession();
+    clearDraft();
+    clearIssued();
+    location.replace("./index.html");
+  }
+  function bindLogout() {
+    document.querySelectorAll("[data-logout]").forEach(button => button.addEventListener("click", logout));
+  }
+  function showDateTime() {
+    const el = $("shiftStartTime");
+    if (el) el.textContent = new Date().toLocaleString("en-EG", { dateStyle: "medium", timeStyle: "short" });
   }
 
-  const form = document.getElementById("loginForm");
-  if (form) {
-    const codeField = document.getElementById("cashierCode");
-    const pinField = document.getElementById("pin");
-    const button = document.getElementById("loginButton");
-    const error = document.getElementById("loginError");
-    document.getElementById("togglePin").addEventListener("click", () => {
-      const visible = pinField.type === "password";
-      pinField.type = visible ? "text" : "password";
-      document.getElementById("togglePin").setAttribute("aria-label", visible ? "Hide PIN" : "Show PIN");
+  // Login screen
+  const loginForm = $("loginForm");
+  if (loginForm) {
+    const pin = $("pin");
+    const toggle = $("togglePin");
+    if (toggle && pin) toggle.addEventListener("click", () => {
+      pin.type = pin.type === "password" ? "text" : "password";
+      toggle.textContent = pin.type === "password" ? "◉" : "◎";
     });
-    form.addEventListener("submit", async event => {
+    loginForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      error.textContent = "";
+      const button = $("loginButton");
+      const message = $("loginError");
+      notice(message, "");
       button.disabled = true;
-      button.querySelector("span").textContent = "CHECKING...";
+      const label = button.querySelector("span");
+      if (label) label.textContent = "CHECKING...";
       try {
-        const result = await request({
-          action: "login",
-          cashier_code: codeField.value.trim().toLowerCase(),
-          pin: pinField.value.trim()
-        });
-        sessionStorage.setItem(SESSION_KEY, result.session_token);
-        location.replace("./workspace.html");
-      } catch (e) {
-        error.textContent = e.code === "RATE_LIMITED"
-          ? "TOO MANY ATTEMPTS. TRY AGAIN IN 15 MINUTES."
-          : e.code === "INVALID_CREDENTIALS"
-            ? "INCORRECT CODE / PIN OR CASHIER IS DISABLED."
-            : "LOGIN COULD NOT BE COMPLETED. CHECK YOUR CONNECTION.";
-        pinField.value = "";
-        pinField.focus();
+        const result = await authApi("login", {
+          cashier_code: $("cashierCode").value.trim().toLowerCase(),
+          pin: pin.value.trim()
+        }, "");
+        writeSession(result.session_token);
+        location.replace("./shift-start.html");
+      } catch (error) {
+        notice(message, friendly(error.code || error.message));
+        pin.value = "";
+        pin.focus();
       } finally {
         button.disabled = false;
-        button.querySelector("span").textContent = "LOG IN";
+        if (label) label.textContent = "LOG IN";
       }
     });
-    codeField.focus({ preventScroll: true });
+    const params = new URLSearchParams(location.search);
+    if (params.get("expired")) notice($("loginError"), "YOUR SESSION ENDED. PLEASE LOG IN AGAIN.", "warning");
   }
 
-  const name = document.getElementById("cashierName");
-  if (name) {
-    const token = sessionStorage.getItem(SESSION_KEY);
-    if (!token) { location.replace("./index.html"); return; }
-    request({ action: "me" }, token).then(result => {
-      name.textContent = result.cashier.name;
-      document.getElementById("cashierCode").textContent = "CASHIER CODE: " + result.cashier.code.toUpperCase();
-    }).catch(() => {
-      sessionStorage.removeItem(SESSION_KEY);
-      location.replace("./index.html?expired=1");
-    });
-    document.getElementById("logoutButton").addEventListener("click", async () => {
-      const button = document.getElementById("logoutButton");
+  // Shift start
+  const shiftStartForm = $("shiftStartForm");
+  if (shiftStartForm) {
+    bindLogout();
+    (async () => {
+      try {
+        const me = await ensureSession();
+        setText("cashierName", me.cashier.name.toUpperCase());
+        setText("shiftStartTime", new Date().toLocaleString("en-EG", { dateStyle: "medium", timeStyle: "short" }));
+        if (me.shift) { location.replace("./pos.html"); return; }
+      } catch {}
+    })();
+    const notebookRows = $("notebookRows");
+    const addNotebook = $("addNotebook");
+    function addNotebookRow(value = "") {
+      const row = document.createElement("div");
+      row.className = "notebook-row";
+      const input = document.createElement("input");
+      input.className = "input";
+      input.placeholder = "Enter notebook serial";
+      input.autocomplete = "off";
+      input.value = value;
+      input.maxLength = 40;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "notebook-remove";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", "Remove notebook");
+      remove.addEventListener("click", () => { if (notebookRows.children.length > 1) row.remove(); });
+      row.append(input, remove);
+      notebookRows.append(row);
+    }
+    if (addNotebook) addNotebook.addEventListener("click", () => addNotebookRow());
+    if (notebookRows && !notebookRows.children.length) addNotebookRow();
+    shiftStartForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const errorEl = $("shiftStartError");
+      notice(errorEl, "");
+      const notebooks = [...notebookRows.querySelectorAll("input")].map(x => x.value.trim()).filter(Boolean);
+      const button = $("startShiftButton");
       button.disabled = true;
-      try { await request({ action: "logout" }, token); } catch {}
-      sessionStorage.removeItem(SESSION_KEY);
-      location.replace("./index.html");
+      try {
+        await api("start_shift", {
+          opening_float: parseNum($("openingFloat").value),
+          notebooks
+        });
+        location.replace("./pos.html");
+      } catch (error) {
+        notice(errorEl, friendly(error.code || error.message));
+      } finally { button.disabled = false; }
     });
+  }
+
+  // POS / CD system / QR scan
+  const posRoot = $("posRoot");
+  if (posRoot) {
+    bindLogout();
+    let me = null, catalog = [], rate = 10, cart = {}, activeTab = "cd", pendingOrder = null, redeemCustomer = null, scanner = null;
+    const familyOrder = ["C","F","G","K","R","V","T","M","S","D"];
+    const familyTitle = {C:"CORN DOGS",F:"FRIED STUFFED BURGERS",G:"MAGMA",K:"KIKO & CARGO",R:"WRAPS",V:"FRIES",T:"TAMTAM",M:"DESSERT",S:"SOFT SERVE",D:"DRINKS"};
+    const cashInput = $("cashReceived"), discountInput = $("discountEgp");
+    const itemGrid = $("itemGrid"), qrPanel = $("qrPanel");
+    function currentItems() {
+      if (activeTab === "qr" && pendingOrder) return pendingOrder.items || [];
+      return catalog.filter(item => Number(cart[item.code] || 0) > 0).map(item => ({
+        code: item.code, item_code: item.code, name: item.name, name_ar: item.name_ar,
+        qty: Number(cart[item.code]), unit_egp: Number(item.price_egp), unit_marks: Number(item.marks),
+        line_egp: Number(item.price_egp) * Number(cart[item.code]),
+        line_marks: Number(item.marks) * Number(cart[item.code])
+      }));
+    }
+    function totals() {
+      const lines = currentItems();
+      const qty = lines.reduce((n, x) => n + Number(x.qty || 0), 0);
+      const egp = lines.reduce((n, x) => n + Number(x.line_egp ?? Number(x.unit_egp || 0) * Number(x.qty || 0)), 0);
+      const marks = lines.reduce((n, x) => n + Number(x.line_marks ?? Number(x.unit_marks || 0) * Number(x.qty || 0)), 0);
+      const discount = activeTab === "qr" ? Math.max(0, Math.min(parseNum(discountInput?.value), egp)) : 0;
+      const redeemCap = Math.floor(Math.max(0, egp - discount) * rate);
+      const redeemMarks = redeemCustomer ? Math.min(Number(redeemCustomer.marks || 0), redeemCap) : 0;
+      const redeemEgp = Math.round((redeemMarks / rate) * 100) / 100;
+      const due = Math.max(0, egp - discount - redeemEgp);
+      const paid = Math.max(0, parseNum(cashInput?.value));
+      return { lines, qty, egp, marks, discount, redeemMarks, redeemEgp, due, paid, change: Math.max(0, paid - due) };
+    }
+    function renderTotals() {
+      const t = totals();
+      setText("totalMarks", fmt(t.marks, 2) + " MARKS");
+      setText("totalEgp", money(t.egp));
+      setText("totalQty", fmt(t.qty, 0));
+      setText("redeemValue", t.redeemMarks > 0 ? (fmt(t.redeemMarks, 0) + " MARKS = " + money(t.redeemEgp)) : "NO MARKS REDEEMED");
+      setText("amountDue", money(t.due));
+      setText("changeValue", money(t.change));
+      const redeemArea = $("redeemSummary");
+      if (redeemArea) redeemArea.classList.toggle("hidden", !redeemCustomer);
+      const paymentWarning = $("paymentWarning");
+      if (paymentWarning) paymentWarning.textContent = t.paid < t.due ? "CASH RECEIVED IS BELOW THE AMOUNT DUE." : "";
+      const reviewButton = $("reviewOrderButton");
+      if (reviewButton) reviewButton.disabled = t.qty < 1 || t.paid < t.due;
+    }
+    function renderCatalog() {
+      itemGrid.innerHTML = "";
+      const grouped = new Map();
+      for (const item of catalog) {
+        const key = item.family || String(item.code).charAt(0);
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(item);
+      }
+      const keys = [...grouped.keys()].sort((a,b) => {
+        const ai = familyOrder.indexOf(a), bi = familyOrder.indexOf(b);
+        return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
+      });
+      for (const key of keys) {
+        const section = document.createElement("section");
+        section.className = "family-row";
+        const label = document.createElement("div");
+        label.className = "family-label " + String(key).toLowerCase();
+        label.textContent = key;
+        const tiles = document.createElement("div");
+        tiles.className = "family-items";
+        for (const item of grouped.get(key)) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "item-tile" + (cart[item.code] ? " selected" : "");
+          button.setAttribute("aria-label", item.code + " " + item.name + " " + money(item.price_egp));
+          const code = document.createElement("span"); code.className = "code"; code.textContent = item.code;
+          const price = document.createElement("span"); price.className = "line-price"; price.textContent = cart[item.code] ? (fmt(cart[item.code],0) + " × " + fmt(item.marks,0) + " M") : (fmt(item.marks,0) + " M");
+          if (cart[item.code]) { const badge = document.createElement("span"); badge.className = "qty"; badge.textContent = cart[item.code]; button.append(badge); }
+          button.append(code,price);
+          let holdTimer = null, didHold = false;
+          button.addEventListener("pointerdown", () => { didHold = false; holdTimer = window.setTimeout(() => { didHold = true; delete cart[item.code]; renderCatalog(); renderTotals(); }, 650); });
+          ["pointerup","pointerleave","pointercancel"].forEach(evt => button.addEventListener(evt, () => { if (holdTimer) clearTimeout(holdTimer); }));
+          button.addEventListener("click", () => {
+            if (didHold) return;
+            cart[item.code] = Math.min(99, Number(cart[item.code] || 0) + 1);
+            renderCatalog(); renderTotals();
+          });
+          tiles.append(button);
+        }
+        section.append(label,tiles);
+        itemGrid.append(section);
+      }
+    }
+    function setTab(tab) {
+      activeTab = tab;
+      $("cdTab").classList.toggle("active", tab === "cd");
+      $("qrTab").classList.toggle("active", tab === "qr");
+      $("cdPanel").classList.toggle("hidden", tab !== "cd");
+      $("qrPanel").classList.toggle("hidden", tab !== "qr");
+      $("discountField").classList.toggle("hidden", tab !== "qr");
+      if (tab === "qr") setTimeout(() => startScanner("orderScanner", onOrderQr), 50);
+      else stopScanner();
+      renderTotals();
+    }
+    async function loadQrOrder(value) {
+      const result = await api("load_qr_order", { qr_value: value });
+      pendingOrder = result.order;
+      if (redeemCustomer && redeemCustomer.id !== pendingOrder.customer_id) redeemCustomer = null;
+      $("qrOrderLoaded").classList.remove("hidden");
+      setText("qrOrderNumber", "ORDER #" + pendingOrder.order_no);
+      setText("qrOrderItems", pendingOrder.items_qty + " ITEMS");
+      setText("qrOrderTotal", money(pendingOrder.total_egp) + "  •  " + fmt(pendingOrder.total_marks,0) + " MARKS");
+      setText("qrExpiry", "EXPIRES " + (pendingOrder.qr_expires_at ? new Date(pendingOrder.qr_expires_at).toLocaleTimeString() : "SOON"));
+      renderTotals();
+      stopScanner();
+    }
+    async function onOrderQr(value) {
+      try {
+        setText("qrScanMessage", "CHECKING CUSTOMER ORDER...");
+        await loadQrOrder(value);
+        setText("qrScanMessage", "ORDER LOADED. REVIEW THE ITEMS AND ENTER PAYMENT.");
+      } catch (error) {
+        setText("qrScanMessage", friendly(error.code || error.message));
+      }
+    }
+    function openModal(id) { $(id).classList.add("show"); }
+    function closeModal(id) { $(id).classList.remove("show"); stopScanner(); }
+    async function processMarksQr(value) {
+      try {
+        const result = await api("lookup_marks", { qr_value: value });
+        if (activeTab === "qr" && pendingOrder && result.customer.id !== pendingOrder.customer_id) {
+          throw Object.assign(new Error("CUSTOMER_QR_MISMATCH"), { code: "CUSTOMER_QR_MISMATCH" });
+        }
+        redeemCustomer = { ...result.customer, marks: result.marks, value_egp: result.value_egp };
+        setText("redeemCustomerName", result.customer.name);
+        setText("redeemCustomerBalance", fmt(result.marks,0) + " MARKS");
+        setText("redeemCustomerValue", money(result.value_egp));
+        $("redeemConfirm").disabled = result.marks <= 0;
+        $("redeemResult").classList.remove("hidden");
+        renderTotals();
+        stopScanner();
+      } catch (error) {
+        notice($("redeemMessage"), friendly(error.code || error.message));
+      }
+    }
+    async function startScanner(containerId, callback) {
+      if (!$(containerId) || scanner) return;
+      if (!window.Html5Qrcode) {
+        setText(containerId + "Fallback", "CAMERA SCANNER UNAVAILABLE — ENTER THE CODE BELOW.");
+        return;
+      }
+      try {
+        scanner = new Html5Qrcode(containerId);
+        const cameras = await Html5Qrcode.getCameras();
+        const camera = cameras.find(c => /back|rear|environment/i.test(c.label)) || cameras[0];
+        if (!camera) throw new Error("NO_CAMERA");
+        await scanner.start(camera.id, { fps: 10, qrbox: { width: 230, height: 230 }, aspectRatio: 1 }, (decoded) => {
+          stopScanner();
+          callback(decoded.trim());
+        }, () => {});
+      } catch (error) {
+        setText(containerId + "Fallback", "ALLOW CAMERA ACCESS OR ENTER THE CODE MANUALLY.");
+        stopScanner();
+      }
+    }
+    async function stopScanner() {
+      if (!scanner) return;
+      const current = scanner; scanner = null;
+      try { await current.stop(); } catch {}
+      try { await current.clear(); } catch {}
+    }
+    async function openRedeem() {
+      $("redeemMessage").textContent = "";
+      $("redeemResult").classList.add("hidden");
+      openModal("redeemModal");
+      setTimeout(() => startScanner("marksScanner", processMarksQr), 80);
+    }
+    function makeDraft() {
+      const t = totals();
+      return {
+        method: activeTab,
+        shift_id: me.shift.id,
+        notebook_serial: $("notebookSelect").value || me.shift.current_notebook,
+        items: t.lines.map(x => ({ code: x.code || x.item_code, qty: Number(x.qty) })),
+        lines: t.lines,
+        paid_egp: t.paid,
+        discount_egp: t.discount,
+        redeem_player_id: redeemCustomer?.id || null,
+        redeem_customer: redeemCustomer,
+        totals: t,
+        order_id: activeTab === "qr" ? pendingOrder?.id : null,
+        pending_order: pendingOrder
+      };
+    }
+    $("cdTab").addEventListener("click", () => setTab("cd"));
+    $("qrTab").addEventListener("click", () => setTab("qr"));
+    $("redeemButton").addEventListener("click", openRedeem);
+    $("redeemCancel").addEventListener("click", () => closeModal("redeemModal"));
+    $("redeemConfirm").addEventListener("click", () => { closeModal("redeemModal"); renderTotals(); });
+    $("redeemClear").addEventListener("click", () => { redeemCustomer = null; closeModal("redeemModal"); renderTotals(); });
+    $("redeemManualButton").addEventListener("click", () => processMarksQr($("redeemManual").value.trim()));
+    $("orderManualButton").addEventListener("click", () => onOrderQr($("orderManual").value.trim()));
+    ["input","change"].forEach(evt => {
+      cashInput.addEventListener(evt, renderTotals);
+      discountInput.addEventListener(evt, renderTotals);
+    });
+    $("reviewOrderButton").addEventListener("click", () => {
+      const draft = makeDraft();
+      if (!draft.items.length) return;
+      saveDraft(draft);
+      location.href = "./review-order.html";
+    });
+    $("addNotebookQuick").addEventListener("click", async () => {
+      const serial = prompt("NEW NOTEBOOK SERIAL");
+      if (!serial) return;
+      try { await api("add_notebook", { serial }); location.reload(); }
+      catch (error) { alert(friendly(error.code || error.message)); }
+    });
+    $("shiftEndButton").addEventListener("click", () => location.href = "./shift-end.html");
+
+    (async () => {
+      try {
+        me = await ensureSession();
+        if (!me.shift) { location.replace("./shift-start.html"); return; }
+        setText("cashierBadge", me.cashier.name.toUpperCase());
+        setText("shiftStarted", new Date(me.shift.started_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
+        const select = $("notebookSelect");
+        select.innerHTML = "";
+        for (const book of me.shift.notebooks || []) {
+          const option = document.createElement("option");
+          option.value = book.notebook_serial; option.textContent = book.notebook_serial + (book.is_current ? " • CURRENT" : "");
+          select.append(option);
+        }
+        if (me.shift.current_notebook) select.value = me.shift.current_notebook;
+        select.addEventListener("change", async () => {
+          try { await api("set_notebook", { serial: select.value }); } catch (error) { alert(friendly(error.code || error.message)); }
+        });
+        const list = await api("items");
+        catalog = list.items || []; rate = Number(list.marks_per_egp || 10);
+        const savedDraft = loadDraft();
+        if (savedDraft && savedDraft.shift_id === me.shift.id) {
+          if (savedDraft.method === "cd") {
+            cart = {};
+            (savedDraft.items || []).forEach(item => { cart[item.code] = Number(item.qty || 0); });
+          }
+          if (savedDraft.paid_egp != null && cashInput) cashInput.value = String(savedDraft.paid_egp);
+          if (savedDraft.discount_egp != null && discountInput) discountInput.value = String(savedDraft.discount_egp);
+          if (savedDraft.redeem_customer) redeemCustomer = savedDraft.redeem_customer;
+          if (savedDraft.method === "qr" && savedDraft.pending_order) pendingOrder = savedDraft.pending_order;
+        } else if (savedDraft) {
+          clearDraft();
+        }
+        renderCatalog(); renderTotals();
+        const initial = savedDraft?.method || sessionStorage.getItem("barameel.cashier.tab.v1") || "cd";
+        setTab(initial === "qr" ? "qr" : "cd");
+      } catch {}
+    })();
+  }
+
+  // Review order
+  const reviewRoot = $("reviewRoot");
+  if (reviewRoot) {
+    bindLogout();
+    const draft = loadDraft();
+    if (!draft) { location.replace("./pos.html"); }
+    else {
+      const render = () => {
+        const lines = draft.lines || [];
+        $("reviewLines").innerHTML = lines.map(line => {
+          const code = line.code || line.item_code;
+          const title = code + (line.name ? " — " + line.name : "");
+          const lineEgp = Number(line.line_egp ?? Number(line.unit_egp || 0) * Number(line.qty || 0));
+          return '<div class="order-line"><span>' + title.replaceAll("<","&lt;") + '</span><span>× ' + fmt(line.qty,0) + '</span><span>' + money(lineEgp) + '</span></div>';
+        }).join("");
+        const t = draft.totals || {};
+        setText("reviewOrderKind", draft.method === "qr" ? "QR CUSTOMER ORDER" : "CD SYSTEM ORDER");
+        setText("reviewQty", fmt(t.qty || draft.items.reduce((n,x)=>n+Number(x.qty||0),0),0));
+        setText("reviewMarks", fmt(t.marks,0) + " MARKS");
+        setText("reviewSubtotal", money(t.egp));
+        setText("reviewDiscount", money(t.discount));
+        setText("reviewRedeem", fmt(t.redeemMarks,0) + " MARKS  /  " + money(t.redeemEgp));
+        setText("reviewDue", money(t.due));
+        setText("reviewPaid", money(draft.paid_egp));
+        setText("reviewChange", money(t.change));
+        $("issueOrderButton").disabled = Number(draft.paid_egp) < Number(t.due);
+      };
+      render();
+      $("editOrderButton").addEventListener("click", () => location.href = "./pos.html");
+      $("cancelOrderButton").addEventListener("click", async () => {
+        if (!confirm("CANCEL THIS ORDER?")) return;
+        if (draft.method === "qr" && draft.order_id) {
+          try { await api("cancel_qr_order", { order_id: draft.order_id }); } catch {}
+        }
+        clearDraft(); location.replace("./pos.html");
+      });
+      $("issueOrderButton").addEventListener("click", async () => {
+        const button = $("issueOrderButton"), message = $("reviewError");
+        notice(message, "");
+        button.disabled = true; button.textContent = "ISSUING...";
+        try {
+          let result;
+          if (draft.method === "qr") {
+            result = await api("finalize_qr_order", {
+              order_id: draft.order_id,
+              notebook_serial: draft.notebook_serial,
+              paid_egp: draft.paid_egp,
+              discount_egp: draft.discount_egp,
+              redeem_player_id: draft.redeem_player_id
+            });
+          } else {
+            result = await api("create_cd_order", {
+              notebook_serial: draft.notebook_serial,
+              items: draft.items,
+              paid_egp: draft.paid_egp,
+              discount_egp: draft.discount_egp,
+              redeem_player_id: draft.redeem_player_id
+            });
+          }
+          if (!result.ok) throw Object.assign(new Error(result.code || "ORDER_ISSUE_FAILED"), { code: result.code });
+          const full = await api("order", { order_id: result.order_id });
+          saveIssued(full.order);
+          clearDraft();
+          location.replace("./order-slip.html");
+        } catch (error) {
+          notice(message, friendly(error.code || error.message));
+          button.disabled = false; button.textContent = "ISSUE ORDER";
+        }
+      });
+    }
+  }
+
+  // Order slip
+  const slipRoot = $("slipRoot");
+  if (slipRoot) {
+    bindLogout();
+    const issued = loadIssued();
+    if (!issued) location.replace("./pos.html");
+    else {
+      setText("slipOrderNo", issued.order_no);
+      setText("slipPaperNo", issued.paper_no);
+      setText("slipNotebook", issued.notebook_serial);
+      setText("slipTotalQty", fmt(issued.items_qty,0));
+      setText("slipTotalMarks", fmt(issued.total_marks,0) + " MARKS");
+      setText("slipTotalEgp", money(Number(issued.total_egp) - Number(issued.discount_egp) - Number(issued.redeem_egp)));
+      setText("slipChange", money(issued.change_egp));
+      $("slipLines").innerHTML = (issued.items || []).map(item =>
+        '<tr><td>' + String(item.item_code).replaceAll("<","&lt;") + (item.name ? ' — '+String(item.name).replaceAll("<","&lt;") : '') + '</td><td>' + fmt(item.qty,0) + '</td></tr>'
+      ).join("");
+      $("printOrderButton").addEventListener("click", () => window.print());
+      $("newOrderButton").addEventListener("click", () => {
+        clearDraft(); clearIssued(); cartCleanup(); location.replace("./pos.html");
+      });
+      $("backToPosButton").addEventListener("click", () => location.href = "./pos.html");
+    }
+  }
+
+  function cartCleanup() { try { sessionStorage.removeItem("barameel.cashier.cart.v1"); } catch {} }
+
+  // Shift end / cash reconciliation
+  const shiftEndRoot = $("shiftEndRoot");
+  if (shiftEndRoot) {
+    bindLogout();
+    let summary = null;
+    const denominations = [200,100,50,20,10,5,1];
+    function cashCount() {
+      const result = {};
+      let total = 0;
+      denominations.forEach(d => {
+        const count = Math.max(0, Math.floor(parseNum($("cash" + d)?.value)));
+        result[String(d)] = count;
+        total += d * count;
+      });
+      setText("countedCash", money(total));
+      return { counts: result, total };
+    }
+    function renderWithdrawals(rows) {
+      $("withdrawalRows").innerHTML = "";
+      for (const row of rows || []) {
+        const div = document.createElement("div"); div.className = "withdrawal-row";
+        const reason = document.createElement("input"); reason.className = "input"; reason.value = row.reason; reason.readOnly = true;
+        const amount = document.createElement("input"); amount.className = "input"; amount.value = fmt(row.amount_egp,2); amount.readOnly = true;
+        const remove = document.createElement("button"); remove.className = "delete-row"; remove.textContent = "✓"; remove.disabled = true;
+        div.append(reason,amount,remove); $("withdrawalRows").append(div);
+      }
+    }
+    async function refreshSummary() {
+      summary = await api("summary");
+      const s = summary;
+      const identity = await api("me");
+      setText("shiftCashier", identity.cashier?.name || "");
+      setText("shiftStartedAt", new Date(s.shift.started_at).toLocaleString("en-EG"));
+      setText("shiftDuration", Math.max(0,Math.round((Date.now()-new Date(s.shift.started_at).getTime())/60000)) + " MIN");
+      setText("issuedOrders", fmt(s.issued_orders,0));
+      setText("cancelledOrders", fmt(s.cancelled_orders,0));
+      setText("totalItems", fmt(s.total_items,0));
+      setText("totalMarks", fmt(s.total_marks,0));
+      setText("totalDue", money(s.total_due_egp));
+      setText("totalReceived", money(s.total_received_egp));
+      setText("totalChange", money(s.total_change_egp));
+      setText("openingFloat", money(s.opening_float_egp));
+      setText("totalWithdrawals", money(s.total_withdrawals_egp));
+      renderWithdrawals(s.withdrawals);
+      calculate();
+    }
+    function calculate() {
+      if (!summary) return;
+      const cash = cashCount();
+      const net = cash.total - Number(summary.opening_float_egp || 0) - Number(summary.total_withdrawals_egp || 0);
+      const expected = Number(summary.expected_sales_cash_egp || 0);
+      const difference = net - expected;
+      setText("netCash", money(net));
+      setText("expectedCash", money(expected));
+      setText("cashDifference", money(difference));
+      const diff = $("cashDifference");
+      if (diff) diff.style.color = Math.abs(difference) < 0.01 ? "#14744f" : "#ba251b";
+      return { cash, net, expected, difference };
+    }
+    denominations.forEach(d => $("cash" + d).addEventListener("input", () => { calculate(); $("calculatedFlag").dataset.done = "0"; }));
+    $("addWithdrawalButton").addEventListener("click", async () => {
+      const reason = $("withdrawalReason").value.trim();
+      const amount = parseNum($("withdrawalAmount").value);
+      notice($("withdrawalError"), "");
+      try {
+        await api("withdraw", { reason, amount_egp: amount });
+        $("withdrawalReason").value = ""; $("withdrawalAmount").value = "";
+        await refreshSummary();
+      } catch (error) { notice($("withdrawalError"), friendly(error.code || error.message)); }
+    });
+    $("calculateCashButton").addEventListener("click", () => {
+      const result = calculate();
+      $("calculatedFlag").dataset.done = "1";
+      notice($("cashCalcMessage"), "TOTALS CALCULATED. CHECK THE DIFFERENCE BEFORE ENDING THE SHIFT.", "success");
+      setText("cashDifference", money(result.difference));
+    });
+    $("endShiftButton").addEventListener("click", async () => {
+      const check = $("confirmCashMatch").checked;
+      const calc = calculate();
+      if (!check || $("calculatedFlag").dataset.done !== "1") {
+        notice($("shiftEndError"), "CALCULATE TOTALS AND CONFIRM THE CASH COUNT FIRST.");
+        return;
+      }
+      if (!confirm("END THIS SHIFT? YOU CANNOT ADD ORDERS AFTER CLOSING.")) return;
+      $("endShiftButton").disabled = true;
+      try {
+        await api("end_shift", {
+          cash_count: calc.cash.counts,
+          cash_counted_egp: calc.cash.total,
+          notes: "Cash difference: " + calc.difference.toFixed(2) + " EGP"
+        });
+        removeSession(); clearDraft(); clearIssued();
+        location.replace("./index.html?shift=ended");
+      } catch (error) {
+        notice($("shiftEndError"), friendly(error.code || error.message));
+        $("endShiftButton").disabled = false;
+      }
+    });
+    refreshSummary().catch(error => notice($("shiftEndError"), friendly(error.code || error.message)));
+  }
+
+  // Owner console — independent from cashier sessions.
+  const ownerLoginForm = $("ownerLoginForm");
+  if (ownerLoginForm) {
+    let supa = null, ownerToken = "", currentCashiers = [], currentItems = [];
+    const ownerFunction = API_BASE + "/cashier-owner";
+    function ownerClient() {
+      if (!window.supabase?.createClient) throw new Error("SUPABASE_CLIENT_NOT_LOADED");
+      if (!supa) supa = window.supabase.createClient(window.BARAMEEL_SUPABASE_URL, PUBLIC_KEY);
+      return supa;
+    }
+    async function ownerRequest(action, payload = {}) {
+      const response = await post(ownerFunction, { action, ...payload }, ownerToken);
+      return response;
+    }
+    function showOwnerPanel(email) {
+      $("ownerLoginPanel").classList.add("hidden");
+      $("ownerPanel").classList.remove("hidden");
+      setText("ownerEmail", email || "OWNER");
+      loadOwnerData();
+    }
+    async function signInOwner(event) {
+      event.preventDefault();
+      notice($("ownerLoginError"), "");
+      const btn = $("ownerLoginButton"); btn.disabled = true;
+      try {
+        const client = ownerClient();
+        const { data, error } = await client.auth.signInWithPassword({
+          email: $("ownerEmailInput").value.trim(),
+          password: $("ownerPasswordInput").value
+        });
+        if (error || !data.session) throw new Error("OWNER_LOGIN_FAILED");
+        ownerToken = data.session.access_token;
+        try {
+          const status = await ownerRequest("status");
+          if (!status.owner) throw new Error("OWNER_ONLY");
+          showOwnerPanel(status.email);
+        } catch (err) {
+          const code = $("ownerBootstrapCode").value.trim();
+          if (!code) throw Object.assign(new Error("OWNER_NOT_CLAIMED"), { code: "OWNER_NOT_CLAIMED" });
+          await ownerRequest("claim", { bootstrap_code: code });
+          $("ownerBootstrapCode").value = "";
+          showOwnerPanel(data.user.email);
+        }
+      } catch (error) {
+        notice($("ownerLoginError"), error.code === "OWNER_NOT_CLAIMED"
+          ? "THIS ACCOUNT IS NOT OWNER YET. ENTER THE ONE-TIME OWNER ACTIVATION CODE."
+          : "OWNER LOGIN FAILED OR THIS ACCOUNT IS NOT AUTHORIZED.");
+      } finally { btn.disabled = false; }
+    }
+    ownerLoginForm.addEventListener("submit", signInOwner);
+
+    async function loadCashiers() {
+      const r = await ownerRequest("list_cashiers"); currentCashiers = r.cashiers || [];
+      $("cashierTableBody").innerHTML = currentCashiers.map(c => '<tr><td>'+c.display_name+'</td><td>'+c.cashier_code+'</td><td>'+(c.is_active?'ACTIVE':'DISABLED')+'</td><td><button class="secondary small-button" data-edit-cashier="'+c.id+'">EDIT</button> <button class="danger small-button" data-toggle-cashier="'+c.id+'" data-active="'+(!c.is_active)+'">'+(c.is_active?'DISABLE':'ENABLE')+'</button></td></tr>').join("");
+      $("cashierTableBody").querySelectorAll("[data-edit-cashier]").forEach(button => button.addEventListener("click", () => {
+        const c = currentCashiers.find(x => x.id === button.dataset.editCashier);
+        $("cashierId").value = c.id; $("cashierNameInput").value = c.display_name;
+        $("cashierCodeInput").value = c.cashier_code; $("cashierPinInput").value = "";
+        setText("cashierFormTitle","EDIT CASHIER — LEAVE PIN BLANK TO KEEP IT");
+      }));
+      $("cashierTableBody").querySelectorAll("[data-toggle-cashier]").forEach(button => button.addEventListener("click", async () => {
+        await ownerRequest("set_cashier_active",{cashier_id:button.dataset.toggleCashier,is_active:button.dataset.active==="true"});
+        await loadCashiers();
+      }));
+    }
+    async function loadItems() {
+      const r = await ownerRequest("list_items"); currentItems = r.items || [];
+      $("itemsTableBody").innerHTML = currentItems.map(i => '<tr><td>'+i.code+'</td><td>'+i.name+'</td><td>'+fmt(i.marks,0)+'</td><td>'+money(i.price_egp)+'</td><td>'+(i.active?'ACTIVE':'INACTIVE')+'</td><td><button class="secondary small-button" data-edit-item="'+i.code+'">EDIT</button> <button class="danger small-button" data-toggle-item="'+i.code+'" data-active="'+(!i.active)+'">'+(i.active?'DISABLE':'ENABLE')+'</button></td></tr>').join("");
+      $("itemsTableBody").querySelectorAll("[data-edit-item]").forEach(button => button.addEventListener("click", () => {
+        const item = currentItems.find(x => x.code === button.dataset.editItem);
+        $("itemCodeInput").value = item.code; $("itemNameInput").value = item.name;
+        $("itemArabicInput").value = item.name_ar || ""; $("itemFamilyInput").value = item.family || "";
+        $("itemFamilyNameInput").value = item.family_name || ""; $("itemMarksInput").value = item.marks;
+        $("itemSortInput").value = item.sort_order; setText("itemFormTitle","EDIT ITEM");
+      }));
+      $("itemsTableBody").querySelectorAll("[data-toggle-item]").forEach(button => button.addEventListener("click", async () => {
+        await ownerRequest("set_item_active",{code:button.dataset.toggleItem,active:button.dataset.active==="true"});
+        await loadItems();
+      }));
+    }
+    async function loadOwnerData() {
+      try { await Promise.all([loadCashiers(),loadItems()]); }
+      catch (error) { notice($("ownerPanelError"), error.code || error.message); }
+    }
+    $("cashierForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      try {
+        await ownerRequest("save_cashier",{
+          cashier_id:$("cashierId").value||null,
+          display_name:$("cashierNameInput").value.trim(),
+          cashier_code:$("cashierCodeInput").value.trim().toLowerCase(),
+          pin:$("cashierPinInput").value.trim()||null
+        });
+        $("cashierForm").reset(); $("cashierId").value=""; setText("cashierFormTitle","ADD CASHIER");
+        await loadCashiers(); notice($("ownerPanelError"),"CASHIER SAVED.","success");
+      } catch(error) { notice($("ownerPanelError"),error.code||error.message); }
+    });
+    $("clearCashierForm").addEventListener("click",()=>{$("cashierForm").reset();$("cashierId").value="";setText("cashierFormTitle","ADD CASHIER");});
+    $("itemForm").addEventListener("submit",async event=>{
+      event.preventDefault();
+      try {
+        await ownerRequest("save_item",{
+          code:$("itemCodeInput").value.trim().toUpperCase(),name:$("itemNameInput").value.trim(),
+          name_ar:$("itemArabicInput").value.trim(),family:$("itemFamilyInput").value.trim().toUpperCase(),
+          family_name:$("itemFamilyNameInput").value.trim(),marks:parseNum($("itemMarksInput").value),
+          sort_order:parseNum($("itemSortInput").value),active:true
+        });
+        $("itemForm").reset(); setText("itemFormTitle","ADD / UPDATE ITEM");
+        await loadItems(); notice($("ownerPanelError"),"ITEM SAVED.","success");
+      } catch(error) { notice($("ownerPanelError"),error.code||error.message); }
+    });
+    $("clearItemForm").addEventListener("click",()=>{$("itemForm").reset();setText("itemFormTitle","ADD / UPDATE ITEM");});
+    $("ownerLogout").addEventListener("click",async()=>{try{await ownerClient().auth.signOut();}catch{}location.reload();});
+    document.querySelectorAll("[data-owner-tab]").forEach(button=>button.addEventListener("click",()=>{
+      const target=button.dataset.ownerTab;
+      document.querySelectorAll("[data-owner-tab]").forEach(b=>b.classList.toggle("active",b===button));
+      $("ownerCashiers").classList.toggle("hidden",target!=="cashiers");
+      $("ownerItems").classList.toggle("hidden",target!=="items");
+      $("ownerAudit").classList.toggle("hidden",target!=="audit");
+      if(target==="audit") loadAudit();
+    }));
+    async function loadAudit(){
+      try{
+        const r=await ownerRequest("list_audit");
+        $("auditRows").innerHTML=(r.events||[]).map(e=>'<tr><td>'+new Date(e.created_at).toLocaleString()+'</td><td>'+e.event_type+'</td><td>'+JSON.stringify(e.details||{})+'</td></tr>').join("");
+      }catch(error){notice($("ownerPanelError"),error.code||error.message);}
+    }
   }
 })();
