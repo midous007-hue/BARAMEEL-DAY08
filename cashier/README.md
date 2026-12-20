@@ -1,30 +1,53 @@
-# BARAMEEL Cashier Foundation
+# BARAMEEL Cashier V4
 
-This app is mounted under `/cashier/` and remains isolated from the existing BARAMEEL WORLD application.
+Standalone cashier application under `/cashier/`, deployed from the `clean-development` branch of BARAMEEL-DAY08. BARAMEEL WORLD entry points and player/game data remain separate.
 
-## Initial cashier access
+## Test access
 
-| Name | Cashier code | Temporary PIN |
+| Cashier | Code | Temporary PIN |
 |---|---|---|
-| amr | amr | 1111 |
-| tasnim | tasnim | 2222 |
+| amr | `amr` | `1111` |
+| tasnim | `tasnim` | `2222` |
 
-The names are also the initial cashier codes. The numeric values are temporary PINs. Change both later in the Owner management screen.
+Change these temporary PINs from the Owner console as soon as testing begins.
 
-## Security
+## Screens
 
-- PINs are stored as bcrypt hashes in `public.cashier_staff`, never in public browser files.
-- Login and session checks run through the `cashier-auth` Edge Function.
-- Five failed attempts for a cashier-code/device fingerprint within 15 minutes trigger a temporary block.
-- Cashier sessions use random tokens stored only as hashes and expire after 12 hours.
-- Each session check re-checks `cashier_staff.is_active`. Disabling a cashier makes their next server request fail, even if their browser still holds a previous session token.
-- Direct Data API access to the cashier tables is revoked from `anon` and `authenticated`. Edge Functions access them with the service role.
-- Owner actions run through `cashier-owner`, require a valid Supabase Auth user, and then verify that user ID against `public.cashier_owners`.
+- `/cashier/` — login.
+- `/cashier/shift-start.html` — open shift, opening float, notebook serials.
+- `/cashier/pos.html` — CD System item entry / QR order scan and Marks redemption.
+- `/cashier/review-order.html` — Review Order with Edit, Cancel Order and Issue Order.
+- `/cashier/order-slip.html` — order/paper number and print view.
+- `/cashier/shift-end.html` — sales summary, withdrawals, denomination count and reconciliation.
+- `/cashier/owner.html` — Owner-only cashier and item management.
 
-## Owner bootstrap
+## Catalogue and prices
 
-The Owner Auth identity has not been assigned yet. The project already has existing Auth users, and the correct Owner account must be identified before granting that permission. After the Owner email is confirmed, its Auth UID can be added to `public.cashier_owners`. Do not put a service-role key or an Owner PIN in GitHub Pages.
+The 24 active products from the approved price sheet are loaded in `public.items`. Marks are the primary price; EGP is derived at 10 Marks = 1 EGP. The catalogue uses M01, D01 and S01. T01 has no family assignment. Drinks (D01 / Volume) are 200 Marks / EGP 20.
 
-## Next build
+The Owner can change names, family, Marks price and active/inactive status. EGP is recalculated by the server when a Marks price is saved.
 
-This commit adds the login/session foundation only. The approved Item Entry, Review Order (the version with Cancel Order), Order Slip, Shift Start, QR Scan, and Shift End screens will be added under `cashier/` in a separate step.
+## Money and shift control
+
+- Customer Marks use the existing `players.marks` wallet. Redemption is capped by the amount due and deducted only when the order is issued; the change is recorded in `marks_transactions`.
+- Cashier orders require received cash to cover the due amount; change is calculated server-side.
+- Global order numbers use a PostgreSQL identity sequence. Notebook paper numbers increment under a row lock within each notebook. Voided/cancelled numbers are not reused.
+- Customer app QR orders are pending for 15 minutes. The `customer-orders` Edge Function is deployed; the customer-side app still needs to call it to generate order QR codes for the cashier QR tab.
+- Shift closing subtracts opening float and recorded withdrawals from denomination-counted cash, then compares net count against order cash received less change.
+
+## Owner access
+
+The first Owner signs in with an existing Supabase Auth email/password at `/cashier/owner.html` and claims Owner access with the one-time activation code shared privately. It is single-use and expires. Later Owners can only be enabled by an active Owner. Never put Supabase service-role/secret keys in browser files.
+
+## Server functions
+
+- `cashier-auth`: cashier code/PIN, 12-hour hashed sessions, rate-limited login and revocation.
+- `cashier-api`: cashier-only shifts, orders, catalogue read, customer Marks lookups, withdrawals and reconciliation.
+- `cashier-owner`: Owner bootstrap, staff/price administration and audit log.
+- `customer-orders`: authenticated player-side pending QR order creation.
+
+All cashier data tables have RLS enabled and direct `anon`/`authenticated` table access revoked. Sensitive writes run through service-role Edge Functions and database transactions.
+
+## GitHub Pages
+
+GitHub Pages uses Jekyll. Cashier HTML pages have explicit front matter/permalinks and `_config.yml` includes the `cashier` directory. Preserve these when adding routes.
