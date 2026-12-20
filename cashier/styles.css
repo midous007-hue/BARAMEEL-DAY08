@@ -3,7 +3,7 @@
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'Roboto Condensed',Arial,sans-serif;color:var(--navy)}body{background:var(--cream)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.42}.hidden{display:none!important}
 .art-page{margin:0;background:var(--cream);height:100dvh;min-height:100dvh;overflow:hidden;display:flex;justify-content:center;align-items:center}
 .art-screen{position:relative;width:min(100vw,calc(100dvh * var(--screen-ratio,.5635)),960px);aspect-ratio:var(--screen-ratio,.5635);max-height:100dvh;margin:0 auto;overflow:hidden;container-type:inline-size;isolation:isolate;flex:none}
-.login-screen{--screen-ratio:.5900735}.shift-start-screen{--screen-ratio:.563135}.item-entry-screen{--screen-ratio:.564072}.review-screen{--screen-ratio:.563473}.slip-screen{--screen-ratio:.563473}.qr-order-screen{--screen-ratio:.563473}.redeem-screen{--screen-ratio:.563473}.shift-end-screen{--screen-ratio:.564072}
+.login-screen{--screen-ratio:.590686}.shift-start-screen{--screen-ratio:.563135}.item-entry-screen{--screen-ratio:.564072}.review-screen{--screen-ratio:.563473}.slip-screen{--screen-ratio:.563473}.qr-order-screen{--screen-ratio:.563473}.redeem-screen{--screen-ratio:.563473}.shift-end-screen{--screen-ratio:.564072}
 .screen-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;user-select:none;pointer-events:none}
 .art-button{position:absolute;z-index:12;border:0;background:transparent;padding:0;color:transparent;outline-offset:-3px}.art-button:focus-visible{outline:3px solid #168fc4}
 .art-input{position:absolute;z-index:10;border:0!important;background:transparent!important;outline:0!important;box-shadow:none!important;border-radius:0!important;color:var(--navy);font:800 3.1cqw/1.1 'Roboto Condensed',Arial,sans-serif;padding:0 2cqw;min-width:0}.art-input::placeholder{color:#7c8386;opacity:1}
@@ -111,3 +111,21 @@
 .login-screen #loginForm .art-input{font-size:4.05cqw;font-weight:700;color:#0b2b43}
 .login-screen #loginForm .art-input::placeholder{color:#727a82;opacity:1;font-weight:600}
 .login-screen #loginForm #togglePin{z-index:4}
+
+/* Login artwork replacement: 964 × 1632. Inputs use native placeholders over the blank artwork fields. */
+.login-screen #loginForm::before,
+.login-screen #loginForm::after{display:none!important;content:none!important}
+.login-screen .login-code{
+ left:24%;top:50.5%;width:67%;height:9.6%;
+ font-size:4.35cqw;font-weight:700;color:#092b45;padding:0 1.6cqw
+}
+.login-screen .login-pin{
+ left:23.4%;top:66.8%;width:57%;height:9.7%;
+ font-size:4.35cqw;font-weight:700;color:#092b45;padding:0 1.6cqw
+}
+.login-screen .pin-eye{left:79.4%;top:67.4%;width:12%;height:8.8%}
+.login-screen .login-submit{left:5.2%;top:81.2%;width:89.5%;height:12.2%}
+.login-screen .login-error{left:7%;top:77.1%;width:86%;height:3.1%;font-size:2.25cqw}
+.login-screen #loginForm .art-input::placeholder{
+ color:#747b82;opacity:1;font-weight:600
+}
