@@ -155,7 +155,7 @@
       row.className = "notebook-row";
       const input = document.createElement("input");
       input.className = "input";
-      input.placeholder = "Enter notebook serial";
+      input.placeholder = "";
       input.autocomplete = "off";
       input.value = value;
       input.maxLength = 40;
@@ -269,11 +269,6 @@
         button.style.width = position[2] + "%";
         button.style.height = position[3] + "%";
         button.setAttribute("aria-label", item.code + " " + item.name + ", " + fmt(item.marks,0) + " Marks");
-        const code = document.createElement("strong");
-        code.textContent = item.code;
-        const price = document.createElement("small");
-        price.textContent = qty ? (fmt(qty,0) + " × " + fmt(item.marks,0) + " M") : (fmt(item.marks,0) + " M");
-        button.append(code,price);
         if (qty) {
           const badge = document.createElement("span");
           badge.className = "item-qty-badge";
