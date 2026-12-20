@@ -220,10 +220,22 @@ Deno.serve(async (req: Request) => {
       return json(data);
     }
 
+    if (action === "cancel_cd_order") {
+      const { data, error } = await admin.rpc("cashier_cancel_cd_order", {
+        p_cashier_id: cashierId,
+        p_shift_id: shift!.id,
+        p_items: Array.isArray(body.items) ? body.items : [],
+      });
+      if (error) throw error;
+      return json(data);
+    }
+
     if (action === "cancel_qr_order") {
       const orderId = String(body.order_id || "");
-      const { data, error } = await admin.from("orders").update({ status: "void" })
-        .eq("id", orderId).eq("cashier_id", cashierId).eq("status", "pending")
+      const { data, error } = await admin.from("orders").update({
+        status: "void", cashier_id: cashierId, shift_id: shift!.id
+      })
+        .eq("id", orderId).eq("status", "pending")
         .select("id").maybeSingle();
       if (error) throw error;
       return json({ ok: true, cancelled: !!data });
