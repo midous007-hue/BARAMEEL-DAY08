@@ -143,24 +143,49 @@
 
 /* Shift Start artwork is 941 x 1671. Inputs and values sit in the clear printed fields,
    not over the static captions/icons. */
+/* Native 941 x 1671 artwork calibration.
+   Live fields are aligned to the exact printed blank areas in 02-shift-start.webp. */
 .shift-start-screen .shift-cashier-name{
- left:42.2%;top:26.3%;width:49%;height:8.5%;
- justify-content:center;text-align:center;font-size:4.15cqw;
+ left:42.5%;top:26.2%;width:47.0%;height:8.45%;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;font-size:4.15cqw;line-height:1;font-weight:900;
 }
 .shift-start-screen .shift-time-value{
- left:57%;top:37.1%;width:35.5%;height:8.5%;
- justify-content:center;text-align:center;font-size:3.35cqw;
+ left:55.5%;top:36.75%;width:34.0%;height:8.45%;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;font-size:2.85cqw;line-height:1;font-weight:900;
+ white-space:nowrap;
 }
 .shift-start-screen .shift-notebook-rows{
- left:25.0%;top:51.0%;width:64.5%;height:5.7%;
+ position:absolute;left:25.40%;top:51.885%;width:65.25%;height:5.625%;
+ display:flex;flex-direction:column;gap:.35cqw;
+ z-index:8;overflow:visible;
 }
 .shift-start-screen .shift-notebook-rows .notebook-row{
- height:100%;margin:0;
+ position:relative;display:flex;flex:1 1 0;min-height:0;
+ width:100%;height:auto;margin:0;gap:0;
 }
 .shift-start-screen .shift-notebook-rows .input{
- font-size:3.5cqw;line-height:1.1;padding:0 2.2%;
- text-align:left;color:#092b45;
+ display:block;width:100%;height:100%;min-height:0;flex:1 1 auto;
+ box-sizing:border-box;border:.62cqw solid #0b314c;
+ border-radius:2.15cqw;
+ background:rgba(255,242,220,.98);
+ color:#092b45;
+ font-family:'Roboto Condensed',Arial,sans-serif;
+ font-size:3.35cqw;font-weight:800;line-height:1;
+ padding:0 5.55%;
+ text-align:left;outline:none;box-shadow:inset 0 1px 1px rgba(8,45,72,.08);
 }
+.shift-start-screen .shift-notebook-rows .input:focus{
+ border-color:#082d48;box-shadow:0 0 0 .28cqw rgba(8,45,72,.12),inset 0 1px 1px rgba(8,45,72,.08);
+}
+.shift-start-screen .shift-notebook-rows .notebook-remove{
+ position:absolute;right:1.4%;top:15%;width:5.5%;height:70%;
+ border:0;border-radius:50%;background:#f04a0d;color:#fff;
+ font-size:2.4cqw;font-weight:900;display:grid;place-items:center;
+ z-index:3;
+}
+.shift-start-screen .shift-notebook-rows .notebook-row:only-child .notebook-remove{display:none}
 .shift-start-screen .shift-add-notebook{
  left:7.5%;top:59.7%;width:85%;height:6.1%;
 }
@@ -172,3 +197,14 @@
  font-size:2.4cqw;line-height:1;display:flex;align-items:center;justify-content:center;
 }
 .shift-start-screen .shift-logout{left:1%;top:.5%;width:11%;height:6%}
+
+/* Smaller serial fields when more than one notebook is assigned to this shift. */
+.shift-start-screen .shift-notebook-rows:has(.notebook-row:nth-child(2)) .input{
+ font-size:2.65cqw;border-radius:1.55cqw;border-width:.5cqw;padding-left:4.2%;
+}
+.shift-start-screen .shift-notebook-rows:has(.notebook-row:nth-child(3)) .input{
+ font-size:2.2cqw;border-radius:1.2cqw;border-width:.42cqw;padding-left:3.5%;
+}
+.shift-start-screen .shift-notebook-rows:has(.notebook-row:nth-child(2)) .notebook-remove{
+ font-size:2cqw;
+}
