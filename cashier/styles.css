@@ -142,3 +142,29 @@ a{color:inherit}
 @media(max-width:760px){.cashier-app{padding:8px 10px 22px}.app-header{grid-template-columns:43px 1fr 43px;gap:8px}.round-icon{width:41px;height:41px}.brand{min-height:54px}.brand img{height:50px;width:80%}.order-review-grid,.shift-end-grid{grid-template-columns:1fr}.order-actions{grid-template-columns:1fr 1fr}.order-actions .success{grid-column:span 2;grid-row:1}.family-row{grid-template-columns:56px 1fr}.family-label{font-size:26px}.family-items{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}.item-tile{min-height:59px}.item-tile .code{font-size:18px}.pos-meta{grid-template-columns:1fr 1fr 1fr}.payment-row{grid-template-columns:1fr 1fr}.panel{padding:13px;border-radius:19px}.owner-inline{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.family-items{grid-template-columns:repeat(2,minmax(0,1fr))}.pos-totals{grid-template-columns:repeat(3,1fr)}.total-pill strong{font-size:16px}.payment-row{grid-template-columns:1fr 1fr}.order-line{grid-template-columns:1fr 45px 65px;font-size:14px}.stat strong{font-size:18px}}
 @media print{body{background:#fff}.app-header,.page-title,.slip-actions,.no-print{display:none!important}.cashier-app{max-width:none;padding:0}.order-slip{border:0;box-shadow:none;max-width:none}.slip-table th{background:#eee;color:#111}.slip-total{background:#eee;color:#111}}
+
+/* Keep the cashier screens portrait-first, matching the approved reference canvases. */
+.cashier-app{max-width:540px;padding:14px 12px 28px;margin:0 auto}
+.order-review-grid{grid-template-columns:1.12fr .88fr;gap:9px}
+.shift-end-grid{grid-template-columns:1fr 1fr;gap:8px}
+.order-review-grid .panel,.shift-end-grid .panel{padding:10px;border-radius:17px}
+.order-review-grid .panel-title,.shift-end-grid .panel-title{padding:7px 9px;font-size:clamp(13px,3vw,17px)}
+.shift-end-grid .summary-line{font-size:13px;padding:7px 0}
+.shift-end-grid .summary-line strong{font-size:13px}
+.shift-end-grid .cash-count-row{grid-template-columns:52px 1fr 1fr;gap:4px}
+.shift-end-grid .cash-count-row strong{font-size:12px}
+.shift-end-grid .cash-count-row input{min-height:32px;font-size:14px}
+.shift-end-grid .input{font-size:15px}
+@media(max-width:760px){
+ .cashier-app{max-width:540px;padding:8px 9px 24px}
+ .order-review-grid{grid-template-columns:1.12fr .88fr;gap:7px}
+ .shift-end-grid{grid-template-columns:1fr 1fr;gap:7px}
+ .order-review-grid .panel,.shift-end-grid .panel{padding:8px}
+ .order-line{grid-template-columns:1fr 42px 62px;gap:4px;font-size:12px;padding:7px}
+ .shift-end-grid .cash-count-row{grid-template-columns:46px 1fr 1fr;gap:3px}
+}
+@media(max-width:390px){
+ .cashier-app{padding-left:6px;padding-right:6px}
+ .order-review-grid{grid-template-columns:1fr}
+ .shift-end-grid{grid-template-columns:1fr}
+}
