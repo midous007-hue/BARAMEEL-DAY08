@@ -566,10 +566,11 @@
         const t = draft.totals || {};
         setText("reviewOrderKind", draft.method === "qr" ? "QR CUSTOMER ORDER" : "CD SYSTEM ORDER");
         setText("reviewQty", fmt(t.qty || draft.items.reduce((n,x)=>n+Number(x.qty||0),0),0));
-        setText("reviewMarks", fmt(Math.max(0,Number(t.marks||0)-Number(t.redeemMarks||0)),0) + " MARKS");
-        setText("reviewSubtotal", fmt(t.marks,0) + " MARKS");
+        // The artwork already prints MARKS in its labels; render numeric values only.
+        setText("reviewMarks", fmt(Math.max(0,Number(t.marks||0)-Number(t.redeemMarks||0)),0));
+        setText("reviewSubtotal", fmt(t.marks,0));
         setText("reviewDiscount", money(t.discount));
-        setText("reviewRedeem", fmt(t.redeemMarks,0) + " MARKS");
+        setText("reviewRedeem", fmt(t.redeemMarks,0));
         updateReviewPayment();
       };
       const updateReviewPayment = () => {
@@ -579,9 +580,10 @@
         const change = Math.max(0, paid - due);
         draft.paid_egp = paid;
         t.due = due; t.paid = paid; t.change = change; draft.totals = t;
-        setText("reviewDue", money(due));
-        setText("reviewPaid", money(paid));
-        setText("reviewChange", money(change));
+        // EGP is already printed in the artwork beside these live values.
+        setText("reviewDue", fmt(due,2));
+        setText("reviewPaid", fmt(paid,2));
+        setText("reviewChange", fmt(change,2));
         $("issueOrderButton").disabled = paid < due;
       };
       if (paidInput) paidInput.addEventListener("input", () => {
@@ -589,6 +591,74 @@
         saveDraft(draft);
       });
       render();
+
+      // Fetch the next printed order number and paper index from the active notebook.
+      let paperSequence = null;
+      const showPaperSequence = (orderNo, paperNo) => {
+        paperSequence = { order_no: Number(orderNo), paper_no: Number(paperNo) };
+        setText("reviewOrderNo", fmt(paperSequence.order_no,0));
+        setText("reviewPaperNo", String(paperSequence.paper_no).padStart(2,"0") + "/50");
+      };
+      (async () => {
+        try {
+          const identity = await ensureSession();
+          if (!identity.shift) {
+            location.replace("./shift-start.html");
+            return;
+          }
+          const books = identity.shift.notebooks || [];
+          const wantedSerial = String(draft.notebook_serial || identity.shift.current_notebook || "");
+          const book = books.find(x => x.notebook_serial === wantedSerial && x.is_current)
+            || books.find(x => x.is_current)
+            || books.find(x => x.notebook_serial === wantedSerial)
+            || books[0];
+          const bookMeta = book?.notebooks
+            ? (Array.isArray(book.notebooks) ? book.notebooks[0] : book.notebooks)
+            : null;
+          const firstOrderNo = Number(bookMeta?.serial || book?.notebook_serial || wantedSerial);
+          const paperNo = Number(bookMeta?.next_paper_no || identity.shift.current_paper_no || 1);
+          if (firstOrderNo > 0 && paperNo >= 1 && paperNo <= 50) {
+            draft.notebook_serial = String(book?.notebook_serial || wantedSerial);
+            showPaperSequence(firstOrderNo + paperNo - 1, paperNo);
+          } else {
+            paperSequence = null;
+            setText("reviewOrderNo", "—");
+            setText("reviewPaperNo", "FULL");
+          }
+        } catch (error) {
+          notice($("reviewError"), friendly(error.code || error.message));
+        }
+      })();
+
+      const skipPaperButton = $("skipPaperButton");
+      if (skipPaperButton) skipPaperButton.addEventListener("click", async () => {
+        if (!paperSequence || skipPaperButton.disabled) return;
+        const skippedOrderNo = paperSequence.order_no;
+        const skippedPaperNo = paperSequence.paper_no;
+        if (!confirm("Skip damaged paper form " + skippedPaperNo + " (printed order " + skippedOrderNo + ")? This number will not be reused.")) return;
+        skipPaperButton.disabled = true;
+        notice($("reviewError"), "");
+        try {
+          const result = await api("skip_paper_form", {
+            notebook_serial: draft.notebook_serial,
+            reason: "DAMAGED_FORM"
+          });
+          if (result.next_order_no != null && result.next_paper_no <= 50) {
+            showPaperSequence(result.next_order_no, result.next_paper_no);
+            notice($("reviewError"), "FORM " + skippedPaperNo + " SKIPPED. NEXT ORDER: " + result.next_order_no + ".", "success");
+          } else {
+            paperSequence = null;
+            setText("reviewOrderNo", "—");
+            setText("reviewPaperNo", "FULL");
+            skipPaperButton.disabled = true;
+            notice($("reviewError"), "THE NOTEBOOK IS FULL. CHANGE TO A NEW NOTEBOOK.", "warning");
+          }
+        } catch (error) {
+          notice($("reviewError"), friendly(error.code || error.message));
+          skipPaperButton.disabled = false;
+        }
+      });
+
       $("editOrderButton").addEventListener("click", () => location.href = "./pos.html");
       $("cancelOrderButton").addEventListener("click", async () => {
         if (!confirm("CANCEL THIS ORDER?")) return;
@@ -654,7 +724,7 @@
       setText("slipPaperNo", issued.paper_no);
       setText("slipNotebook", issued.notebook_serial);
       setText("slipTotalQty", fmt(issued.items_qty,0));
-      setText("slipTotalMarks", fmt(issued.total_marks,0) + " MARKS");
+      setText("slipTotalMarks", fmt(issued.total_marks,0));
       setText("slipTotalEgp", money(Number(issued.total_egp) - Number(issued.discount_egp) - Number(issued.redeem_egp)));
       setText("slipChange", money(issued.change_egp));
       $("slipLines").innerHTML = (issued.items || []).map(item =>

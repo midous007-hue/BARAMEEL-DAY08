@@ -45,12 +45,25 @@ async function currentShift(admin: ReturnType<typeof adminClient>, cashierId: st
     .select("notebook_serial,is_current,notebooks(serial,next_paper_no)")
     .eq("shift_id", data.id).is("released_at", null).order("assigned_at", { ascending: true });
   if (booksError) throw booksError;
-  return { ...data, notebooks: books || [], current_notebook: (books || []).find((b: any) => b.is_current)?.notebook_serial || (books || [])[0]?.notebook_serial || null };
+  const currentBook = (books || []).find((b: any) => b.is_current) || (books || [])[0] || null;
+  const bookData = currentBook?.notebooks
+    ? (Array.isArray(currentBook.notebooks) ? currentBook.notebooks[0] : currentBook.notebooks)
+    : null;
+  const currentNotebook = currentBook?.notebook_serial || null;
+  const firstOrderNo = Number(bookData?.serial || currentNotebook || 0);
+  const currentPaperNo = Number(bookData?.next_paper_no || 1);
+  return {
+    ...data,
+    notebooks: books || [],
+    current_notebook: currentNotebook,
+    current_paper_no: currentPaperNo,
+    current_order_no: firstOrderNo ? firstOrderNo + currentPaperNo - 1 : null
+  };
 }
 async function shiftSummary(admin: ReturnType<typeof adminClient>, shiftId: string, cashierId: string) {
   const [{ data: shift, error: se }, { data: orders, error: oe }, { data: withdrawals, error: we }] = await Promise.all([
     admin.from("shifts").select("id,started_at,ended_at,opening_float,cash_counted_egp,cash_count").eq("id", shiftId).eq("cashier_id", cashierId).single(),
-    admin.from("orders").select("id,order_no,status,items_qty,total_egp,total_marks,discount_egp,marks_redeemed,redeem_egp,paid_egp,change_egp,created_at,paid_at").eq("shift_id", shiftId).order("created_at"),
+    admin.from("orders").select("id,order_no,printed_order_no,paper_no,notebook_serial,status,items_qty,total_egp,total_marks,discount_egp,marks_redeemed,redeem_egp,paid_egp,change_egp,created_at,paid_at").eq("shift_id", shiftId).order("created_at"),
     admin.from("cashier_withdrawals").select("id,reason,amount_egp,created_at").eq("shift_id", shiftId).order("created_at"),
   ]);
   if (se) throw se; if (oe) throw oe; if (we) throw we;
@@ -138,6 +151,17 @@ Deno.serve(async (req: Request) => {
     if (action === "set_notebook") {
       const { data, error } = await admin.rpc("cashier_set_current_notebook", {
         p_cashier_id: cashierId, p_shift_id: shift!.id, p_notebook_serial: String(body.serial || ""),
+      });
+      if (error) throw error;
+      return json(data);
+    }
+
+    if (action === "skip_paper_form") {
+      const { data, error } = await admin.rpc("cashier_skip_notebook_form", {
+        p_cashier_id: cashierId,
+        p_shift_id: shift!.id,
+        p_notebook_serial: String(body.notebook_serial || shift!.current_notebook || ""),
+        p_reason: String(body.reason || "DAMAGED_FORM"),
       });
       if (error) throw error;
       return json(data);
