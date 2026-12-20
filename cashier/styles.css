@@ -45,3 +45,54 @@
  .item-entry-hotspot strong,.item-entry-hotspot small{display:none!important}
  .item-qty-badge{right:1%;top:0;width:18%;font-size:3cqw}
 }
+
+/* Review Order: align every live value to the printed field, never add duplicate labels. */
+.review-lines{
+ left:2.4%;top:25.5%;width:49.3%;height:41.7%;
+ display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+}
+.review-lines .order-line{
+ flex:0 0 12.1%;height:12.1%;min-height:12.1%;
+ display:grid;grid-template-columns:69% 29%;gap:2%;
+ align-items:center;padding:0 3.2%;
+ border:0;background:transparent;color:var(--navy);
+ font-size:3.15cqw;font-weight:900;line-height:1;
+}
+.review-lines .order-line span:first-child{
+ text-align:left;white-space:nowrap;overflow:hidden;text-overflow:clip;
+}
+.review-lines .order-line span:last-child{
+ text-align:center;font-size:3.05cqw;font-weight:900;
+}
+.review-items-value,.review-subtotal-value,.review-redeem-value,.review-total-marks-value{
+ left:82.1%;width:14.1%;height:3.5%;
+ justify-content:center;text-align:center;
+ font-size:2.9cqw;line-height:1;font-weight:900;
+}
+.review-items-value{top:26.45%}
+.review-subtotal-value{top:31.05%}
+.review-redeem-value{top:35.95%}
+.review-total-marks-value{top:41.25%;color:#fff}
+.review-due-value{
+ left:61.5%;top:68.9%;width:31.5%;height:4.0%;
+ justify-content:flex-end;padding-right:1.2%;
+ font-size:3.2cqw;font-weight:900;
+}
+.review-cash-input{
+ left:54.7%;top:74.2%;width:30.4%;height:4.15%;
+ padding:0 1.4cqw;font-size:3.3cqw;font-weight:900;
+}
+.review-cash-confirm{left:86.5%;top:73.9%;width:10.5%;height:4.8%}
+.review-change-value{
+ left:61.5%;top:79.2%;width:31.5%;height:4.1%;
+ justify-content:flex-end;padding-right:1.2%;
+ font-size:3.2cqw;font-weight:900;
+}
+.review-error{left:8%;top:87.4%;width:84%;height:2.2%;font-size:2.25cqw}
+@media(max-width:600px){
+ .review-lines .order-line{font-size:3.3cqw}
+ .review-lines .order-line span:last-child{font-size:3.2cqw}
+ .review-items-value,.review-subtotal-value,.review-redeem-value,.review-total-marks-value{font-size:3.0cqw}
+ .review-due-value,.review-change-value{font-size:3.2cqw}
+ .review-cash-input{font-size:3.4cqw}
+}

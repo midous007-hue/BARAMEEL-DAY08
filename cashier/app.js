@@ -478,10 +478,8 @@
       const render = () => {
         const lines = draft.lines || [];
         $("reviewLines").innerHTML = lines.map(line => {
-          const code = line.code || line.item_code;
-          const title = code + (line.name ? " — " + line.name : "");
-          const lineEgp = Number(line.line_egp ?? Number(line.unit_egp || 0) * Number(line.qty || 0));
-          return '<div class="order-line"><span>' + title.replaceAll("<","&lt;") + '</span><span>× ' + fmt(line.qty,0) + '</span><span>' + money(lineEgp) + '</span></div>';
+          const code = String(line.code || line.item_code || "").replaceAll("<","&lt;");
+          return '<div class="order-line"><span>' + code + '</span><span>× ' + fmt(line.qty,0) + '</span></div>';
         }).join("");
         const t = draft.totals || {};
         setText("reviewOrderKind", draft.method === "qr" ? "QR CUSTOMER ORDER" : "CD SYSTEM ORDER");
