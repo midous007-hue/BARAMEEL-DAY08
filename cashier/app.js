@@ -123,7 +123,7 @@
         }, "");
         writeSession(result.session_token);
         // Always show Shift Start after login. Cache-bust the route to avoid stale redirects.
-        location.assign("./shift-start.html?from=login&screen=shift-start-v11&t=" + Date.now());
+        location.assign("./shift-start.html?from=login&screen=shift-start-v12&t=" + Date.now());
       } catch (error) {
         notice(message, friendly(error.code || error.message));
         pin.value = "";
@@ -151,8 +151,16 @@
       row.className = "notebook-row";
       const input = document.createElement("input");
       input.className = "input";
+      input.type = "text";
       input.placeholder = "";
       input.autocomplete = "off";
+      input.enterKeyHint = "done";
+      input.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          input.blur();
+        }
+      });
       input.value = value;
       input.maxLength = 40;
       const remove = document.createElement("button");
@@ -211,6 +219,9 @@
 
     shiftStartForm.addEventListener("submit", async event => {
       event.preventDefault();
+      // Typing a notebook serial and pressing Enter must never skip Shift Start.
+      if (event.submitter && event.submitter.id !== "startShiftButton") return;
+      if (!event.submitter && document.activeElement?.matches("#notebookRows input")) return;
       notice(errorEl, "");
       const notebooks = [...notebookRows.querySelectorAll("input")]
         .map(input => input.value.trim())
