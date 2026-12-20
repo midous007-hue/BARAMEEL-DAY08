@@ -292,18 +292,28 @@
 .item-entry-hotspot,.item-entry-hotspot.selected{
  background:transparent!important;box-shadow:none!important;border:0!important;
 }
+/* High-contrast selected quantity badge: centered in the right-hand quantity cell. */
 .item-qty-value{
- position:absolute;left:49%;top:0;width:49%;height:100%;
+ position:absolute;left:61%;top:13%;width:32%;height:74%;
  display:flex;align-items:center;justify-content:center;
- border:0;background:transparent;color:#092b45;
+ box-sizing:border-box;
+ border:.34cqw solid #a80f16;
+ border-radius:1.45cqw;
+ background:#e72b1e;
+ color:#fff;
  font-family:'Roboto Condensed',Arial,sans-serif;
- font-size:3.85cqw;font-weight:900;line-height:1;
+ font-size:3.35cqw;font-weight:900;line-height:1;
+ text-shadow:0 .12cqw 0 rgba(80,0,0,.25);
+ box-shadow:
+   0 .22cqw 0 #8f1015,
+   inset 0 0 0 .18cqw rgba(255,245,220,.72),
+   0 .25cqw .5cqw rgba(8,35,54,.2);
  pointer-events:none;
 }
-.item-qty-value[data-digits="2"]{font-size:3.25cqw}
+.item-qty-value[data-digits="2"]{font-size:2.9cqw}
 @media(max-width:600px){
  .shift-start-screen .shift-notebook-caption{font-size:3.05cqw}
  .shift-notebook-action-label{font-size:2.55cqw}
- .item-qty-value{font-size:3.85cqw}
- .item-qty-value[data-digits="2"]{font-size:3.25cqw}
+ .item-qty-value{font-size:3.35cqw}
+ .item-qty-value[data-digits="2"]{font-size:2.9cqw}
 }
