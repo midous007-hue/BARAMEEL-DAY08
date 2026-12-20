@@ -71,23 +71,9 @@ permalink: /cashier/pos.html
         <button id="redeemButton" class="secondary small-button" type="button">SCAN</button>
       </div>
       <div id="redeemSummary" class="hidden muted" style="font-size:12px;font-weight:800;margin:-3px 0 7px">Marks are deducted only after the order is issued.</div>
-      <div class="payment-row">
-        <div id="discountField" class="form-field hidden" style="margin:0">
-          <label class="form-label" for="discountEgp">DISCOUNT (EGP)</label>
-          <input id="discountEgp" class="input" type="number" min="0" step="0.01" value="0">
-        </div>
-        <div class="form-field" style="margin:0">
-          <label class="form-label" for="cashReceived">CASH RECEIVED (EGP)</label>
-          <input id="cashReceived" class="input big" type="number" min="0" step="0.01" placeholder="0.00">
-        </div>
-        <div class="form-field" style="margin:0">
-          <label class="form-label">CHANGE</label>
-          <div id="changeValue" class="input big" style="background:#e5f4d3">EGP 0</div>
-        </div>
-      </div>
       <div class="row between" style="margin-top:6px">
+        <span class="muted" style="font-weight:800">MARKS ARE SUBTRACTED ONLY AFTER ISSUE ORDER.</span>
         <strong id="amountDue">EGP 0</strong>
-        <span id="paymentWarning" class="form-message" style="text-align:right"></span>
       </div>
       <button id="reviewOrderButton" class="success full" type="button" disabled>REVIEW ORDER　🛒</button>
     </section>

@@ -284,7 +284,6 @@
       $("qrTab").classList.toggle("active", tab === "qr");
       $("cdPanel").classList.toggle("hidden", tab !== "cd");
       $("qrPanel").classList.toggle("hidden", tab !== "qr");
-      $("discountField").classList.toggle("hidden", tab !== "qr");
       if (tab === "qr") setTimeout(() => startScanner("orderScanner", onOrderQr), 50);
       else stopScanner();
       renderTotals();
@@ -364,13 +363,15 @@
     }
     function makeDraft() {
       const t = totals();
+      const previousDraft = loadDraft();
+      const retainedPaid = cashInput ? t.paid : Number(previousDraft?.paid_egp || 0);
       return {
         method: activeTab,
         shift_id: me.shift.id,
         notebook_serial: $("notebookSelect").value || me.shift.current_notebook,
         items: t.lines.map(x => ({ code: x.code || x.item_code, qty: Number(x.qty) })),
         lines: t.lines,
-        paid_egp: t.paid,
+        paid_egp: retainedPaid,
         discount_egp: t.discount,
         redeem_player_id: redeemCustomer?.id || null,
         redeem_customer: redeemCustomer,
@@ -388,8 +389,8 @@
     $("redeemManualButton").addEventListener("click", () => processMarksQr($("redeemManual").value.trim()));
     $("orderManualButton").addEventListener("click", () => onOrderQr($("orderManual").value.trim()));
     ["input","change"].forEach(evt => {
-      cashInput.addEventListener(evt, renderTotals);
-      discountInput.addEventListener(evt, renderTotals);
+      if (cashInput) cashInput.addEventListener(evt, renderTotals);
+      if (discountInput) discountInput.addEventListener(evt, renderTotals);
     });
     $("reviewOrderButton").addEventListener("click", () => {
       const draft = makeDraft();
@@ -451,6 +452,8 @@
     const draft = loadDraft();
     if (!draft) { location.replace("./pos.html"); }
     else {
+      const paidInput = $("reviewCashReceived");
+      if (paidInput) paidInput.value = String(draft.paid_egp || "");
       const render = () => {
         const lines = draft.lines || [];
         $("reviewLines").innerHTML = lines.map(line => {
@@ -466,11 +469,24 @@
         setText("reviewSubtotal", money(t.egp));
         setText("reviewDiscount", money(t.discount));
         setText("reviewRedeem", fmt(t.redeemMarks,0) + " MARKS  /  " + money(t.redeemEgp));
-        setText("reviewDue", money(t.due));
-        setText("reviewPaid", money(draft.paid_egp));
-        setText("reviewChange", money(t.change));
-        $("issueOrderButton").disabled = Number(draft.paid_egp) < Number(t.due);
+        updateReviewPayment();
       };
+      const updateReviewPayment = () => {
+        const t = draft.totals || {};
+        const due = Math.max(0, Number(t.egp || 0) - Number(draft.discount_egp ?? t.discount ?? 0) - Number(t.redeemEgp || 0));
+        const paid = Math.max(0, parseNum(paidInput?.value));
+        const change = Math.max(0, paid - due);
+        draft.paid_egp = paid;
+        t.due = due; t.paid = paid; t.change = change; draft.totals = t;
+        setText("reviewDue", money(due));
+        setText("reviewPaid", money(paid));
+        setText("reviewChange", money(change));
+        $("issueOrderButton").disabled = paid < due;
+      };
+      if (paidInput) paidInput.addEventListener("input", () => {
+        updateReviewPayment();
+        saveDraft(draft);
+      });
       render();
       $("editOrderButton").addEventListener("click", () => location.href = "./pos.html");
       $("cancelOrderButton").addEventListener("click", async () => {
