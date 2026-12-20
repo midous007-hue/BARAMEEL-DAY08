@@ -338,3 +338,9 @@
 /* Bigger high-contrast red quantity badge in Item Entry. */
 .item-qty-value{left:60%!important;top:10%!important;width:34%!important;height:80%!important;border:.42cqw solid #9f1117!important;border-radius:1.35cqw!important;background:#e52d20!important;color:#fff!important;font-size:4cqw!important;font-weight:900!important;box-shadow:0 .24cqw 0 #891016,inset 0 0 0 .18cqw rgba(255,245,220,.82),0 .25cqw .5cqw rgba(8,35,54,.18)!important}
 .item-qty-value[data-digits="2"]{font-size:3.4cqw!important}
+
+.shift-start-screen .shift-time-caption{position:absolute;z-index:9;left:25.3%;top:36.75%;width:29.7%;height:8.4%;display:flex;align-items:center;justify-content:flex-start;padding:0 .35cqw;background:rgba(255,248,235,.99);color:#4d5358;font-family:'Roboto Condensed',Arial,sans-serif;font-size:2.65cqw;font-weight:900;line-height:1;white-space:nowrap}
+.shift-start-screen .shift-notebook-rows{left:24.8%!important;top:51.2%!important;width:65.7%!important;height:5.7%!important}
+.shift-start-screen .shift-notebook-rows .input{text-align:center!important;padding:0 1%!important}
+.pos-notebook-value{left:42%!important;width:20%!important;height:3.3%!important;top:8.3%!important;display:flex!important;align-items:center!important;justify-content:center!important;border:0!important;background:transparent!important;color:#fff!important;font:900 2.85cqw/1 'Roboto Condensed',Arial,sans-serif!important;text-align:center!important;letter-spacing:.015em}
+.pos-cart-total-value{left:70%!important;top:91.3%!important;width:23%!important;height:4.4%!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#092b45!important;font-size:2.45cqw!important;font-weight:900!important;text-align:center!important;white-space:nowrap!important}

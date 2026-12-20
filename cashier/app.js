@@ -94,9 +94,19 @@
   function bindLogout() {
     document.querySelectorAll("[data-logout]").forEach(button => button.addEventListener("click", logout));
   }
-  function showDateTime() {
-    const el = $("shiftStartTime");
-    if (el) el.textContent = new Date().toLocaleString("en-EG", { dateStyle: "medium", timeStyle: "short" });
+  function bindDeviceClock(elementId, includeDate = false) {
+    const el = $(elementId);
+    if (!el) return;
+    const update = () => {
+      const now = new Date();
+      el.textContent = includeDate
+        ? now.toLocaleString("en-EG", { dateStyle: "medium", timeStyle: "short" })
+        : now.toLocaleTimeString("en-EG", { hour: "2-digit", minute: "2-digit" });
+    };
+    update();
+    window.setInterval(update, 1000);
+    window.addEventListener("focus", update);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
   }
 
   // Login screen
@@ -197,10 +207,7 @@
 
         if (me.shift) {
           activeShift = me.shift;
-          const startedAt = me.shift.started_at ? new Date(me.shift.started_at) : new Date();
-          setText("shiftStartTime", startedAt.toLocaleString("en-EG", {
-            dateStyle: "medium", timeStyle: "short"
-          }));
+          bindDeviceClock("shiftStartTime", true); // The live device clock is shown; shift.started_at remains in the database.
 
           const currentBook =
             (me.shift.notebooks || []).find(book => book.is_current) ||
@@ -215,9 +222,7 @@
           if (actionLabel) actionLabel.textContent = "CHANGE NOTEBOOK";
           notice(errorEl, "");
         } else {
-          setText("shiftStartTime", new Date().toLocaleString("en-EG", {
-            dateStyle: "medium", timeStyle: "short"
-          }));
+          bindDeviceClock("shiftStartTime", true);
           renderFirstOrderInput();
           if (changeNotebookButton) changeNotebookButton.disabled = true;
           if (actionLabel) actionLabel.textContent = "50 FORMS • ORIGINAL + COPY";
@@ -311,7 +316,7 @@
       setText("totalMarks", fmt(t.marks, 2) + " MARKS");
       setText("totalEgp", money(t.egp));
       setText("totalQty", fmt(t.qty, 0));
-      setText("posCartTotals", fmt(t.qty,0) + " ITEMS  •  " + fmt(t.marks,0) + " M  •  EGP " + fmt(t.egp,2));
+      setText("posCartTotals", fmt(t.qty,0) + " ITEMS");
       setText("redeemValue", t.redeemMarks > 0 ? (fmt(t.redeemMarks, 0) + " MARKS = " + money(t.redeemEgp)) : "NO MARKS REDEEMED");
       setText("amountDue", money(t.due));
       setText("changeValue", money(t.change));
@@ -471,7 +476,7 @@
       return {
         method: activeTab,
         shift_id: me.shift.id,
-        notebook_serial: $("notebookSelect").value || me.shift.current_notebook,
+        notebook_serial: me.shift.current_notebook || $("notebookSelect").value,
         items: t.lines.map(x => ({ code: x.code || x.item_code, qty: Number(x.qty) })),
         lines: t.lines,
         paid_egp: retainedPaid,
@@ -514,18 +519,22 @@
         me = await ensureSession();
         if (!me.shift) { location.replace("./shift-start.html"); return; }
         setText("cashierBadge", me.cashier.name.toUpperCase());
-        setText("shiftStarted", new Date(me.shift.started_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
+        bindDeviceClock("shiftStarted", false);
         const select = $("notebookSelect");
+        const currentBook = (me.shift.notebooks || []).find(book => book.is_current) || (me.shift.notebooks || [])[0] || null;
+        const currentNotebook = String(me.shift.current_notebook || currentBook?.notebook_serial || "");
         select.innerHTML = "";
-        for (const book of me.shift.notebooks || []) {
+        if (currentNotebook) {
           const option = document.createElement("option");
-          option.value = book.notebook_serial; option.textContent = book.notebook_serial + (book.is_current ? " • CURRENT" : "");
-          select.append(option);
+          option.value = currentNotebook; option.textContent = currentNotebook;
+          select.append(option); select.value = currentNotebook;
         }
-        if (me.shift.current_notebook) select.value = me.shift.current_notebook;
-        select.addEventListener("change", async () => {
-          try { await api("set_notebook", { serial: select.value }); } catch (error) { alert(friendly(error.code || error.message)); }
-        });
+        select.hidden = true;
+        const nestedBook = currentBook?.notebooks ? (Array.isArray(currentBook.notebooks) ? currentBook.notebooks[0] : currentBook.notebooks) : null;
+        const firstOrderNo = Number(nestedBook?.serial || currentNotebook || 0);
+        const nextPaperNo = Number(me.shift.current_paper_no || nestedBook?.next_paper_no || 1);
+        const nextPrintedOrderNo = Number(me.shift.current_order_no || (firstOrderNo ? firstOrderNo + nextPaperNo - 1 : 0));
+        setText("currentOrderNumber", nextPrintedOrderNo > 0 ? fmt(nextPrintedOrderNo, 0) : "—");
         const list = await api("items");
         catalog = list.items || []; rate = Number(list.marks_per_egp || 10);
         const savedDraft = loadDraft();
