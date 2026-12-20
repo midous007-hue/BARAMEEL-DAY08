@@ -178,6 +178,13 @@
       const button = $("startShiftButton");
       button.disabled = true;
       try {
+        const floatValue = window.prompt("OPENING CASH FLOAT (EGP)", $("openingFloat").value || "0");
+        if (floatValue === null) return;
+        if (!/^\\d+(?:\\.\\d{1,2})?$/.test(floatValue.trim())) {
+          notice(errorEl, "ENTER A VALID OPENING CASH AMOUNT.");
+          return;
+        }
+        $("openingFloat").value = floatValue.trim();
         await api("start_shift", {
           opening_float: parseNum($("openingFloat").value),
           notebooks
@@ -213,7 +220,7 @@
       const egp = lines.reduce((n, x) => n + Number(x.line_egp ?? Number(x.unit_egp || 0) * Number(x.qty || 0)), 0);
       const marks = lines.reduce((n, x) => n + Number(x.line_marks ?? Number(x.unit_marks || 0) * Number(x.qty || 0)), 0);
       const discount = activeTab === "qr" ? Math.max(0, Math.min(parseNum(discountInput?.value), egp)) : 0;
-      const redeemCap = Math.floor(Math.max(0, egp - discount) * rate);
+      const redeemCap = Math.floor(Math.max(0, egp - discount) * rate * 0.15);
       const redeemMarks = redeemCustomer ? Math.min(Number(redeemCustomer.marks || 0), redeemCap) : 0;
       const redeemEgp = Math.round((redeemMarks / rate) * 100) / 100;
       const due = Math.max(0, egp - discount - redeemEgp);
@@ -225,6 +232,7 @@
       setText("totalMarks", fmt(t.marks, 2) + " MARKS");
       setText("totalEgp", money(t.egp));
       setText("totalQty", fmt(t.qty, 0));
+      setText("posCartTotals", fmt(t.qty,0) + " ITEMS  •  " + fmt(t.marks,0) + " M  •  EGP " + fmt(t.egp,2));
       setText("redeemValue", t.redeemMarks > 0 ? (fmt(t.redeemMarks, 0) + " MARKS = " + money(t.redeemEgp)) : "NO MARKS REDEEMED");
       setText("amountDue", money(t.due));
       setText("changeValue", money(t.change));
@@ -233,49 +241,65 @@
       const paymentWarning = $("paymentWarning");
       if (paymentWarning) paymentWarning.textContent = t.paid < t.due ? "CASH RECEIVED IS BELOW THE AMOUNT DUE." : "";
       const reviewButton = $("reviewOrderButton");
-      if (reviewButton) reviewButton.disabled = t.qty < 1 || t.paid < t.due;
+      if (reviewButton) reviewButton.disabled = t.qty < 1;
     }
+    const itemHotspots = {
+      C01:[18.2,20.7,25.2,5.4],
+      F01:[18.1,28.3,25.0,5.3],F02:[43.5,28.3,25.0,5.3],F03:[68.8,28.3,25.0,5.3],
+      G01:[18.1,35.5,25.0,5.7],G02:[43.5,35.5,25.0,5.7],
+      K01:[18.1,43.8,25.0,5.7],K02:[43.5,43.8,25.0,5.7],K03:[68.8,43.8,25.0,5.7],
+      R01:[18.1,51.5,25.0,4.7],R02:[43.5,51.5,25.0,4.7],R03:[68.8,51.5,25.0,4.7],
+      R04:[18.1,56.7,25.0,4.7],R05:[43.5,56.7,25.0,4.7],
+      V01:[18.1,62.5,25.0,4.6],V02:[43.5,62.5,25.0,4.6],V03:[68.8,62.5,25.0,4.6],
+      V04:[18.1,67.0,25.0,4.6],V05:[43.5,67.0,25.0,4.6],V06:[68.8,67.0,25.0,4.6],
+      T01:[18.1,73.3,25.0,5.0],
+      M01:[28.0,80.0,20.0,5.2],S01:[50.0,80.0,20.0,5.2],D01:[72.2,80.0,20.0,5.2]
+    };
     function renderCatalog() {
       itemGrid.innerHTML = "";
-      const grouped = new Map();
       for (const item of catalog) {
-        const key = item.family || String(item.code).charAt(0);
-        if (!grouped.has(key)) grouped.set(key, []);
-        grouped.get(key).push(item);
-      }
-      const keys = [...grouped.keys()].sort((a,b) => {
-        const ai = familyOrder.indexOf(a), bi = familyOrder.indexOf(b);
-        return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
-      });
-      for (const key of keys) {
-        const section = document.createElement("section");
-        section.className = "family-row";
-        const label = document.createElement("div");
-        label.className = "family-label " + String(key).toLowerCase();
-        label.textContent = key;
-        const tiles = document.createElement("div");
-        tiles.className = "family-items";
-        for (const item of grouped.get(key)) {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = "item-tile" + (cart[item.code] ? " selected" : "");
-          button.setAttribute("aria-label", item.code + " " + item.name + " " + money(item.price_egp));
-          const code = document.createElement("span"); code.className = "code"; code.textContent = item.code;
-          const price = document.createElement("span"); price.className = "line-price"; price.textContent = cart[item.code] ? (fmt(cart[item.code],0) + " × " + fmt(item.marks,0) + " M") : (fmt(item.marks,0) + " M");
-          if (cart[item.code]) { const badge = document.createElement("span"); badge.className = "qty"; badge.textContent = cart[item.code]; button.append(badge); }
-          button.append(code,price);
-          let holdTimer = null, didHold = false;
-          button.addEventListener("pointerdown", () => { didHold = false; holdTimer = window.setTimeout(() => { didHold = true; delete cart[item.code]; renderCatalog(); renderTotals(); }, 650); });
-          ["pointerup","pointerleave","pointercancel"].forEach(evt => button.addEventListener(evt, () => { if (holdTimer) clearTimeout(holdTimer); }));
-          button.addEventListener("click", () => {
-            if (didHold) return;
-            cart[item.code] = Math.min(99, Number(cart[item.code] || 0) + 1);
-            renderCatalog(); renderTotals();
-          });
-          tiles.append(button);
+        const position = itemHotspots[item.code];
+        if (!position) continue;
+        const qty = Number(cart[item.code] || 0);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "item-entry-hotspot" + (qty ? " selected" : "");
+        button.style.left = position[0] + "%";
+        button.style.top = position[1] + "%";
+        button.style.width = position[2] + "%";
+        button.style.height = position[3] + "%";
+        button.setAttribute("aria-label", item.code + " " + item.name + ", " + fmt(item.marks,0) + " Marks");
+        const code = document.createElement("strong");
+        code.textContent = item.code;
+        const price = document.createElement("small");
+        price.textContent = qty ? (fmt(qty,0) + " × " + fmt(item.marks,0) + " M") : (fmt(item.marks,0) + " M");
+        button.append(code,price);
+        if (qty) {
+          const badge = document.createElement("span");
+          badge.className = "item-qty-badge";
+          badge.textContent = qty;
+          button.append(badge);
         }
-        section.append(label,tiles);
-        itemGrid.append(section);
+        let holdTimer = null, didHold = false;
+        button.addEventListener("pointerdown", () => {
+          didHold = false;
+          holdTimer = window.setTimeout(() => {
+            didHold = true;
+            delete cart[item.code];
+            renderCatalog();
+            renderTotals();
+          }, 650);
+        });
+        ["pointerup","pointerleave","pointercancel"].forEach(evt => button.addEventListener(evt, () => {
+          if (holdTimer) clearTimeout(holdTimer);
+        }));
+        button.addEventListener("click", () => {
+          if (didHold) return;
+          cart[item.code] = Math.min(99, qty + 1);
+          renderCatalog();
+          renderTotals();
+        });
+        itemGrid.append(button);
       }
     }
     function setTab(tab) {
@@ -320,7 +344,9 @@
         redeemCustomer = { ...result.customer, marks: result.marks, value_egp: result.value_egp };
         setText("redeemCustomerName", result.customer.name);
         setText("redeemCustomerBalance", fmt(result.marks,0) + " MARKS");
-        setText("redeemCustomerValue", money(result.value_egp));
+        const current = totals();
+        const maxMarks = Math.min(Number(result.marks || 0), Math.floor(Math.max(0, current.egp - current.discount) * rate * 0.15));
+        setText("redeemCustomerValue", fmt(maxMarks,0) + " MARKS  /  " + money(maxMarks / rate));
         $("redeemConfirm").disabled = result.marks <= 0;
         $("redeemResult").classList.remove("hidden");
         renderTotals();
@@ -465,10 +491,10 @@
         const t = draft.totals || {};
         setText("reviewOrderKind", draft.method === "qr" ? "QR CUSTOMER ORDER" : "CD SYSTEM ORDER");
         setText("reviewQty", fmt(t.qty || draft.items.reduce((n,x)=>n+Number(x.qty||0),0),0));
-        setText("reviewMarks", fmt(t.marks,0) + " MARKS");
-        setText("reviewSubtotal", money(t.egp));
+        setText("reviewMarks", fmt(Math.max(0,Number(t.marks||0)-Number(t.redeemMarks||0)),0) + " MARKS");
+        setText("reviewSubtotal", fmt(t.marks,0) + " MARKS");
         setText("reviewDiscount", money(t.discount));
-        setText("reviewRedeem", fmt(t.redeemMarks,0) + " MARKS  /  " + money(t.redeemEgp));
+        setText("reviewRedeem", fmt(t.redeemMarks,0) + " MARKS");
         updateReviewPayment();
       };
       const updateReviewPayment = () => {
@@ -694,29 +720,44 @@
       event.preventDefault();
       notice($("ownerLoginError"), "");
       const btn = $("ownerLoginButton"); btn.disabled = true;
+      const email = $("ownerEmailInput").value.trim();
+      const password = $("ownerPasswordInput").value;
+      const activationCode = $("ownerBootstrapCode").value.trim();
       try {
         const client = ownerClient();
-        const { data, error } = await client.auth.signInWithPassword({
-          email: $("ownerEmailInput").value.trim(),
-          password: $("ownerPasswordInput").value
-        });
-        if (error || !data.session) throw new Error("OWNER_LOGIN_FAILED");
+        const { data, error } = await client.auth.signInWithPassword({ email, password });
+        if (error || !data.session) {
+          notice($("ownerLoginError"), "EMAIL OR SUPABASE PASSWORD IS INCORRECT. USE THE PASSWORD OF THIS AUTH ACCOUNT, NOT A CASHIER PIN.", "error");
+          return;
+        }
         ownerToken = data.session.access_token;
+        let ownerStatus = null;
         try {
-          const status = await ownerRequest("status");
-          if (!status.owner) throw new Error("OWNER_ONLY");
-          showOwnerPanel(status.email);
-        } catch (err) {
-          const code = $("ownerBootstrapCode").value.trim();
-          if (!code) throw Object.assign(new Error("OWNER_NOT_CLAIMED"), { code: "OWNER_NOT_CLAIMED" });
-          await ownerRequest("claim", { bootstrap_code: code });
+          ownerStatus = await ownerRequest("status");
+        } catch (statusError) {
+          if (statusError.code !== "OWNER_ONLY") throw statusError;
+        }
+        if (ownerStatus?.owner) {
+          showOwnerPanel(ownerStatus.email || data.user.email);
+          return;
+        }
+        if (!activationCode) {
+          notice($("ownerLoginError"), "EMAIL AND PASSWORD ARE CORRECT. THIS ACCOUNT IS NOT AN OWNER YET. ENTER THE ONE-TIME ACTIVATION CODE BELOW TO REGISTER IT.", "warning");
+          return;
+        }
+        try {
+          await ownerRequest("claim", { bootstrap_code: activationCode });
           $("ownerBootstrapCode").value = "";
           showOwnerPanel(data.user.email);
+        } catch (claimError) {
+          if (claimError.code === "OWNER_BOOTSTRAP_INVALID" || claimError.code === "OWNER_ALREADY_CONFIGURED") {
+            notice($("ownerLoginError"), "THE ACTIVATION CODE IS INVALID, EXPIRED OR ALREADY USED. ONLY THE FIRST OWNER CAN CLAIM IT.", "error");
+          } else {
+            notice($("ownerLoginError"), "OWNER ACTIVATION FAILED: " + friendly(claimError.code || claimError.message), "error");
+          }
         }
       } catch (error) {
-        notice($("ownerLoginError"), error.code === "OWNER_NOT_CLAIMED"
-          ? "THIS ACCOUNT IS NOT OWNER YET. ENTER THE ONE-TIME OWNER ACTIVATION CODE."
-          : "OWNER LOGIN FAILED OR THIS ACCOUNT IS NOT AUTHORIZED.");
+        notice($("ownerLoginError"), "COULD NOT VERIFY OWNER ACCESS. " + friendly(error.code || error.message), "error");
       } finally { btn.disabled = false; }
     }
     ownerLoginForm.addEventListener("submit", signInOwner);

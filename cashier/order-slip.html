@@ -2,35 +2,23 @@
 layout: null
 permalink: /cashier/order-slip.html
 ---
-<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2b43"><title>BARAMEEL — ORDER SLIP</title><link rel="stylesheet" href="./styles.css?v=cashier-v4"><script src="../config.js?v=cashier-v4"></script></head>
-<body>
-  <main class="cashier-app" id="slipRoot">
-    <header class="app-header no-print"><button class="round-icon light" data-logout type="button">↩</button><div class="brand"><img src="../assets/menu-families-home/barameel-neon-crown-logo.webp" alt="BARAMEEL"></div><button class="round-icon" data-logout type="button">⇥</button></header>
-    <h1 class="page-title no-print"><span class="title-icon">▤</span> ORDER SLIP</h1>
-    <section class="order-slip">
-      <div class="slip-head">
-        <div class="slip-number"><span>ORDER NO.</span><strong id="slipOrderNo">—</strong></div>
-        <div class="slip-number"><span>PAPER NO.</span><strong id="slipPaperNo">—</strong></div>
-      </div>
-      <div class="eyebrow" style="text-align:center;margin-bottom:8px">NOTEBOOK: <strong id="slipNotebook">—</strong></div>
-      <table class="slip-table">
-        <thead><tr><th>ITEM</th><th>QTY</th></tr></thead>
-        <tbody id="slipLines"></tbody>
-      </table>
-      <div class="slip-total"><span>TOTAL ITEMS</span><strong id="slipTotalQty">0</strong></div>
-      <div class="summary-line"><span>TOTAL (MARKS)</span><strong id="slipTotalMarks">—</strong></div>
-      <div class="summary-line total"><span>TOTAL (EGP)</span><strong id="slipTotalEgp">—</strong></div>
-      <div class="summary-line"><span>CHANGE</span><strong id="slipChange">—</strong></div>
-      <p class="muted" style="text-align:center;font-weight:800">Write the paper number at the top and tick each item quantity on the manual carbon sheet.</p>
-    </section>
-    <div class="slip-actions no-print">
-      <button id="backToPosButton" class="secondary" type="button">EDIT / BACK</button>
-      <button id="printOrderButton" class="success" type="button">PRINT ORDER</button>
-      <button id="newOrderButton" class="success full" type="button" style="grid-column:span 2;background:#16764f">＋ NEW ORDER</button>
-    </div>
-  </main>
-  <script src="./app.js?v=cashier-v4"></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#092b45"><title>BARAMEEL — ORDER SLIP</title>
+<link rel="stylesheet" href="./styles.css?v=cashier-art-v5"><script src="../config.js?v=cashier-art-v5"></script>
+</head><body class="art-page">
+<main id="slipRoot" class="art-screen slip-screen">
+<img class="screen-art" src="./assets/screens/05-order-slip.webp" alt="BARAMEEL ORDER SLIP">
+<div id="slipOrderNo" class="slip-order-number">—</div><div id="slipPaperNo" class="slip-paper-number">—</div>
+<div id="slipNotebook" class="hidden"></div>
+<table class="slip-lines"><tbody id="slipLines"></tbody></table>
+<div id="slipTotalQty" class="slip-total-items">0</div>
+<div id="slipTotalMarks" class="slip-total-marks">0 MARKS</div>
+<div id="slipTotalEgp" class="slip-total-egp">EGP 0</div>
+<div id="slipChange" class="slip-change-value">EGP 0</div>
+<button id="backToPosButton" class="art-button slip-edit-hotspot" type="button" aria-label="Edit order"></button>
+<button id="printOrderButton" class="art-button slip-print-hotspot" type="button" aria-label="Print order"></button>
+<button id="newOrderButton" class="art-button slip-new-hotspot" type="button" aria-label="New order"></button>
+</main>
+<script src="./app.js?v=cashier-art-v5"></script>
+</body></html>

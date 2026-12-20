@@ -2,83 +2,50 @@
 layout: null
 permalink: /cashier/shift-end.html
 ---
-<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2b43"><title>BARAMEEL — SHIFT END</title><link rel="stylesheet" href="./styles.css?v=cashier-v4"><script src="../config.js?v=cashier-v4"></script></head>
-<body>
-  <main class="cashier-app" id="shiftEndRoot">
-    <header class="app-header"><button class="round-icon light" data-logout type="button">↩</button><div class="brand"><img src="../assets/menu-families-home/barameel-neon-crown-logo.webp" alt="BARAMEEL"></div><button class="round-icon" data-logout type="button">⇥</button></header>
-    <h1 class="page-title">⏻ SHIFT END</h1>
-    <section class="panel">
-      <div class="panel-title">▦ SHIFT SUMMARY</div>
-      <div class="grid two-col">
-        <div><div class="eyebrow">CASHIER</div><strong id="shiftCashier">—</strong></div>
-        <div><div class="eyebrow">SHIFT START</div><strong id="shiftStartedAt">—</strong></div>
-        <div><div class="eyebrow">SHIFT DURATION</div><strong id="shiftDuration">—</strong></div>
-        <div><div class="eyebrow">SHIFT END</div><strong>NOW</strong></div>
-      </div>
-    </section>
-    <section class="panel" style="margin-top:12px">
-      <div class="panel-title">🛒 ORDERS SUMMARY</div>
-      <div class="stat-strip">
-        <div class="stat"><span>ISSUED ORDERS</span><strong id="issuedOrders">0</strong></div>
-        <div class="stat"><span>CANCELLED</span><strong id="cancelledOrders">0</strong></div>
-        <div class="stat"><span>TOTAL ITEMS</span><strong id="totalItems">0</strong></div>
-      </div>
-      <div class="stat"><span>TOTAL MARKS</span><strong id="totalMarks">0</strong></div>
-    </section>
-    <div class="shift-end-grid" style="margin-top:12px">
-      <section class="panel">
-        <div class="panel-title">▤ SALES SUMMARY</div>
-        <div class="summary-line"><span>TOTAL DUE (EGP)</span><strong id="totalDue">—</strong></div>
-        <div class="summary-line"><span>TOTAL RECEIVED</span><strong id="totalReceived">—</strong></div>
-        <div class="summary-line"><span>TOTAL CHANGE</span><strong id="totalChange">—</strong></div>
-      </section>
-      <section class="panel">
-        <div class="panel-title gold">◎ OPENING FLOAT</div>
-        <div class="summary-line"><span>START CASH</span><strong id="openingFloat">—</strong></div>
-        <div class="panel-title" style="margin-top:12px">↗ WITHDRAWALS (CASH OUT)</div>
-        <div class="grid two-col">
-          <input id="withdrawalReason" class="input" placeholder="Reason">
-          <input id="withdrawalAmount" class="input" type="number" min="0.01" step="0.01" placeholder="Amount EGP">
-        </div>
-        <button id="addWithdrawalButton" class="secondary full small-button" type="button" style="margin-top:8px">＋ ADD WITHDRAWAL</button>
-        <p id="withdrawalError" class="form-message"></p>
-        <div id="withdrawalRows"></div>
-        <div class="summary-line"><span>TOTAL WITHDRAWALS</span><strong id="totalWithdrawals">—</strong></div>
-      </section>
-    </div>
-    <div class="shift-end-grid" style="margin-top:12px">
-      <section class="panel">
-        <div class="panel-title">▣ CASH COUNTING</div>
-        <div class="cash-count-row"><strong>EGP 200</strong><input id="cash200" class="input" type="number" min="0" step="1" value="0"><span>× COUNT</span></div>
-        <div class="cash-count-row"><strong>EGP 100</strong><input id="cash100" class="input" type="number" min="0" step="1" value="0"><span>× COUNT</span></div>
-        <div class="cash-count-row"><strong>EGP 50</strong><input id="cash50" class="input" type="number" min="0" step="1" value="0"><span>× COUNT</span></div>
-        <div class="cash-count-row"><strong>EGP 20</strong><input id="cash20" class="input" type="number" min="0" step="1" value="0"><span>× COUNT</span></div>
-        <div class="cash-count-row"><strong>EGP 10</strong><input id="cash10" class="input" type="number" min="0" step="1" value="0"><span>× COUNT</span></div>
-        <div class="cash-count-row"><strong>EGP 5</strong><input id="cash5" class="input" type="number" min="0" step="1" value="0"><span>× COUNT</span></div>
-        <div class="cash-count-row"><strong>EGP 1</strong><input id="cash1" class="input" type="number" min="0" step="1" value="0"><span>× COUNT</span></div>
-        <div class="net-cash"><span>TOTAL COUNTED CASH</span><strong id="countedCash">EGP 0</strong></div>
-      </section>
-      <section class="panel">
-        <div class="panel-title">▦ CALCULATION</div>
-        <div class="summary-line"><span>COUNTED CASH</span><strong id="countedCash">—</strong></div>
-        <div class="summary-line"><span>− OPENING FLOAT</span><strong id="openingFloat">—</strong></div>
-        <div class="summary-line"><span>− TOTAL WITHDRAWALS</span><strong id="totalWithdrawals">—</strong></div>
-        <div class="net-cash"><span>NET CASH (SHIFT SALES)</span><strong id="netCash">—</strong></div>
-        <div class="summary-line"><span>EXPECTED CASH</span><strong id="expectedCash">—</strong></div>
-        <button id="calculateCashButton" class="success full" type="button" style="margin-top:10px">▦ CALCULATE TOTALS</button>
-        <p id="cashCalcMessage" class="form-message"></p>
-      </section>
-    </div>
-    <div class="difference"><label><input id="confirmCashMatch" type="checkbox"> CONFIRM CASH COUNT REVIEWED</label><span>DIFFERENCE</span><strong id="cashDifference">EGP 0</strong></div>
-    <p id="shiftEndError" class="form-message"></p>
-    <div class="row" style="margin-top:14px">
-      <button class="secondary full" data-logout type="button">LOG OUT</button>
-      <button id="endShiftButton" class="success full" type="button">⏻ END SHIFT</button>
-    </div>
-    <span id="calculatedFlag" class="hidden" data-done="0"></span>
-  </main>
-  <script src="./app.js?v=cashier-v4"></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#092b45"><title>BARAMEEL — SHIFT END</title>
+<link rel="stylesheet" href="./styles.css?v=cashier-art-v5"><script src="../config.js?v=cashier-art-v5"></script>
+</head><body class="art-page">
+<main id="shiftEndRoot" class="art-screen shift-end-screen">
+<img class="screen-art" src="./assets/screens/07-shift-end.webp" alt="BARAMEEL SHIFT END">
+<div id="shiftStartedAt" class="shift-end-start-value">—</div>
+<div id="shiftDuration" class="shift-end-duration-value">—</div>
+<div id="shiftCashier" class="shift-end-cashier-value">—</div>
+<div id="shiftNotebookLabel" class="shift-end-notebook-value">—</div>
+<div id="shiftEndTime" class="hidden"></div>
+<div id="issuedOrders" class="shift-issued-value">0</div>
+<div id="cancelledOrders" class="shift-cancelled-value">0</div>
+<div id="totalItems" class="shift-items-value">0</div>
+<div id="totalMarks" class="shift-marks-value">0</div>
+<div id="totalDue" class="shift-due-value">EGP 0</div>
+<div id="totalReceived" class="shift-received-value">EGP 0</div>
+<div id="totalChange" class="shift-change-value">EGP 0</div>
+<div id="openingFloat" class="shift-float-value">EGP 0</div>
+<input id="withdrawalReason" class="art-input withdrawal-reason" placeholder="Reason" aria-label="Withdrawal reason">
+<input id="withdrawalAmount" class="art-input withdrawal-amount" type="number" min="0.01" step="0.01" placeholder="EGP" aria-label="Withdrawal amount">
+<button id="addWithdrawalButton" class="art-button withdrawal-add" type="button" aria-label="Add withdrawal"></button>
+<div id="withdrawalRows" class="shift-withdrawal-lines"></div>
+<p id="withdrawalError" class="art-message withdrawal-error"></p>
+<div id="totalWithdrawals" class="shift-withdrawal-total">EGP 0</div>
+<input id="cash200" class="art-input cash-count cash-200" type="number" min="0" step="1" value="0" aria-label="200 pound notes">
+<input id="cash100" class="art-input cash-count cash-100" type="number" min="0" step="1" value="0" aria-label="100 pound notes">
+<input id="cash50" class="art-input cash-count cash-50" type="number" min="0" step="1" value="0" aria-label="50 pound notes">
+<input id="cash20" class="art-input cash-count cash-20" type="number" min="0" step="1" value="0" aria-label="20 pound notes">
+<input id="cash10" class="art-input cash-count cash-10" type="number" min="0" step="1" value="0" aria-label="10 pound notes">
+<input id="cash5" class="art-input cash-count cash-5" type="number" min="0" step="1" value="0" aria-label="5 pound notes">
+<input id="cash1" class="art-input cash-count cash-1" type="number" min="0" step="1" value="0" aria-label="1 pound coins">
+<div id="countedCash" class="shift-counted-value">EGP 0</div>
+<div id="netCash" class="shift-net-value">EGP 0</div>
+<div id="expectedCash" class="shift-expected-value">EGP 0</div>
+<button id="calculateCashButton" class="art-button calculate-cash-hotspot" type="button" aria-label="Calculate totals"></button>
+<p id="cashCalcMessage" class="art-message cash-calc-message"></p>
+<label class="shift-confirm-label"><input id="confirmCashMatch" type="checkbox"></label>
+<div id="cashDifference" class="shift-difference-value">EGP 0</div>
+<p id="shiftEndError" class="art-message shift-end-error"></p>
+<button class="art-button shift-end-logout" type="button" data-logout aria-label="Log out"></button>
+<button id="endShiftButton" class="art-button shift-end-submit" type="button" aria-label="End shift"></button>
+<span id="calculatedFlag" class="hidden" data-done="0"></span>
+</main>
+<script src="./app.js?v=cashier-art-v5"></script>
+</body></html>
