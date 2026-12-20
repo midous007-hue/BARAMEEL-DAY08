@@ -96,3 +96,18 @@
  .review-due-value,.review-change-value{font-size:3.2cqw}
  .review-cash-input{font-size:3.4cqw}
 }
+
+/* Login placeholders: cover the baked-in artwork wording, then render the help text as real input placeholders. */
+.login-screen #loginForm{position:absolute;inset:0;z-index:5;pointer-events:none}
+.login-screen #loginForm::before,
+.login-screen #loginForm::after{
+ content:"";position:absolute;z-index:1;pointer-events:none;
+ background:rgba(255,253,248,.995);border:0;border-radius:0;
+}
+.login-screen #loginForm::before{left:27.3%;top:53.75%;width:47.2%;height:3.85%}
+.login-screen #loginForm::after{left:27.3%;top:70.65%;width:30.8%;height:3.85%}
+.login-screen #loginForm .art-input,
+.login-screen #loginForm .art-button{pointer-events:auto;z-index:3}
+.login-screen #loginForm .art-input{font-size:4.05cqw;font-weight:700;color:#0b2b43}
+.login-screen #loginForm .art-input::placeholder{color:#727a82;opacity:1;font-weight:600}
+.login-screen #loginForm #togglePin{z-index:4}
