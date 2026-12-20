@@ -115,17 +115,60 @@
 /* Login artwork replacement: 964 × 1632. Inputs use native placeholders over the blank artwork fields. */
 .login-screen #loginForm::before,
 .login-screen #loginForm::after{display:none!important;content:none!important}
+/* Pixel-fit overlay coordinates for source artwork 964 x 1632. */
 .login-screen .login-code{
- left:24%;top:50.5%;width:67%;height:9.6%;
- font-size:4.35cqw;font-weight:700;color:#092b45;padding:0 1.6cqw
+ left:23.8%;top:50.1%;width:68%;height:9.55%;
+ padding:0 1.5cqw;text-align:center;
+ font-size:4.3cqw;line-height:1;font-weight:700;color:#092b45;
 }
 .login-screen .login-pin{
- left:23.4%;top:66.8%;width:57%;height:9.7%;
- font-size:4.35cqw;font-weight:700;color:#092b45;padding:0 1.6cqw
+ left:23.8%;top:66.25%;width:55.5%;height:9.55%;
+ padding:0 1.5cqw;text-align:center;
+ font-size:4.3cqw;line-height:1;font-weight:700;color:#092b45;
 }
-.login-screen .pin-eye{left:79.4%;top:67.4%;width:12%;height:8.8%}
-.login-screen .login-submit{left:5.2%;top:81.2%;width:89.5%;height:12.2%}
-.login-screen .login-error{left:7%;top:77.1%;width:86%;height:3.1%;font-size:2.25cqw}
+.login-screen .login-code::placeholder,
+.login-screen .login-pin::placeholder{
+ text-align:center;color:#747b82;opacity:1;font-weight:600;
+}
+.login-screen .pin-eye{left:79.3%;top:67.0%;width:12%;height:8.6%}
+.login-screen .login-submit{left:5.2%;top:81.25%;width:89.5%;height:12.5%}
+.login-screen .login-error{
+ left:7%;top:76.25%;width:86%;height:4.6%;
+ display:flex;align-items:center;justify-content:center;
+ padding:0 .5cqw;text-align:center;font-size:2.9cqw;line-height:1.05;
+}
 .login-screen #loginForm .art-input::placeholder{
  color:#747b82;opacity:1;font-weight:600
 }
+
+/* Shift Start artwork is 941 x 1671. Inputs and values sit in the clear printed fields,
+   not over the static captions/icons. */
+.shift-start-screen .shift-cashier-name{
+ left:42.2%;top:26.3%;width:49%;height:8.5%;
+ justify-content:center;text-align:center;font-size:4.15cqw;
+}
+.shift-start-screen .shift-time-value{
+ left:54.5%;top:37.1%;width:38%;height:8.5%;
+ justify-content:center;text-align:center;font-size:3.35cqw;
+}
+.shift-start-screen .shift-notebook-rows{
+ left:25.0%;top:51.0%;width:64.5%;height:5.7%;
+}
+.shift-start-screen .shift-notebook-rows .notebook-row{
+ height:100%;margin:0;
+}
+.shift-start-screen .shift-notebook-rows .input{
+ font-size:3.5cqw;line-height:1.1;padding:0 2.2%;
+ text-align:left;color:#092b45;
+}
+.shift-start-screen .shift-add-notebook{
+ left:7.2%;top:59.7%;width:85.5%;height:6.1%;
+}
+.shift-start-screen .shift-submit{
+ left:6.2%;top:68.3%;width:87.6%;height:8.1%;
+}
+.shift-start-screen .shift-error{
+ left:9%;top:65.9%;width:82%;height:2.1%;
+ font-size:2.4cqw;line-height:1;display:flex;align-items:center;justify-content:center;
+}
+.shift-start-screen .shift-logout{left:1%;top:.5%;width:11%;height:6%}

@@ -122,7 +122,8 @@
           pin: pin.value.trim()
         }, "");
         writeSession(result.session_token);
-        location.replace("./shift-start.html");
+        // Always show Shift Start after login. Cache-bust the route to avoid stale redirects.
+        location.assign("./shift-start.html?from=login&screen=shift-start-v11&t=" + Date.now());
       } catch (error) {
         notice(message, friendly(error.code || error.message));
         pin.value = "";
@@ -195,11 +196,7 @@
             addNotebookRow(me.shift.current_notebook || "");
           }
 
-          notice(
-            errorEl,
-            "SHIFT ALREADY OPEN — KEEP THE CURRENT NOTEBOOK OR ADD ANOTHER, THEN CONTINUE.",
-            "warning"
-          );
+          notice(errorEl, "");
         } else {
           setText("shiftStartTime", new Date().toLocaleString("en-EG", {
             dateStyle: "medium",
