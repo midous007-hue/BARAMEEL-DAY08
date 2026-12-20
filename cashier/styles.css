@@ -208,3 +208,44 @@
 .shift-start-screen .shift-notebook-rows:has(.notebook-row:nth-child(2)) .notebook-remove{
  font-size:2cqw;
 }
+
+/* Hotspots now sit exactly over each printed item button.
+   Do not paint a tinted rectangle over the artwork when an item is selected. */
+.item-entry-hotspot,
+.item-entry-hotspot.selected{
+  background:transparent!important;
+  box-shadow:none!important;
+  border:0!important;
+  border-radius:1.8cqw;
+}
+.item-entry-hotspot:active{background:transparent!important;box-shadow:none!important}
+.item-qty-badge{
+  position:absolute;
+  right:4.2%;
+  top:7%;
+  width:14%;
+  height:auto;
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#f04a0d;
+  border:.18cqw solid #fff1d8;
+  box-shadow:0 .18cqw .45cqw rgba(8,45,72,.22);
+  color:#fff;
+  font-family:'Roboto Condensed',Arial,sans-serif;
+  font-size:2.2cqw;
+  font-weight:900;
+  line-height:1;
+  padding:0;
+  pointer-events:none;
+}
+@media(max-width:600px){
+ .item-entry-hotspot,.item-entry-hotspot.selected{
+   background:transparent!important;box-shadow:none!important;border:0!important
+ }
+ .item-qty-badge{
+   right:4.2%;top:7%;width:14%;font-size:2.2cqw;
+   border-width:.2cqw;
+ }
+}
