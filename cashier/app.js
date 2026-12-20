@@ -475,10 +475,20 @@
       $("editOrderButton").addEventListener("click", () => location.href = "./pos.html");
       $("cancelOrderButton").addEventListener("click", async () => {
         if (!confirm("CANCEL THIS ORDER?")) return;
-        if (draft.method === "qr" && draft.order_id) {
-          try { await api("cancel_qr_order", { order_id: draft.order_id }); } catch {}
+        const button = $("cancelOrderButton");
+        button.disabled = true;
+        try {
+          if (draft.method === "qr" && draft.order_id) {
+            await api("cancel_qr_order", { order_id: draft.order_id });
+          } else {
+            await api("cancel_cd_order", { items: draft.items });
+          }
+          clearDraft();
+          location.replace("./pos.html");
+        } catch (error) {
+          notice($("reviewError"), friendly(error.code || error.message));
+          button.disabled = false;
         }
-        clearDraft(); location.replace("./pos.html");
       });
       $("issueOrderButton").addEventListener("click", async () => {
         const button = $("issueOrderButton"), message = $("reviewError");
