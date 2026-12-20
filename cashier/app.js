@@ -136,20 +136,15 @@
     if (params.get("expired")) notice($("loginError"), "YOUR SESSION ENDED. PLEASE LOG IN AGAIN.", "warning");
   }
 
-  // Shift start
+  // Shift start — keep this screen visible when a shift is already open.
   const shiftStartForm = $("shiftStartForm");
   if (shiftStartForm) {
     bindLogout();
-    (async () => {
-      try {
-        const me = await ensureSession();
-        setText("cashierName", me.cashier.name.toUpperCase());
-        setText("shiftStartTime", new Date().toLocaleString("en-EG", { dateStyle: "medium", timeStyle: "short" }));
-        if (me.shift) { location.replace("./pos.html"); return; }
-      } catch {}
-    })();
     const notebookRows = $("notebookRows");
     const addNotebook = $("addNotebook");
+    const errorEl = $("shiftStartError");
+    let activeShift = null;
+
     function addNotebookRow(value = "") {
       const row = document.createElement("div");
       row.className = "notebook-row";
@@ -164,26 +159,117 @@
       remove.className = "notebook-remove";
       remove.textContent = "×";
       remove.setAttribute("aria-label", "Remove notebook");
-      remove.addEventListener("click", () => { if (notebookRows.children.length > 1) row.remove(); });
+      remove.addEventListener("click", () => {
+        if (notebookRows.children.length > 1) row.remove();
+      });
       row.append(input, remove);
       notebookRows.append(row);
     }
+
     if (addNotebook) addNotebook.addEventListener("click", () => addNotebookRow());
     if (notebookRows && !notebookRows.children.length) addNotebookRow();
+
+    (async () => {
+      try {
+        const me = await ensureSession();
+        setText("cashierName", me.cashier.name.toUpperCase());
+
+        if (me.shift) {
+          activeShift = me.shift;
+          const startedAt = me.shift.started_at
+            ? new Date(me.shift.started_at)
+            : new Date();
+          setText("shiftStartTime", startedAt.toLocaleString("en-EG", {
+            dateStyle: "medium",
+            timeStyle: "short"
+          }));
+
+          const assignedBooks = (me.shift.notebooks || [])
+            .map(book => String(book.notebook_serial || "").trim())
+            .filter(Boolean);
+
+          notebookRows.innerHTML = "";
+          if (assignedBooks.length) {
+            assignedBooks.forEach(serial => addNotebookRow(serial));
+          } else {
+            addNotebookRow(me.shift.current_notebook || "");
+          }
+
+          notice(
+            errorEl,
+            "SHIFT ALREADY OPEN — KEEP THE CURRENT NOTEBOOK OR ADD ANOTHER, THEN CONTINUE.",
+            "warning"
+          );
+        } else {
+          setText("shiftStartTime", new Date().toLocaleString("en-EG", {
+            dateStyle: "medium",
+            timeStyle: "short"
+          }));
+          if (!notebookRows.children.length) addNotebookRow();
+        }
+      } catch (error) {
+        notice(errorEl, friendly(error.code || error.message));
+      }
+    })();
+
     shiftStartForm.addEventListener("submit", async event => {
       event.preventDefault();
-      const errorEl = $("shiftStartError");
       notice(errorEl, "");
-      const notebooks = [...notebookRows.querySelectorAll("input")].map(x => x.value.trim()).filter(Boolean);
+      const notebooks = [...notebookRows.querySelectorAll("input")]
+        .map(input => input.value.trim())
+        .filter(Boolean);
       const button = $("startShiftButton");
       button.disabled = true;
+
       try {
-        const floatValue = window.prompt("OPENING CASH FLOAT (EGP)", $("openingFloat").value || "0");
+        if (activeShift) {
+          if (!notebooks.length) {
+            notice(errorEl, "ENTER OR KEEP AT LEAST ONE NOTEBOOK SERIAL.");
+            return;
+          }
+
+          const assigned = new Set(
+            (activeShift.notebooks || [])
+              .map(book => String(book.notebook_serial || "").trim())
+          );
+          const newlyAdded = [];
+
+          for (const serial of notebooks) {
+            if (assigned.has(serial)) continue;
+            await api("add_notebook", { serial });
+            assigned.add(serial);
+            newlyAdded.push(serial);
+          }
+
+          const selectedNotebook =
+            newlyAdded[newlyAdded.length - 1] ||
+            notebooks[0] ||
+            activeShift.current_notebook;
+
+          if (selectedNotebook) {
+            await api("set_notebook", { serial: selectedNotebook });
+          }
+
+          location.replace("./pos.html");
+          return;
+        }
+
+        if (!notebooks.length) {
+          notice(errorEl, "ENTER AT LEAST ONE NOTEBOOK SERIAL.");
+          return;
+        }
+
+        const floatValue = window.prompt(
+          "OPENING CASH FLOAT (EGP)",
+          $("openingFloat").value || "0"
+        );
         if (floatValue === null) return;
+
         if (!/^\\d+(?:\\.\\d{1,2})?$/.test(floatValue.trim())) {
           notice(errorEl, "ENTER A VALID OPENING CASH AMOUNT.");
           return;
         }
+
         $("openingFloat").value = floatValue.trim();
         await api("start_shift", {
           opening_float: parseNum($("openingFloat").value),
@@ -192,7 +278,9 @@
         location.replace("./pos.html");
       } catch (error) {
         notice(errorEl, friendly(error.code || error.message));
-      } finally { button.disabled = false; }
+      } finally {
+        button.disabled = false;
+      }
     });
   }
 
