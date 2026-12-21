@@ -560,6 +560,71 @@
   const reviewRoot = $("reviewRoot");
   if (reviewRoot) {
     bindLogout();
+
+    // Customer QR preview only. This screen intentionally does not query or change
+    // the customer's wallet; marks integration will be added in a later phase.
+    const customerQrModal = $("reviewCustomerQrModal");
+    const customerQrMessage = $("reviewCustomerQrMessage");
+    let customerQrScanner = null;
+    const stopCustomerQrScanner = async () => {
+      if (!customerQrScanner) return;
+      const active = customerQrScanner;
+      customerQrScanner = null;
+      try { await active.stop(); } catch {}
+      try { await active.clear(); } catch {}
+    };
+    const showCustomerQrValue = async (value) => {
+      const clean = String(value || "").trim();
+      if (!clean) return;
+      await stopCustomerQrScanner();
+      const result = $("reviewCustomerQrResult");
+      result.textContent = clean;
+      result.classList.remove("hidden");
+      notice(customerQrMessage, "CUSTOMER QR CAPTURED — WALLET NOT ACCESSED.", "success");
+    };
+    const startCustomerQrScanner = async () => {
+      await stopCustomerQrScanner();
+      $("reviewCustomerQrResult").classList.add("hidden");
+      $("reviewCustomerQrResult").textContent = "";
+      $("reviewCustomerScannerFallback").textContent = "ALLOW CAMERA ACCESS TO SCAN THE CUSTOMER QR.";
+      notice(customerQrMessage, "");
+      if (!window.Html5Qrcode) {
+        $("reviewCustomerScannerFallback").textContent = "CAMERA SCANNER UNAVAILABLE — ENTER THE QR VALUE BELOW.";
+        return;
+      }
+      try {
+        customerQrScanner = new Html5Qrcode("reviewCustomerScanner");
+        const cameras = await Html5Qrcode.getCameras();
+        const camera = cameras.find(c => /back|rear|environment/i.test(c.label)) || cameras[0];
+        if (!camera) throw new Error("NO_CAMERA");
+        await customerQrScanner.start(camera.id, { fps: 10, qrbox: { width: 230, height: 230 }, aspectRatio: 1 },
+          decoded => { void showCustomerQrValue(decoded); }, () => {});
+      } catch {
+        await stopCustomerQrScanner();
+        $("reviewCustomerScannerFallback").textContent = "ALLOW CAMERA ACCESS OR ENTER THE QR VALUE BELOW.";
+      }
+    };
+    $("reviewCustomerQrButton").addEventListener("click", () => {
+      customerQrModal.classList.add("show");
+      customerQrModal.setAttribute("aria-hidden", "false");
+      void startCustomerQrScanner();
+    });
+    $("reviewCustomerQrClose").addEventListener("click", async () => {
+      await stopCustomerQrScanner();
+      customerQrModal.classList.remove("show");
+      customerQrModal.setAttribute("aria-hidden", "true");
+    });
+    $("reviewCustomerQrRescan").addEventListener("click", () => { void startCustomerQrScanner(); });
+    $("reviewCustomerQrManualButton").addEventListener("click", () => {
+      void showCustomerQrValue($("reviewCustomerQrManual").value);
+    });
+    customerQrModal.addEventListener("click", async event => {
+      if (event.target === customerQrModal) {
+        await stopCustomerQrScanner();
+        customerQrModal.classList.remove("show");
+        customerQrModal.setAttribute("aria-hidden", "true");
+      }
+    });
     const draft = loadDraft();
     if (!draft) { location.replace("./pos.html"); }
     else {
