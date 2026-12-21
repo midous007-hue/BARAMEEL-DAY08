@@ -425,3 +425,13 @@
 .review-due-value,.review-change-value,.review-cash-input{
   font-weight:900!important;line-height:1!important;font-variant-numeric:tabular-nums;
 }
+
+/* Review rows map one-to-one to the printed lines from top to bottom. */
+.review-lines{
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+  align-content:flex-start!important;gap:0!important;
+}
+.review-lines .order-line{
+  flex:0 0 12.1%!important;height:12.1%!important;min-height:12.1%!important;
+  margin:0!important;transform:none!important;
+}
