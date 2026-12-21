@@ -438,3 +438,19 @@
 
 /* Make the existing top-left shift-close control clearly discoverable. */
 .item-menu-hotspot::after{content:"END SHIFT";position:absolute;left:0;top:100%;width:100%;min-height:2.8cqw;display:flex;align-items:center;justify-content:center;padding:.25cqw .5cqw;border-radius:0 0 1.2cqw 1.2cqw;background:rgba(8,45,72,.94);color:#fff0d6;font:900 1.75cqw/1 'Roboto Condensed',Arial,sans-serif;letter-spacing:.02em;white-space:nowrap;pointer-events:none}
+
+
+/* REVIEW ORDER — open the customer's QR scanner without touching wallet data. */
+.review-customer-qr-button{
+ position:absolute;z-index:20;left:54%;top:37.3%;width:40%;height:5.1%;
+ border:2px solid #082d48;border-radius:999px;background:#f2a93b;color:#082d48;
+ font-family:'Roboto Condensed',Arial,sans-serif;font-size:2.65cqw;font-weight:900;
+ letter-spacing:.02em;box-shadow:0 .35cqw 0 #9c5b18;cursor:pointer;
+}
+.review-customer-qr-result{
+ position:absolute;z-index:14;left:8%;top:64%;width:84%;height:10%;
+ display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere;
+ padding:1.5%;border:2px solid #082d48;border-radius:1.5cqw;
+ background:#fff8eb;color:#082d48;font-size:2.6cqw;font-weight:900;text-align:center;
+}
+.review-customer-qr-result.hidden{display:none!important}
