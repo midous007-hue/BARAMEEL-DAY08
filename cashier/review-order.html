@@ -5,7 +5,7 @@ permalink: /cashier/review-order.html
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#092b45"><title>BARAMEEL — REVIEW ORDER</title>
-<link rel="stylesheet" href="./styles.css?v=continuous-serial-v23"><script src="../config.js?v=continuous-serial-v23"></script>
+<link rel="stylesheet" href="./styles.css?v=customer-qr-screen-v1"><script src="../config.js?v=customer-qr-screen-v1"></script>
 </head><body class="art-page">
 <main id="reviewRoot" class="art-screen review-screen">
 <img class="screen-art" src="./assets/screens/04-review-order.webp" alt="BARAMEEL REVIEW ORDER">
@@ -26,8 +26,23 @@ permalink: /cashier/review-order.html
 <button id="editOrderButton" class="art-button review-edit-hotspot" type="button" aria-label="Edit order"></button>
 <button id="cancelOrderButton" class="art-button review-cancel-hotspot" type="button" aria-label="Cancel order"></button>
 <button id="issueOrderButton" class="art-button review-issue-hotspot" type="button" disabled aria-label="Issue order"></button>
+<button id="reviewCustomerQrButton" class="review-customer-qr-button" type="button">SCAN CUSTOMER QR</button>
 </main>
-<script src="./app.js?v=continuous-serial-v23"></script>
+<div id="reviewCustomerQrModal" class="art-modal-backdrop" aria-hidden="true">
+  <div class="art-screen redeem-screen">
+    <img class="screen-art" src="./assets/screens/06-qr-scan.webp" alt="SCAN CUSTOMER QR">
+    <div id="reviewCustomerScanner" class="art-scanner marks-scanner"></div>
+    <div id="reviewCustomerScannerFallback" class="art-message marks-fallback">ALLOW CAMERA ACCESS TO SCAN THE CUSTOMER QR.</div>
+    <div id="reviewCustomerQrResult" class="review-customer-qr-result hidden"></div>
+    <input id="reviewCustomerQrManual" class="art-input redeem-manual-input" placeholder="" aria-label="Customer QR code">
+    <button id="reviewCustomerQrManualButton" class="art-button redeem-manual-submit" type="button" aria-label="Show entered QR code"></button>
+    <p id="reviewCustomerQrMessage" class="art-message redeem-message"></p>
+    <button id="reviewCustomerQrClose" class="art-button redeem-back-hotspot" type="button" aria-label="Close QR scanner"></button>
+    <button id="reviewCustomerQrRescan" class="art-button redeem-apply-hotspot" type="button" aria-label="Scan again"></button>
+  </div>
+</div>
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="./app.js?v=customer-qr-screen-v1"></script>
 <script>
 document.getElementById('confirmCash').addEventListener('click',()=>document.getElementById('reviewCashReceived').dispatchEvent(new Event('input',{bubbles:true})));
 </script>
