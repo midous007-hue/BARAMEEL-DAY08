@@ -395,3 +395,13 @@
 .review-lines .order-line,.review-lines .order-line span:first-child,.review-lines .order-line span:last-child{font-size:4.25cqw!important;font-weight:900!important;line-height:1!important}.review-lines .order-line span:last-child{font-size:4.4cqw!important}
 .review-items-value,.review-subtotal-value,.review-redeem-value,.review-total-marks-value{font-size:4cqw!important;font-weight:900!important}.review-due-value,.review-change-value,.review-cash-input{font-size:4.25cqw!important;font-weight:900!important}
 @media(max-width:600px){.slip-item-code{font-size:4.15cqw!important}.slip-item-name{font-size:3.65cqw!important}.slip-item-qty{font-size:4.8cqw!important}.review-lines .order-line,.review-lines .order-line span:first-child{font-size:4.25cqw!important}.review-lines .order-line span:last-child{font-size:4.4cqw!important}}
+
+/* Shift End order range: centre the two serials inside the two printed ORDER RANGE boxes. */
+.shift-end-order-start-value{
+ left:74.8%!important;top:24.85%!important;width:8.0%!important;height:2.35%!important;
+ font-size:2.65cqw!important;
+}
+.shift-end-order-end-value{
+ left:88.0%!important;top:24.85%!important;width:8.3%!important;height:2.35%!important;
+ font-size:2.65cqw!important;
+}
