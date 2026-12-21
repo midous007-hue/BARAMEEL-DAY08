@@ -435,3 +435,6 @@
   flex:0 0 12.1%!important;height:12.1%!important;min-height:12.1%!important;
   margin:0!important;transform:none!important;
 }
+
+/* Make the existing top-left shift-close control clearly discoverable. */
+.item-menu-hotspot::after{content:"END SHIFT";position:absolute;left:0;top:100%;width:100%;min-height:2.8cqw;display:flex;align-items:center;justify-content:center;padding:.25cqw .5cqw;border-radius:0 0 1.2cqw 1.2cqw;background:rgba(8,45,72,.94);color:#fff0d6;font:900 1.75cqw/1 'Roboto Condensed',Arial,sans-serif;letter-spacing:.02em;white-space:nowrap;pointer-events:none}
