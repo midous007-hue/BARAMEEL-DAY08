@@ -14,7 +14,7 @@ Change these temporary PINs from the Owner console as soon as testing begins.
 ## Screens
 
 - `/cashier/` — login.
-- `/cashier/shift-start.html` — open shift, opening float, notebook serials.
+- `/cashier/shift-start.html` — open shift, opening float and first physical order serial; add a new paper book mid-shift using the next expected serial.
 - `/cashier/pos.html` — CD System item entry / QR order scan and Marks redemption.
 - `/cashier/review-order.html` — Review Order with Edit, Cancel Order and Issue Order.
 - `/cashier/order-slip.html` — order/paper number and print view.
@@ -31,7 +31,7 @@ The Owner can change names, family, Marks price and active/inactive status. EGP 
 
 - Customer Marks use the existing `players.marks` wallet. Redemption is capped by the amount due and deducted only when the order is issued; the change is recorded in `marks_transactions`.
 - Cashier orders require received cash to cover the due amount; change is calculated server-side.
-- Global order numbers use a PostgreSQL identity sequence. Notebook paper numbers increment under a row lock within each notebook. Voided/cancelled numbers are not reused.
+- Printed order numbers are the continuous physical paper serials entered when a shift starts. Each issued or skipped number is consumed exactly once; the next shift starts at the last consumed serial + 1. When a paper book is changed mid-shift, the next expected order number becomes the new book's starting serial. There is no 50-form limit or 1/50 counter. Internal notebook offsets are database bookkeeping only and are never shown to cashiers.
 - Customer app QR orders are pending for 15 minutes. The `customer-orders` Edge Function is deployed; the customer-side app still needs to call it to generate order QR codes for the cashier QR tab.
 - Shift closing subtracts opening float and recorded withdrawals from denomination-counted cash, then compares net count against order cash received less change.
 
