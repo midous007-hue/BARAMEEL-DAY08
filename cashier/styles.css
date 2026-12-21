@@ -405,3 +405,23 @@
  left:88.0%!important;top:24.85%!important;width:8.3%!important;height:2.35%!important;
  font-size:2.65cqw!important;
 }
+
+
+/* Larger, aligned live values inside the cashier artwork fields. */
+.shift-start-screen .shift-notebook-rows .input{
+  width:100%!important;height:100%!important;display:flex!important;align-items:center!important;
+  font-size:clamp(20px,5.2cqw,48px)!important;font-weight:900!important;line-height:1!important;
+  text-align:center!important;letter-spacing:.035em!important;
+}
+.shift-start-screen .shift-notebook-action-label{
+  display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+  font-size:clamp(11px,2.7cqw,24px)!important;font-weight:900!important;line-height:1.05!important;
+}
+.review-lines .order-line{box-sizing:border-box!important;min-height:12.1%!important;overflow:hidden!important}
+.review-lines .order-line span{display:block;min-width:0;line-height:1.08!important}
+.review-lines .order-line span:first-child{font-size:clamp(15px,3.55cqw,34px)!important}
+.review-lines .order-line span:last-child{font-size:clamp(16px,3.8cqw,36px)!important}
+.review-items-value,.review-subtotal-value,.review-redeem-value,.review-total-marks-value,
+.review-due-value,.review-change-value,.review-cash-input{
+  font-weight:900!important;line-height:1!important;font-variant-numeric:tabular-nums;
+}
