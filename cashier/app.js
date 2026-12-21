@@ -57,6 +57,7 @@
       SHIFT_ALREADY_ACTIVE: "YOU ALREADY HAVE AN OPEN SHIFT.",
       SHIFT_NOT_ACTIVE: "START A SHIFT BEFORE CREATING AN ORDER.",
       NOTEBOOK_REQUIRED: "ENTER AT LEAST ONE NOTEBOOK SERIAL.",
+      ORDER_SERIAL_NOT_NEXT: "THE NEXT PAPER ORDER NUMBER MUST CONTINUE THE LAST USED SERIAL.",
       NOTEBOOK_ALREADY_IN_USE: "THIS NOTEBOOK IS ALREADY IN USE BY ANOTHER OPEN SHIFT.",
       NOTEBOOK_NOT_ASSIGNED: "SELECT A NOTEBOOK ASSIGNED TO THIS SHIFT.",
       ITEM_INVALID: "ONE OF THE ITEMS IS UNAVAILABLE. REFRESH THE SCREEN.",
@@ -228,10 +229,7 @@
           renderFirstOrderInput(currentExpectedOrderNo, true);
           if (serialCaption) serialCaption.textContent = "NEXT ORDER NUMBER";
           if (changeNotebookButton) changeNotebookButton.disabled = false;
-          if (Number(me.shift.current_paper_no || 1) > 50) {
-            forceNotebookChange = true;
-            if (actionLabel) actionLabel.textContent = "NOTEBOOK FULL • ADD NEXT BOOK";
-          } else if (actionLabel) actionLabel.textContent = "CHANGE NOTEBOOK";
+          if (actionLabel) actionLabel.textContent = "ADD NEW PAPER BOOK";
           notice(errorEl, "");
         } else {
           bindDeviceClock("shiftStartTime", true);
@@ -239,7 +237,7 @@
           renderFirstOrderInput(suggested, false);
           if (serialCaption) serialCaption.textContent = "FIRST ORDER NUMBER";
           if (changeNotebookButton) changeNotebookButton.disabled = true;
-          if (actionLabel) actionLabel.textContent = "50 FORMS • ORIGINAL + COPY";
+          if (actionLabel) actionLabel.textContent = "ENTER FIRST ORDER NUMBER";
         }
       } catch (error) { notice(errorEl, friendly(error.code || error.message)); }
     })();
@@ -259,8 +257,8 @@
       try {
         if (activeShift) {
           if (firstOrderNo !== currentExpectedOrderNo) throw Object.assign(new Error("ORDER_SERIAL_NOT_NEXT"), { code: "ORDER_SERIAL_NOT_NEXT" });
-          if (forceNotebookChange || Number(activeShift.current_paper_no || 1) > 50) {
-            await api("add_notebook", { serial: currentExpectedOrderNo });
+          if (forceNotebookChange) {
+            await api("add_notebook", { serial: firstOrderNo });
           }
           location.replace("./pos.html"); return;
         }
@@ -519,10 +517,6 @@
       try {
         me = await ensureSession();
         if (!me.shift) { location.replace("./shift-start.html"); return; }
-        if (Number(me.shift.current_paper_no || 1) > 50) {
-          location.replace("./shift-start.html?notebook-full=1");
-          return;
-        }
         setText("cashierBadge", me.cashier.name.toUpperCase());
         bindDeviceClock("shiftStarted", false);
         const select = $("notebookSelect");
@@ -631,7 +625,7 @@
             : null;
           const firstOrderNo = Number(bookMeta?.serial || book?.notebook_serial || wantedSerial);
           const paperNo = Number(bookMeta?.next_paper_no || identity.shift.current_paper_no || 1);
-          if (firstOrderNo > 0 && paperNo >= 1 && paperNo <= 50) {
+          if (firstOrderNo > 0 && paperNo >= 1) {
             draft.notebook_serial = String(book?.notebook_serial || wantedSerial);
             showPaperSequence(firstOrderNo + paperNo - 1, paperNo);
           } else {
@@ -649,7 +643,7 @@
         if (!paperSequence || skipPaperButton.disabled) return;
         const skippedOrderNo = paperSequence.order_no;
         const skippedPaperNo = paperSequence.paper_no;
-        if (!confirm("Skip damaged paper form " + skippedPaperNo + " (printed order " + skippedOrderNo + ")? This number will not be reused.")) return;
+        if (!confirm("Skip damaged order number " + skippedOrderNo + "? This number will not be reused.")) return;
         skipPaperButton.disabled = true;
         notice($("reviewError"), "");
         try {
@@ -657,15 +651,14 @@
             notebook_serial: draft.notebook_serial,
             reason: "DAMAGED_FORM"
           });
-          if (result.next_order_no != null && result.next_paper_no <= 50) {
+          if (result.next_order_no != null) {
             showPaperSequence(result.next_order_no, result.next_paper_no);
-            notice($("reviewError"), "FORM " + skippedPaperNo + " SKIPPED. NEXT ORDER: " + result.next_order_no + ".", "success");
+            notice($("reviewError"), "ORDER NUMBER " + skippedOrderNo + " SKIPPED. NEXT ORDER: " + result.next_order_no + ".", "success");
           } else {
             paperSequence = null;
             setText("reviewOrderNo", "—");
-            setText("reviewPaperNo", "FULL");
             skipPaperButton.disabled = true;
-            notice($("reviewError"), "THE NOTEBOOK IS FULL. CHANGE TO A NEW NOTEBOOK.", "warning");
+            notice($("reviewError"), "UNABLE TO DETERMINE THE NEXT ORDER NUMBER.", "warning");
           }
         } catch (error) {
           notice($("reviewError"), friendly(error.code || error.message));
