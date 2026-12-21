@@ -5,11 +5,11 @@ permalink: /cashier/review-order.html
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#092b45"><title>BARAMEEL — REVIEW ORDER</title>
-<link rel="stylesheet" href="./styles.css?v=arcade-legible-v20"><script src="../config.js?v=arcade-legible-v20"></script>
+<link rel="stylesheet" href="./styles.css?v=order-sequence-slip-v21"><script src="../config.js?v=order-sequence-slip-v21"></script>
 </head><body class="art-page">
 <main id="reviewRoot" class="art-screen review-screen">
 <img class="screen-art" src="./assets/screens/04-review-order.webp" alt="BARAMEEL REVIEW ORDER">
-<div id="reviewOrderNo" class="review-order-number">—</div><div id="reviewPaperNo" class="review-paper-number">—</div>
+<div id="reviewOrderNo" class="review-order-number">—</div><div id="reviewPaperNo" class="review-paper-number" aria-hidden="true"></div>
 <button id="skipPaperButton" class="art-button review-skip-paper-hotspot" type="button" aria-label="Skip damaged paper form" title="Skip damaged paper form">×</button>
 <div id="reviewLines" class="review-lines"></div>
 <div id="reviewQty" class="review-items-value">0</div>
@@ -27,7 +27,7 @@ permalink: /cashier/review-order.html
 <button id="cancelOrderButton" class="art-button review-cancel-hotspot" type="button" aria-label="Cancel order"></button>
 <button id="issueOrderButton" class="art-button review-issue-hotspot" type="button" disabled aria-label="Issue order"></button>
 </main>
-<script src="./app.js?v=arcade-legible-v20"></script>
+<script src="./app.js?v=order-sequence-slip-v21"></script>
 <script>
 document.getElementById('confirmCash').addEventListener('click',()=>document.getElementById('reviewCashReceived').dispatchEvent(new Event('input',{bubbles:true})));
 </script>
