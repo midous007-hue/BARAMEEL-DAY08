@@ -109,6 +109,41 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
   }
 
+  // Small, local arcade-style UI sounds. Audio starts only after an explicit user gesture.
+  let cashierAudioContext = null;
+  function playArcadeSound(kind = "select", level = 1) {
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!cashierAudioContext) cashierAudioContext = new AudioContextClass();
+      const ctx = cashierAudioContext;
+      const play = () => {
+        if (kind === "cancel") {
+          const osc = ctx.createOscillator(), gain = ctx.createGain(), start = ctx.currentTime;
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(620, start);
+          osc.frequency.exponentialRampToValueAtTime(185, start + 0.19);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(0.052, start + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.21);
+          osc.connect(gain); gain.connect(ctx.destination); osc.start(start); osc.stop(start + 0.23);
+          return;
+        }
+        const pitch = Math.min(1.16, 1 + Math.max(0, Number(level || 1) - 1) * 0.035);
+        [[620 * pitch, 0], [930 * pitch, 0.045]].forEach(([frequency, delay]) => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain(), start = ctx.currentTime + delay;
+          osc.type = "square"; osc.frequency.setValueAtTime(frequency, start);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(0.035, start + 0.006);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.095);
+          osc.connect(gain); gain.connect(ctx.destination); osc.start(start); osc.stop(start + 0.11);
+        });
+      };
+      if (ctx.state === "suspended") ctx.resume().then(play).catch(() => {});
+      else play();
+    } catch {}
+  }
+
   // Login screen
   const loginForm = $("loginForm");
   if (loginForm) {
@@ -355,6 +390,10 @@
         button.style.width = position[2] + "%";
         button.style.height = position[3] + "%";
         button.setAttribute("aria-label", item.code + " " + item.name + ", " + fmt(item.marks,0) + " Marks");
+        const codeLabel = document.createElement("strong");
+        codeLabel.className = "item-code-label";
+        codeLabel.textContent = item.code;
+        button.append(codeLabel);
         if (qty) {
           const badge = document.createElement("span");
           badge.className = "item-qty-value";
@@ -367,6 +406,7 @@
           didHold = false;
           holdTimer = window.setTimeout(() => {
             didHold = true;
+            if (Number(cart[item.code] || 0) > 0) playArcadeSound("cancel");
             delete cart[item.code];
             renderCatalog();
             renderTotals();
@@ -378,6 +418,7 @@
         button.addEventListener("click", () => {
           if (didHold) return;
           cart[item.code] = Math.min(99, qty + 1);
+          playArcadeSound("select", qty + 1);
           renderCatalog();
           renderTotals();
         });
@@ -671,6 +712,7 @@
       $("editOrderButton").addEventListener("click", () => location.href = "./pos.html");
       $("cancelOrderButton").addEventListener("click", async () => {
         if (!confirm("CANCEL THIS ORDER?")) return;
+        playArcadeSound("cancel");
         const button = $("cancelOrderButton");
         button.disabled = true;
         try {
@@ -729,16 +771,31 @@
     const issued = loadIssued();
     if (!issued) location.replace("./pos.html");
     else {
-      setText("slipOrderNo", issued.printed_order_no || issued.order_no);
-      setText("slipPaperNo", issued.paper_no);
+      setText("slipOrderNo", fmt(issued.printed_order_no || issued.order_no,0));
+      setText("slipPaperNo", String(issued.paper_no || 1).padStart(2,"0") + "/50");
       setText("slipNotebook", issued.notebook_serial);
       setText("slipTotalQty", fmt(issued.items_qty,0));
       setText("slipTotalMarks", fmt(issued.total_marks,0));
       setText("slipTotalEgp", money(Number(issued.total_egp) - Number(issued.discount_egp) - Number(issued.redeem_egp)));
       setText("slipChange", money(issued.change_egp));
-      $("slipLines").innerHTML = (issued.items || []).map(item =>
-        '<tr><td>' + String(item.item_code).replaceAll("<","&lt;") + (item.name ? ' — '+String(item.name).replaceAll("<","&lt;") : '') + '</td><td>' + fmt(item.qty,0) + '</td></tr>'
-      ).join("");
+      const slipRows = $("slipLines");
+      slipRows.replaceChildren();
+      (issued.items || []).forEach(item => {
+        const row = document.createElement("tr");
+        const itemCell = document.createElement("td");
+        const code = document.createElement("strong");
+        code.className = "slip-item-code";
+        code.textContent = String(item.item_code || item.code || "");
+        const name = document.createElement("span");
+        name.className = "slip-item-name";
+        name.textContent = String(item.name || item.commercial_name || "");
+        itemCell.append(code, name);
+        const qtyCell = document.createElement("td");
+        qtyCell.className = "slip-item-qty";
+        qtyCell.textContent = fmt(item.qty,0);
+        row.append(itemCell, qtyCell);
+        slipRows.append(row);
+      });
       $("printOrderButton").addEventListener("click", () => window.print());
       $("newOrderButton").addEventListener("click", () => {
         clearDraft(); clearIssued(); cartCleanup(); location.replace("./pos.html");

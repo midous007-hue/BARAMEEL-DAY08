@@ -344,3 +344,36 @@
 .shift-start-screen .shift-notebook-rows .input{text-align:center!important;padding:0 1%!important}
 .pos-notebook-value{left:42%!important;width:20%!important;height:3.3%!important;top:8.3%!important;display:flex!important;align-items:center!important;justify-content:center!important;border:0!important;background:transparent!important;color:#fff!important;font:900 2.85cqw/1 'Roboto Condensed',Arial,sans-serif!important;text-align:center!important;letter-spacing:.015em}
 .pos-cart-total-value{left:70%!important;top:91.3%!important;width:23%!important;height:4.4%!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#092b45!important;font-size:2.45cqw!important;font-weight:900!important;text-align:center!important;white-space:nowrap!important}
+
+/* V20 ORDER SLIP: six live rows occupy the six printed item slots exactly. */
+.slip-order-number,.slip-paper-number{top:19.35%!important;height:3.7%!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#082d48!important;font-family:'Roboto Condensed',Arial,sans-serif!important;font-size:3.8cqw!important;font-weight:900!important;line-height:1!important;white-space:nowrap!important}
+.slip-order-number{left:16.8%!important;width:31%!important}.slip-paper-number{left:67.3%!important;width:28.5%!important}
+.slip-lines{left:3.5%!important;top:31.8%!important;width:93%!important;height:29.7%!important;display:block!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none!important;border-collapse:collapse!important}
+.slip-lines::-webkit-scrollbar{display:none!important}
+.slip-lines tbody{display:grid!important;width:100%!important;height:100%!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(6,minmax(0,1fr))!important;grid-auto-rows:minmax(16.666%,auto)!important;gap:.5cqw!important;align-content:start!important}
+.slip-lines tr{display:grid!important;grid-template-columns:64% 36%!important;align-items:center!important;width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important}
+.slip-lines td{display:flex!important;align-items:center!important;height:100%!important;min-height:0!important;padding:0 2.6%!important;vertical-align:middle!important;color:#082d48!important;font-family:'Roboto Condensed',Arial,sans-serif!important;font-size:3.35cqw!important;font-weight:900!important;line-height:1!important;overflow:hidden!important;white-space:nowrap!important}
+.slip-lines td:first-child{width:100%!important;flex-direction:row!important;justify-content:flex-start!important;gap:1cqw!important;text-align:left!important}
+.slip-lines td:last-child{width:100%!important;justify-content:center!important;text-align:center!important;font-size:4.35cqw!important;font-weight:900!important;color:#082d48!important}
+.slip-item-code{flex:0 0 auto;color:#082d48;font-size:3.65cqw;font-weight:900;letter-spacing:-.025em}
+.slip-item-name{min-width:0;overflow:hidden;text-overflow:clip;color:#173f59;font-size:3.15cqw;font-weight:800;line-height:1;text-transform:uppercase}
+.slip-total-items,.slip-total-marks{left:67%!important;width:27%!important;height:4%!important;display:flex!important;align-items:center!important;justify-content:center!important;font-family:'Roboto Condensed',Arial,sans-serif!important;font-size:4cqw!important;font-weight:900!important;line-height:1!important;white-space:nowrap!important}
+.slip-total-items{top:65%!important;color:#082d48!important}.slip-total-marks{top:71.55%!important;color:#082d48!important}
+.slip-total-egp,.slip-change-value{display:none!important}
+
+/* V20 REVIEW: larger item codes, quantities and totals with dark ink in pale fields. */
+.review-lines .order-line,.review-lines .order-line span:first-child,.review-lines .order-line span:last-child{font-size:4cqw!important;font-weight:900!important;line-height:1!important}
+.review-lines .order-line span:first-child{letter-spacing:.005em!important}.review-lines .order-line span:last-child{font-size:4.15cqw!important}
+.review-items-value,.review-subtotal-value,.review-redeem-value{font-size:3.75cqw!important;font-weight:900!important;color:#082d48!important}
+.review-total-marks-value{color:#082d48!important;font-size:3.75cqw!important;font-weight:900!important}
+.review-due-value,.review-change-value{font-size:4cqw!important;font-weight:900!important}
+.review-cash-input{font-size:4cqw!important;font-weight:900!important;color:#082d48!important}
+.review-order-number,.review-paper-number{font-size:3.2cqw!important;font-weight:900!important}
+
+/* V20 ITEM ENTRY: crisp item-code overlay and larger white-on-red quantity badge. */
+.item-code-label{position:absolute!important;left:0!important;top:7%!important;width:47%!important;height:86%!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;padding:0 0 0 6%!important;margin:0!important;border:0!important;border-radius:1cqw!important;background:rgba(255,240,214,.99)!important;color:#082d48!important;font-family:'Roboto Condensed',Arial,sans-serif!important;font-size:4.15cqw!important;font-weight:900!important;line-height:1!important;letter-spacing:-.025em!important;white-space:nowrap!important;pointer-events:none!important}
+.item-qty-value{left:58%!important;top:8%!important;width:38%!important;height:84%!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;border:.5cqw solid #8f1016!important;border-radius:1.35cqw!important;background:#df241c!important;color:#fff!important;font-family:'Roboto Condensed',Arial,sans-serif!important;font-size:4.9cqw!important;font-weight:900!important;line-height:1!important;text-shadow:0 .1cqw .1cqw rgba(0,0,0,.25)!important;box-shadow:0 .26cqw 0 #861016,inset 0 0 0 .2cqw rgba(255,245,220,.9),0 .25cqw .5cqw rgba(8,35,54,.2)!important}
+.item-qty-value[data-digits="2"]{font-size:4.15cqw!important}
+.pos-cart-total-value{font-size:3.2cqw!important;font-weight:900!important}
+.pos-cashier-value,.pos-shift-value{font-size:3.05cqw!important}.pos-notebook-value{font-size:3.35cqw!important;font-weight:900!important}
+@media(max-width:600px){.slip-item-code{font-size:3.75cqw}.slip-item-name{font-size:3.25cqw}.slip-lines td:last-child{font-size:4.45cqw!important}.review-lines .order-line,.review-lines .order-line span:first-child{font-size:4cqw!important}.review-lines .order-line span:last-child{font-size:4.15cqw!important}.review-items-value,.review-subtotal-value,.review-redeem-value,.review-total-marks-value{font-size:3.75cqw!important}.item-code-label{font-size:4.15cqw!important}.item-qty-value{font-size:4.9cqw!important}.item-qty-value[data-digits="2"]{font-size:4.15cqw!important}}
