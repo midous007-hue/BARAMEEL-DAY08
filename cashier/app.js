@@ -805,16 +805,12 @@
       items.forEach(item => {
         const row = document.createElement("div"); row.className = "slip-row";
         const itemCell = document.createElement("div"); itemCell.className = "slip-item-cell";
+        const check = document.createElement("span"); check.className = "slip-item-check"; check.setAttribute("aria-hidden","true");
         const code = document.createElement("strong"); code.className = "slip-item-code"; code.textContent = String(item.item_code || item.code || "");
         const name = document.createElement("span"); name.className = "slip-item-name"; name.textContent = String(item.name || item.commercial_name || "");
-        itemCell.append(code,name);
+        itemCell.append(check,code,name);
         const qtyCell = document.createElement("div"); qtyCell.className = "slip-item-qty"; qtyCell.textContent = fmt(item.qty,0);
         row.append(itemCell,qtyCell); slipRows.append(row);
-      });
-      $("markOrderButton")?.addEventListener("click", () => {
-        const button = $("markOrderButton");
-        button.classList.toggle("marked");
-        notice(button, button.classList.contains("marked") ? "ORDER CHECKLIST CONFIRMED." : "");
       });
       $("newOrderButton").addEventListener("click", () => {
         clearDraft(); clearIssued(); cartCleanup(); location.replace("./pos.html");
