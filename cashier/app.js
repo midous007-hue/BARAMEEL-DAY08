@@ -348,10 +348,6 @@
         button.style.width = position[2] + "%";
         button.style.height = position[3] + "%";
         button.setAttribute("aria-label", item.code + " " + item.name + ", " + fmt(item.marks,0) + " Marks");
-        const codeLabel = document.createElement("strong");
-        codeLabel.className = "item-code-label";
-        codeLabel.textContent = item.code;
-        button.append(codeLabel);
         if (qty) {
           const badge = document.createElement("span");
           badge.className = "item-qty-value";
@@ -595,10 +591,14 @@
       try {
         customerQrScanner = new Html5Qrcode("reviewCustomerScanner");
         const cameras = await Html5Qrcode.getCameras();
-        const camera = cameras.find(c => /back|rear|environment/i.test(c.label)) || cameras[0];
-        if (!camera) throw new Error("NO_CAMERA");
-        await customerQrScanner.start(camera.id, { fps: 10, qrbox: { width: 230, height: 230 }, aspectRatio: 1 },
-          decoded => { void showCustomerQrValue(decoded); }, () => {});
+        const camera = cameras.find(c => /back|rear|environment/i.test(c.label));
+        if (camera) {
+          await customerQrScanner.start(camera.id, { fps: 10, qrbox: { width: 230, height: 230 }, aspectRatio: 1 },
+            decoded => { void showCustomerQrValue(decoded); }, () => {});
+        } else {
+          await customerQrScanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 230, height: 230 }, aspectRatio: 1 },
+            decoded => { void showCustomerQrValue(decoded); }, () => {});
+        }
       } catch {
         await stopCustomerQrScanner();
         $("reviewCustomerScannerFallback").textContent = "ALLOW CAMERA ACCESS OR ENTER THE QR VALUE BELOW.";
@@ -811,7 +811,11 @@
         const qtyCell = document.createElement("div"); qtyCell.className = "slip-item-qty"; qtyCell.textContent = fmt(item.qty,0);
         row.append(itemCell,qtyCell); slipRows.append(row);
       });
-      $("printOrderButton").addEventListener("click", () => window.print());
+      $("markOrderButton")?.addEventListener("click", () => {
+        const button = $("markOrderButton");
+        button.classList.toggle("marked");
+        notice(button, button.classList.contains("marked") ? "ORDER CHECKLIST CONFIRMED." : "");
+      });
       $("newOrderButton").addEventListener("click", () => {
         clearDraft(); clearIssued(); cartCleanup(); location.replace("./pos.html");
       });
