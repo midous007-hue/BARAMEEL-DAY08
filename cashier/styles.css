@@ -481,3 +481,7 @@
 .slip-item-code{flex:0 0 auto!important}
 .slip-checklist-label{position:absolute;z-index:9;left:49%;top:83.4%;width:48%;height:7%;display:flex;align-items:center;justify-content:center;border-radius:999px;background:#f04a0d;color:#fff8eb;font:900 3.4cqw/1 'Roboto Condensed',Arial,sans-serif;text-align:center}
 .slip-checklist-label::after{content:"ORDER CHECKLIST"}
+
+/* The Shift Start artwork already contains these captions; don't paint a second copy over them. */
+.shift-start-screen .shift-time-caption,
+.shift-start-screen .shift-notebook-action-label{display:none!important}
