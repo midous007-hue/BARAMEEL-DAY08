@@ -474,3 +474,10 @@
  .item-qr-hotspot{left:51%;top:12.5%;width:46%;height:5%}
  .review-customer-qr-hotspot{left:53%;top:47.2%;width:44%;height:16.2%}
 }
+
+/* Order Slip is a visual preparation checklist; it is not a printer workflow. */
+.slip-item-check{flex:0 0 3.9cqw;width:3.9cqw;height:3.9cqw;border:2px solid #082d48;border-radius:.45cqw;background:#fff8eb;display:block}
+.slip-item-cell{gap:1.1cqw!important}
+.slip-item-code{flex:0 0 auto!important}
+.slip-checklist-label{position:absolute;z-index:9;left:49%;top:83.4%;width:48%;height:7%;display:flex;align-items:center;justify-content:center;border-radius:999px;background:#f04a0d;color:#fff8eb;font:900 3.4cqw/1 'Roboto Condensed',Arial,sans-serif;text-align:center}
+.slip-checklist-label::after{content:"ORDER CHECKLIST"}
