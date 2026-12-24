@@ -77,14 +77,11 @@
       const nameEl = document.createElement("h4");
       nameEl.className = "product-name";
       nameEl.textContent = name;
-      const desc = document.createElement("p");
-      desc.className = "product-description";
-      desc.textContent = "Product ingredients and description will be connected to the approved menu data.";
-      const prices = document.createElement("div");
+            const prices = document.createElement("div");
       prices.className = "product-prices";
-      prices.innerHTML = '<span class="price-egp"></span><span class="price-marks"></span>';
-      prices.querySelector(".price-egp").textContent = money(price) + " EGP";
+      prices.innerHTML = '<span class="price-marks"></span><span class="price-egp"></span>';
       prices.querySelector(".price-marks").textContent = money(marks) + " MARKS";
+      prices.querySelector(".price-egp").textContent = money(price) + " EGP";
       const quantityRow = document.createElement("div");
       quantityRow.className = "quantity-row";
       quantityRow.innerHTML = '<span class="quantity-label">QUANTITY</span><div class="quantity-control"><button type="button" data-delta="-1" aria-label="Decrease quantity">−</button><output class="quantity-value">0</output><button type="button" data-delta="1" aria-label="Increase quantity">+</button></div>';
@@ -98,7 +95,7 @@
         buttons[0].disabled = next===0;
         updateBasket();
       }));
-      info.append(codeEl,nameEl,desc,prices,quantityRow);
+      info.append(codeEl,nameEl,prices,quantityRow);
       card.append(visual,info);
       list.append(card);
     });
