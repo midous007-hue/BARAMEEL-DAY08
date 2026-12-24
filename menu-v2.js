@@ -139,7 +139,7 @@
     nav.querySelectorAll(".family-tab").forEach(tab=>{
       const selected=tab.dataset.family===active;
       tab.classList.toggle("is-active",selected);
-      if(selected)tab.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
+      // Family navigation is a fixed grid; do not scroll tabs into view while the user scrolls the page.
     });
   },{rootMargin:"-145px 0px -58% 0px",threshold:[0,.15,.35,.6]});
   document.querySelectorAll("[data-family-section]").forEach(section=>observer.observe(section));
