@@ -922,3 +922,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .qr-live-panel .qr-camera-shell #orderScanner video{object-fit:contain!important;background:#102d45!important}
 .qr-live-panel .qr-camera-shell #orderScanner canvas{display:none!important}
 .qr-live-panel .qr-camera-shell #orderScanner #qr-shaded-region{border-width:0!important}
+
+/* Visual refinements requested: horizontal brand ribbon and high-contrast selected CD cards */
+.pos-redesign-page .pos-family-heading{border-bottom:6px solid transparent!important;border-image:linear-gradient(90deg,#14234f 0 18%,#168b91 18% 36%,#f2a93b 36% 58%,#f0642a 58% 80%,#14234f 80% 100%) 1!important}
+.pos-redesign-page .pos-code-card.selected{background:#f0642a!important;border-color:#a92b1c!important;color:#fff!important;box-shadow:0 3px 0 #8c2418!important}
+.pos-redesign-page .pos-code-card.selected .pos-code-label{color:#fff!important}
+.pos-redesign-page .pos-code-card.selected .pos-code-quantity{border:3px solid #b51226!important;background:#fff!important;color:#b51226!important}
+.pos-redesign-page .pos-code-quantity{font-size:21px!important;font-weight:1000!important}
+.pos-redesign-page .pos-family-heading:after{content:"";display:block}
+.pos-redesign-page .pos-redeem-button{display:none!important}
