@@ -108,18 +108,18 @@
   function updateBasket(){
     const t=totals();
     basketMeta.textContent=t.count ? t.count+" item"+(t.count===1?"":"s")+" selected" : "No items selected";
-    basketTotal.textContent=money(t.total)+" EGP";
+    basketTotal.textContent=money(t.total*10)+" MARKS";
     buildButton.disabled=!t.count;
     document.getElementById("sheetBuild").disabled=!t.count;
-    sheetTotal.textContent=money(t.total)+" EGP";
+    sheetTotal.textContent=money(t.total*10)+" MARKS";
     lines.replaceChildren();
     selectedItems().forEach(({item,qty})=>{
       const line=document.createElement("div");line.className="basket-line";
       const left=document.createElement("div");
       const name=document.createElement("strong");name.textContent=item.name;
-      const detail=document.createElement("small");detail.textContent=item.code+" · "+qty+" × "+money(item.price)+" EGP";
+      const detail=document.createElement("small");detail.textContent=item.code+" · "+qty+" × "+money(item.marks)+" MARKS";
       left.append(name,detail);
-      const total=document.createElement("span");total.className="basket-line-total";total.textContent=money(qty*item.price)+" EGP";
+      const total=document.createElement("span");total.className="basket-line-total";total.textContent=money(qty*item.marks)+" MARKS";
       line.append(left,total);lines.append(line);
     });
   }
@@ -130,9 +130,9 @@
   backdrop.addEventListener("click",closeSheet);
   document.getElementById("buildOrder").addEventListener("click",openSheet);
   document.getElementById("sheetBuild").addEventListener("click",()=>{
-    const summary=selectedItems().map(({item,qty})=>({code:item.code,name:item.name,quantity:qty,unit_price_egp:item.price,unit_marks:item.marks}));
-    sessionStorage.setItem("barameel-menu-draft",JSON.stringify(summary));
-    alert("Basket is ready for the Order Review screen. Checkout integration will be connected in the next step.");
+    const draft=selectedItems().map(({item,qty})=>({code:item.code,quantity:qty}));
+    sessionStorage.setItem("barameel-menu-draft",JSON.stringify(draft));
+    window.location.href="./customer-order.html?from=menu-v2";
   });
 
   const observer=new IntersectionObserver(entries=>{
