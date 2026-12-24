@@ -13,6 +13,7 @@
     {code:"T",name:"UNASSIGNED FAMILY",items:[["T01","TAMTAM",75,750]]}
   ];
   const descriptions = {"C01":"Sausage and mozzarella, breaded and fried on a stick.","F01":"Beef burger with fries, mozzarella and crispy coating.","F02":"Beef luncheon, sausage and hot dog with melted cheese.","F03":"Chicken luncheon, sausage and shawarma with melted cheese.","G01":"Crispy fried cone filled with fries and cheese.","G02":"Crispy fried cone with fries, protein and cheese.","K01":"Baked patty with fries, sauces and crunchy pickles.","K02":"Baked patty with beef doner, fries and cheese.","K03":"Baked patty with crispy chicken, fries and cheese.","M01":"Golden kunafa roll with sweet filling and syrup.","R01":"Beef doner wrap with fries, cheese and tahini.","R02":"Chicken shawarma wrap with fries, cheese and garlic.","R03":"Crispy chicken wrap with fries, cheese and ranch.","R04":"Fries wrap with pickles and creamy cheddar sauce.","R05":"Crispy goulash rolls filled with minced meat and cheese.","S01":"Chocolate hazelnut soft serve in a cone.","V01":"Golden fries tossed with Barameel seasoning.","V02":"Loaded fries with cheddar, garlic sauce and pickles.","V03":"Large loaded fries with cheddar, garlic sauce and pickles.","V04":"Fries topped with chicken shawarma, cheddar and garlic.","V05":"Fries topped with beef doner, tahini and cheddar.","V06":"Fries topped with crispy chicken and paprika cheddar.","D01":"A refreshing Barameel drink.","T01":"Toasted pastry with a savoury or sweet filling."};
+  const ingredients = {"C01":"Sausage • Mozzarella • Panko","F01":"Beef • Fries • Mozzarella","F02":"Beef luncheon • Sausage • Cheese","F03":"Chicken luncheon • Sausage • Shawarma","G01":"Boree cone • Fries • Cheese","G02":"Boree cone • Fries • Protein • Cheese","K01":"Baked patty • Fries • Sauces • Pickles","K02":"Baked patty • Beef doner • Fries • Cheese","K03":"Baked patty • Crispy chicken • Fries • Cheese","M01":"Kunafa • Sweet filling • Syrup","R01":"Beef doner • Fries • Cheese • Tahini","R02":"Chicken shawarma • Fries • Cheese • Garlic","R03":"Crispy chicken • Fries • Cheese • Ranch","R04":"Tortilla • Fries • Pickles • Cheddar","R05":"Goulash • Minced meat • Cheese","S01":"Soft serve • Chocolate • Hazelnut","V01":"Fries • Barameel seasoning","V02":"Fries • Cheddar • Garlic sauce • Pickles","V03":"Fries • Cheddar • Garlic sauce • Pickles","V04":"Fries • Chicken shawarma • Cheddar • Garlic","V05":"Fries • Beef doner • Tahini • Cheddar","V06":"Fries • Crispy chicken • Paprika cheddar","D01":"Barameel drink","T01":"Toasted pastry • Filling"};
   const friesImages = {
     V01:"./assets/menu-families/fries/Retro Barameel Seasoned Fries Box.webp",
     V02:"./assets/menu-families/fries/BARAMEEL Loaded Fry Cone.webp",
@@ -100,7 +101,16 @@
       const description = document.createElement("p");
       description.className = "product-description";
       description.textContent = descriptions[code] || "Product details will be added after the final specification is approved.";
-      info.append(titleRow,description,prices,quantityRow);
+      const ingredientRow = document.createElement("div");
+      ingredientRow.className = "product-ingredients";
+      const ingredientLabel = document.createElement("span");
+      ingredientLabel.className = "ingredients-label";
+      ingredientLabel.textContent = "MAIN INGREDIENTS";
+      const ingredientText = document.createElement("span");
+      ingredientText.className = "ingredients-list";
+      ingredientText.textContent = ingredients[code] || "Details to be confirmed";
+      ingredientRow.append(ingredientLabel,ingredientText);
+      info.append(titleRow,description,ingredientRow,prices,quantityRow);
       card.append(visual,info);
       list.append(card);
     });
