@@ -1,76 +1,141 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#14234F"><title>BARAMEEL — YOUR ORDER</title>
+<meta name="theme-color" content="#14234F"><title>BARAMEEL — ORDER QR</title>
 <style>
 :root{--navy:#14234F;--orange:#F0642A;--gold:#F2A93B;--cream:#F5E9D2}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--navy);font-family:Arial,sans-serif}
-.order-shell{width:min(100%,760px);margin:auto;padding:18px 14px 115px}
-.order-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.order-head a{color:var(--navy);font-weight:800;text-decoration:none}.brand{font-size:24px;font-weight:1000;letter-spacing:1px}
-h1{font-size:26px;margin:8px 0}.sub{font-size:14px;opacity:.72;margin:0 0 18px}
-.order-group{margin:18px 0}.order-group h2{font-size:16px;letter-spacing:.08em;border-bottom:2px solid var(--navy);padding-bottom:7px}
-.product{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(20,35,79,.18)}
-.product strong{display:block;font-size:16px}.product small{display:block;margin-top:4px;opacity:.7;font-weight:700}
-.qty{display:flex;align-items:center;gap:10px}.qty button{width:34px;height:34px;border:2px solid var(--navy);border-radius:50%;background:transparent;color:var(--navy);font-size:20px;font-weight:900}.qty b{min-width:18px;text-align:center}
-.order-footer{position:fixed;bottom:0;left:0;right:0;background:var(--navy);color:white;padding:12px max(14px,calc((100vw - 730px)/2));box-shadow:0 -5px 20px #14234f22}
-.total-row{display:flex;justify-content:space-between;gap:8px;font-weight:900;margin-bottom:10px}
-.primary{width:100%;border:0;border-radius:14px;background:var(--orange);color:white;padding:15px;font-size:17px;font-weight:1000}
-.secondary{border:2px solid var(--navy);background:transparent;color:var(--navy);border-radius:12px;padding:10px 14px;font-weight:900}
-#orderStatus{min-height:22px;font-size:13px;font-weight:800;margin:8px 0;color:#b52b22}
-#qrPanel{display:none;text-align:center;background:white;border:3px solid var(--navy);border-radius:20px;padding:18px;margin-top:18px}
-#qrCanvas{display:flex;justify-content:center;margin:15px auto}#qrCanvas img,#qrCanvas canvas{max-width:100%;height:auto!important}
-.expiry{font-weight:900;color:#9b3d1e}
-</style></head><body>
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--cream)}
+body{margin:0;min-height:100vh;background:var(--cream);color:var(--navy);font-family:Arial,sans-serif}
+.order-shell{width:min(100%,700px);margin:auto;padding:18px 14px calc(28px + env(safe-area-inset-bottom))}
+.order-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:28px}
+.order-head a{color:var(--navy);font-weight:900;text-decoration:none}
+.brand{font-size:clamp(20px,6vw,28px);font-weight:1000;letter-spacing:1px}
+h1{font-size:clamp(25px,7vw,34px);margin:8px 0}
+.sub{font-size:15px;line-height:1.45;opacity:.75;margin:0 0 20px}
+#status{min-height:28px;margin:12px 0;color:#a33425;font-weight:850;font-size:14px}
+#qrPanel{display:none;text-align:center;background:#fff;border:3px solid var(--navy);border-radius:22px;padding:clamp(16px,5vw,28px);margin:18px 0}
+#qrCanvas{display:flex;justify-content:center;align-items:center;margin:18px auto;min-height:240px}
+#qrCanvas img,#qrCanvas canvas{display:block;max-width:100%;height:auto!important}
+.qr-title{font-size:clamp(24px,7vw,34px);margin:6px 0 12px}
+.meta{font-size:clamp(14px,4vw,18px);line-height:1.5;font-weight:900}
+.code-box{margin:18px 0 8px;padding:14px;border:2px dashed #d8c8aa;border-radius:14px;background:#fffaf1}
+.code-label{font-size:12px;font-weight:900;letter-spacing:.12em;opacity:.7}
+.order-code{display:block;margin:7px 0;font-size:clamp(24px,8vw,34px);font-weight:1000;letter-spacing:.08em;overflow-wrap:anywhere}
+.code-help{font-size:13px;line-height:1.4;color:#555;margin:0}
+.expiry{font-weight:950;color:#9b3d1e;font-size:18px;margin:16px 0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.action{min-height:50px;padding:11px 12px;border:2px solid var(--navy);border-radius:13px;background:#fff;color:var(--navy);font-size:15px;font-weight:950}
+.action.primary{grid-column:1/-1;background:var(--orange);border-color:var(--orange);color:#fff}
+.action:disabled{opacity:.45}
+#retry{display:none;width:100%;margin-top:14px}
+.note{font-size:12px;opacity:.65;line-height:1.45}
+@media(max-width:380px){.actions{grid-template-columns:1fr}.action.primary{grid-column:auto}}
+</style>
+</head>
+<body>
 <main class="order-shell">
 <header class="order-head"><a href="./world.html">← WORLD</a><div class="brand">BARAMEEL</div><span>ORDER</span></header>
-<h1>BUILD YOUR ORDER</h1><p class="sub">Choose your items, then show your order QR to the cashier. Orders expire after 15 minutes.</p>
-<div id="catalog"></div><p id="orderStatus" role="status"></p>
-<section id="qrPanel"><h2>YOUR ORDER QR</h2><div id="qrCanvas"></div><div id="qrOrderMeta"></div><p class="expiry" id="qrExpiry"></p><button id="newOrder" class="secondary" type="button">CREATE ANOTHER ORDER</button></section>
+<h1>YOUR ORDER</h1>
+<p class="sub">Your selected items are being submitted. Show the QR to the cashier, or give them the order code below.</p>
+<p id="status" role="status">PREPARING YOUR ORDER…</p>
+<section id="qrPanel" aria-live="polite">
+<h2 class="qr-title">YOUR ORDER QR</h2>
+<div id="qrCanvas"></div>
+<div id="qrOrderMeta" class="meta"></div>
+<div class="code-box">
+<div class="code-label">MANUAL ORDER CODE</div>
+<strong id="orderCode" class="order-code">—</strong>
+<p class="code-help">If the QR cannot be scanned, give this order number to the cashier.</p>
+</div>
+<p class="expiry" id="qrExpiry"></p>
+<div class="actions">
+<button id="saveQr" class="action" type="button">SAVE QR</button>
+<button id="shareQr" class="action" type="button">SHARE QR</button>
+<button id="copyCode" class="action" type="button">COPY ORDER CODE</button>
+<button id="newOrder" class="action primary" type="button">CREATE ANOTHER ORDER</button>
+</div>
+<p class="note">Keep this screen open until the cashier confirms the order. Orders expire after 15 minutes.</p>
+</section>
+<button id="retry" class="action primary" type="button">TRY AGAIN</button>
 </main>
-<footer class="order-footer"><div class="total-row"><span id="totalQty">0 ITEMS</span><span id="totalPrice">0 MARKS</span></div><button id="createOrder" class="primary" type="button" disabled>GENERATE ORDER QR</button></footer>
-<script src="./config.js?v=customer-order-flow-v1"></script><script src="./app.js?v=customer-order-flow-v1"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="./config.js?v=customer-order-flow-v2"></script>
+<script src="./app.js?v=customer-order-flow-v2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (()=>{
- const catalog=document.getElementById('catalog'),status=document.getElementById('orderStatus'),create=document.getElementById('createOrder');
- let items=[],cart={},locked=false;
- const money=n=>'EGP '+Number(n||0).toFixed(2);
- const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function totals(){let qty=0,egp=0,marks=0;items.forEach(x=>{const q=cart[x.code]||0;qty+=q;egp+=q*Number(x.price_egp||0);marks+=q*Number(x.marks||0)});return{qty,egp,marks}}
- function render(){
-  const groups=new Map();items.forEach(x=>{const k=x.family_name||x.family||'BARAMEEL';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)});
-  catalog.innerHTML='';
-  for(const [family,rows] of groups){const section=document.createElement('section');section.className='order-group';section.innerHTML='<h2>'+esc(family).toUpperCase()+'</h2>';
-   rows.forEach(item=>{const q=cart[item.code]||0,row=document.createElement('div');row.className='product';
-    row.innerHTML='<div><strong>'+esc(item.name)+'</strong><small>'+esc(item.code)+' • '+Number(item.marks||0)+' MARKS'+'</small></div><div class="qty"><button type="button" data-code="'+esc(item.code)+'" data-step="-1" aria-label="Remove one">−</button><b>'+q+'</b><button type="button" data-code="'+esc(item.code)+'" data-step="1" aria-label="Add one">+</button></div>';section.append(row);
-   });catalog.append(section)}
-  catalog.querySelectorAll('button[data-code]').forEach(b=>b.addEventListener('click',()=>{const code=b.dataset.code;cart[code]=Math.max(0,Math.min(99,(cart[code]||0)+Number(b.dataset.step)));render()}));
-  const t=totals();document.getElementById('totalQty').textContent=t.qty+' ITEMS';document.getElementById('totalPrice').textContent=t.marks.toLocaleString('en-US')+' MARKS';create.disabled=locked||t.qty===0;
+ const status=document.getElementById('status');
+ const panel=document.getElementById('qrPanel');
+ const retry=document.getElementById('retry');
+ let draft=[],created=null,creating=false;
+ const text=(id,value)=>document.getElementById(id).textContent=value;
+ function readDraft(){
+  try{const raw=sessionStorage.getItem('barameel-menu-draft');const parsed=JSON.parse(raw||'[]');return Array.isArray(parsed)?parsed.map(x=>({code:String(x.code||''),qty:Number(x.quantity??x.qty)||0})).filter(x=>x.code&&x.qty>0):[]}
+  catch{return []}
  }
- async function init(){
-  status.textContent='CONNECTING TO BARAMEEL WORLD…';
-  try{const player=await BR.syncPlayer();if(!player?.ok)throw new Error(player?.code||'PLAYER_SETUP_REQUIRED');
-   const result=await BR.customerOrderCatalog();if(!result.ok)throw new Error(result.code||'CATALOG_UNAVAILABLE');items=result.items||[];
-   try{const raw=sessionStorage.getItem('barameel-menu-draft');if(raw){const draft=JSON.parse(raw);(Array.isArray(draft)?draft:[]).forEach(row=>{const code=String(row.code||'');const quantity=Number(row.quantity??row.qty)||0;if(items.some(x=>x.code===code)&&quantity>0)cart[code]=Math.min(99,quantity)});sessionStorage.removeItem('barameel-menu-draft')}}catch{}
-   render();status.textContent='';
-  }catch(e){status.textContent='COULD NOT LOAD MENU: '+String(e.message||e).replaceAll('_',' ')}
+ function qrCanvas(){
+  return document.querySelector('#qrCanvas canvas')||null;
  }
- create.addEventListener('click',async()=>{
-  const selected=items.filter(x=>(cart[x.code]||0)>0).map(x=>({code:x.code,qty:cart[x.code]}));if(!selected.length||locked)return;
-  locked=true;render();status.textContent='CREATING YOUR ORDER…';
-  try{const result=await BR.createCustomerOrder(selected);if(!result.ok)throw new Error(result.code||'ORDER_CREATE_FAILED');
-   const payload=result.qr_payload||result.order_id;if(!payload)throw new Error('ORDER_QR_MISSING');
-   document.getElementById('qrPanel').style.display='block';document.getElementById('qrCanvas').innerHTML='';
+ async function create(){
+  if(creating)return;
+  if(!draft.length){status.textContent='NO SELECTED ITEMS WERE FOUND. RETURN TO THE MENU AND CHOOSE YOUR ITEMS.';retry.style.display='block';return}
+  creating=true;retry.style.display='none';status.textContent='CREATING YOUR ORDER…';
+  try{
+   const player=await BR.syncPlayer();
+   if(!player?.ok)throw new Error(player?.code||'PLAYER_SETUP_REQUIRED');
+   const selected=draft.map(x=>({code:x.code,qty:x.qty}));
+   const result=await BR.createCustomerOrder(selected);
+   if(!result?.ok)throw new Error(result?.code||'ORDER_CREATE_FAILED');
+   const payload=result.qr_payload||result.order_id;
+   if(!payload)throw new Error('ORDER_QR_MISSING');
    if(!window.QRCode)throw new Error('QR_RENDERER_UNAVAILABLE');
-   new QRCode(document.getElementById('qrCanvas'),{text:String(payload),width:240,height:240,colorDark:'#14234F',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
-   document.getElementById('qrOrderMeta').textContent='ORDER #'+result.order_no+' • '+result.items_qty+' ITEMS • '+Number(result.total_marks||0).toLocaleString('en-US')+' MARKS';
+   created={result,payload};
+   document.getElementById('qrCanvas').replaceChildren();
+   new QRCode(document.getElementById('qrCanvas'),{text:String(payload),width:260,height:260,colorDark:'#14234F',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+   const orderCode=String(result.order_no??result.order_id??'');
+   text('orderCode',orderCode||'—');
+   text('qrOrderMeta','ORDER #'+(result.order_no??'—')+' • '+Number(result.items_qty||draft.reduce((n,x)=>n+x.qty,0))+' ITEMS • '+Number(result.total_marks||0).toLocaleString('en-US')+' MARKS');
    const expiry=result.expires_at?new Date(result.expires_at):new Date(Date.now()+15*60*1000);
-   document.getElementById('qrExpiry').textContent='VALID UNTIL '+expiry.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-   status.textContent='SHOW THIS QR TO THE CASHIER. KEEP THIS SCREEN OPEN UNTIL IT IS SCANNED.';
-   document.getElementById('qrPanel').scrollIntoView({behavior:'smooth',block:'center'});
-  }catch(e){status.textContent='ORDER FAILED: '+String(e.message||e).replaceAll('_',' ');locked=false;render()}
+   text('qrExpiry','VALID UNTIL '+expiry.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
+   panel.style.display='block';
+   status.textContent='SHOW THIS QR TO THE CASHIER. IF NEEDED, USE THE MANUAL ORDER CODE.';
+   retry.style.display='none';
+   window.scrollTo({top:0,behavior:'instant'});
+   document.querySelector('.sub').textContent='Your order is ready. No further item selection is needed.';
+  }catch(e){
+   console.error('[BARAMEEL ORDER QR]',e);
+   status.textContent='ORDER FAILED: '+String(e.message||e).replaceAll('_',' ');
+   retry.style.display='block';
+  }finally{creating=false}
+ }
+ document.getElementById('saveQr').addEventListener('click',()=>{
+  const canvas=qrCanvas();if(!canvas){status.textContent='QR IMAGE IS NOT READY YET.';return}
+  canvas.toBlob(blob=>{
+   if(!blob){status.textContent='COULD NOT SAVE THE QR IMAGE.';return}
+   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BARAMEEL-ORDER-'+String(created?.result?.order_no??'QR')+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  },'image/png');
  });
- document.getElementById('newOrder').addEventListener('click',()=>{cart={};locked=false;document.getElementById('qrPanel').style.display='none';status.textContent='';render();window.scrollTo({top:0,behavior:'smooth'})});
- init();
+ document.getElementById('shareQr').addEventListener('click',async()=>{
+  const canvas=qrCanvas();if(!canvas)return;
+  try{
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+   const file=new File([blob],'BARAMEEL-ORDER-'+String(created?.result?.order_no??'QR')+'.png',{type:'image/png'});
+   if(navigator.canShare?.({files:[file]})){await navigator.share({title:'BARAMEEL Order QR',text:'BARAMEEL order #'+String(created?.result?.order_no??''),files:[file]});}
+   else if(navigator.share){await navigator.share({title:'BARAMEEL Order',text:'Order code: '+String(created?.result?.order_no??created?.result?.order_id??'')});}
+   else{status.textContent='SHARING IS NOT AVAILABLE IN THIS BROWSER. USE SAVE QR OR COPY ORDER CODE.'}
+  }catch(e){if(e?.name!=='AbortError')status.textContent='COULD NOT SHARE. TRY SAVE QR INSTEAD.'}
+ });
+ document.getElementById('copyCode').addEventListener('click',async()=>{
+  const code=String(created?.result?.order_no??created?.result?.order_id??'');
+  try{await navigator.clipboard.writeText(code);status.textContent='ORDER CODE COPIED.'}
+  catch{status.textContent='ORDER CODE: '+code}
+ });
+ document.getElementById('newOrder').addEventListener('click',()=>{sessionStorage.removeItem('barameel-menu-draft');window.location.href='./menu-v2.html'});
+ retry.addEventListener('click',create);
+ draft=readDraft();
+ sessionStorage.removeItem('barameel-menu-draft');
+ create();
 })();
-</script></body></html>
+</script>
+</body></html>
