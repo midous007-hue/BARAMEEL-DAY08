@@ -611,273 +611,36 @@
     })();
   }
 
-  // Review order
-  const reviewRoot = $("reviewRoot");
-  if (reviewRoot) {
-    bindLogout();
-
-    // Customer QR preview only. This screen intentionally does not query or change
-    // the customer's wallet; marks integration will be added in a later phase.
-    const customerQrModal = $("reviewCustomerQrModal");
-    const customerQrMessage = $("reviewCustomerQrMessage");
-    let customerQrScanner = null;
-    const stopCustomerQrScanner = async () => {
-      if (!customerQrScanner) return;
-      const active = customerQrScanner;
-      customerQrScanner = null;
-      try { await active.stop(); } catch {}
-      try { await active.clear(); } catch {}
-    };
-    const showCustomerQrValue = async (value) => {
-      const clean = String(value || "").trim();
-      if (!clean) return;
-      await stopCustomerQrScanner();
-      const result = $("reviewCustomerQrResult");
-      result.textContent = clean;
-      result.classList.remove("hidden");
-      notice(customerQrMessage, "CUSTOMER QR CAPTURED — WALLET NOT ACCESSED.", "success");
-    };
-    const startCustomerQrScanner = async () => {
-      await stopCustomerQrScanner();
-      $("reviewCustomerQrResult").classList.add("hidden");
-      $("reviewCustomerQrResult").textContent = "";
-      $("reviewCustomerScannerFallback").textContent = "ALLOW CAMERA ACCESS TO SCAN THE CUSTOMER QR.";
-      notice(customerQrMessage, "");
-      if (!window.Html5Qrcode) {
-        $("reviewCustomerScannerFallback").textContent = "CAMERA SCANNER UNAVAILABLE — ENTER THE QR VALUE BELOW.";
-        return;
-      }
-      try {
-        customerQrScanner = new Html5Qrcode("reviewCustomerScanner");
-        const cameras = await Html5Qrcode.getCameras();
-        const camera = cameras.find(c => /back|rear|environment/i.test(c.label));
-        if (camera) {
-          await customerQrScanner.start(camera.id, { fps: 10, qrbox: { width: 230, height: 230 }, aspectRatio: 1 },
-            decoded => { void showCustomerQrValue(decoded); }, () => {});
-        } else {
-          await customerQrScanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 230, height: 230 }, aspectRatio: 1 },
-            decoded => { void showCustomerQrValue(decoded); }, () => {});
-        }
-      } catch {
-        await stopCustomerQrScanner();
-        $("reviewCustomerScannerFallback").textContent = "ALLOW CAMERA ACCESS OR ENTER THE QR VALUE BELOW.";
-      }
-    };
-    $("reviewCustomerQrButton").addEventListener("click", () => {
-      customerQrModal.classList.add("show");
-      customerQrModal.setAttribute("aria-hidden", "false");
-      void startCustomerQrScanner();
-    });
-    $("reviewCustomerQrClose").addEventListener("click", async () => {
-      await stopCustomerQrScanner();
-      customerQrModal.classList.remove("show");
-      customerQrModal.setAttribute("aria-hidden", "true");
-    });
-    $("reviewCustomerQrRescan").addEventListener("click", () => { void startCustomerQrScanner(); });
-    $("reviewCustomerQrManualButton").addEventListener("click", () => {
-      void showCustomerQrValue($("reviewCustomerQrManual").value);
-    });
-    customerQrModal.addEventListener("click", async event => {
-      if (event.target === customerQrModal) {
-        await stopCustomerQrScanner();
-        customerQrModal.classList.remove("show");
-        customerQrModal.setAttribute("aria-hidden", "true");
-      }
-    });
-    const draft = loadDraft();
-    if (!draft) { location.replace("./pos.html"); }
-    else {
-      const paidInput = $("reviewCashReceived");
-      if (paidInput) paidInput.value = String(draft.paid_egp || "");
-      const render = () => {
-        const lines = draft.lines || [];
-        $("reviewLines").innerHTML = lines.map(line => {
-          const code = String(line.code || line.item_code || "").replaceAll("<","&lt;");
-          return '<div class="order-line"><span>' + code + '</span><span>× ' + fmt(line.qty,0) + '</span></div>';
-        }).join("");
-        const t = draft.totals || {};
-        setText("reviewOrderKind", draft.method === "qr" ? "QR CUSTOMER ORDER" : "CD SYSTEM ORDER");
-        setText("reviewQty", fmt(t.qty || draft.items.reduce((n,x)=>n+Number(x.qty||0),0),0));
-        // The artwork already prints MARKS in its labels; render numeric values only.
-        setText("reviewMarks", fmt(Math.max(0,Number(t.marks||0)-Number(t.redeemMarks||0)),0));
-        setText("reviewSubtotal", fmt(t.marks,0));
-        setText("reviewDiscount", money(t.discount));
-        setText("reviewRedeem", fmt(t.redeemMarks,0));
-        updateReviewPayment();
-      };
-      const updateReviewPayment = () => {
-        const t = draft.totals || {};
-        const due = Math.max(0, Number(t.egp || 0) - Number(draft.discount_egp ?? t.discount ?? 0) - Number(t.redeemEgp || 0));
-        const paid = Math.max(0, parseNum(paidInput?.value));
-        const change = Math.max(0, paid - due);
-        draft.paid_egp = paid;
-        t.due = due; t.paid = paid; t.change = change; draft.totals = t;
-        // EGP is already printed in the artwork beside these live values.
-        setText("reviewDue", fmt(due,2));
-        setText("reviewPaid", fmt(paid,2));
-        setText("reviewChange", fmt(change,2));
-        $("issueOrderButton").disabled = paid < due;
-      };
-      if (paidInput) paidInput.addEventListener("input", () => {
-        updateReviewPayment();
-        saveDraft(draft);
-      });
-      render();
-
-      // Fetch the next printed order number and paper index from the active notebook.
-      let paperSequence = null;
-      const showPaperSequence = (orderNo, paperNo) => {
-        paperSequence = { order_no: Number(orderNo), paper_no: Number(paperNo) };
-        setText("reviewOrderNo", fmt(paperSequence.order_no,0));
-        setText("reviewPaperNo", "");
-      };
-      (async () => {
-        try {
-          const identity = await ensureSession();
-          if (!identity.shift) {
-            location.replace("./shift-start.html");
-            return;
-          }
-          const books = identity.shift.notebooks || [];
-          const wantedSerial = String(draft.notebook_serial || identity.shift.current_notebook || "");
-          const book = books.find(x => x.notebook_serial === wantedSerial && x.is_current)
-            || books.find(x => x.is_current)
-            || books.find(x => x.notebook_serial === wantedSerial)
-            || books[0];
-          const bookMeta = book?.notebooks
-            ? (Array.isArray(book.notebooks) ? book.notebooks[0] : book.notebooks)
-            : null;
-          const firstOrderNo = Number(bookMeta?.serial || book?.notebook_serial || wantedSerial);
-          const paperNo = Number(bookMeta?.next_paper_no || identity.shift.current_paper_no || 1);
-          if (firstOrderNo > 0 && paperNo >= 1) {
-            draft.notebook_serial = String(book?.notebook_serial || wantedSerial);
-            showPaperSequence(firstOrderNo + paperNo - 1, paperNo);
-          } else {
-            paperSequence = null;
-            setText("reviewOrderNo", "—");
-            setText("reviewPaperNo", "");
-          }
-        } catch (error) {
-          notice($("reviewError"), friendly(error.code || error.message));
-        }
-      })();
-
-      const skipPaperButton = $("skipPaperButton");
-      if (skipPaperButton) skipPaperButton.addEventListener("click", async () => {
-        if (!paperSequence || skipPaperButton.disabled) return;
-        const skippedOrderNo = paperSequence.order_no;
-        const skippedPaperNo = paperSequence.paper_no;
-        if (!confirm("Skip damaged order number " + skippedOrderNo + "? This number will not be reused.")) return;
-        skipPaperButton.disabled = true;
-        notice($("reviewError"), "");
-        try {
-          const result = await api("skip_paper_form", {
-            notebook_serial: draft.notebook_serial,
-            reason: "DAMAGED_FORM"
-          });
-          if (result.next_order_no != null) {
-            showPaperSequence(result.next_order_no, result.next_paper_no);
-            notice($("reviewError"), "ORDER NUMBER " + skippedOrderNo + " SKIPPED. NEXT ORDER: " + result.next_order_no + ".", "success");
-          } else {
-            paperSequence = null;
-            setText("reviewOrderNo", "—");
-            skipPaperButton.disabled = true;
-            notice($("reviewError"), "UNABLE TO DETERMINE THE NEXT ORDER NUMBER.", "warning");
-          }
-        } catch (error) {
-          notice($("reviewError"), friendly(error.code || error.message));
-          skipPaperButton.disabled = false;
-        }
-      });
-
-      $("editOrderButton").addEventListener("click", () => location.href = "./pos.html");
-      $("cancelOrderButton").addEventListener("click", async () => {
-        if (!confirm("CANCEL THIS ORDER?")) return;
-        playArcadeSound("cancel");
-        const button = $("cancelOrderButton");
-        button.disabled = true;
-        try {
-          if (draft.method === "qr" && draft.order_id) {
-            await api("cancel_qr_order", { order_id: draft.order_id });
-          } else {
-            await api("cancel_cd_order", { items: draft.items });
-          }
-          clearDraft();
-          location.replace("./pos.html");
-        } catch (error) {
-          notice($("reviewError"), friendly(error.code || error.message));
-          button.disabled = false;
-        }
-      });
-      $("issueOrderButton").addEventListener("click", async () => {
-        const button = $("issueOrderButton"), message = $("reviewError");
-        notice(message, "");
-        button.disabled = true; button.textContent = "ISSUING...";
-        try {
-          let result;
-          if (draft.method === "qr") {
-            result = await api("finalize_qr_order", {
-              order_id: draft.order_id,
-              notebook_serial: draft.notebook_serial,
-              paid_egp: draft.paid_egp,
-              discount_egp: draft.discount_egp,
-              redeem_player_id: draft.redeem_player_id
-            });
-          } else {
-            result = await api("create_cd_order", {
-              notebook_serial: draft.notebook_serial,
-              items: draft.items,
-              paid_egp: draft.paid_egp,
-              discount_egp: draft.discount_egp,
-              redeem_player_id: draft.redeem_player_id
-            });
-          }
-          if (!result.ok) throw Object.assign(new Error(result.code || "ORDER_ISSUE_FAILED"), { code: result.code });
-          const full = await api("order", { order_id: result.order_id });
-          saveIssued(full.order);
-          clearDraft();
-          location.replace("./order-slip.html");
-        } catch (error) {
-          notice(message, friendly(error.code || error.message));
-          button.disabled = false; button.textContent = "ISSUE ORDER";
-        }
-      });
+  // Compact item and marks review, followed by a dedicated cash screen.
+  const reviewRoot=$("reviewRoot");
+  if(reviewRoot){
+    bindLogout();const draft=loadDraft();
+    if(!draft)location.replace("./pos.html");
+    else{
+      const t=draft.totals||{},rows=$("reviewLines");rows.innerHTML="";
+      (draft.lines||[]).forEach(line=>{const row=document.createElement("div");row.className="review-code-row";const code=document.createElement("strong");code.textContent=String(line.code||line.item_code||"");const qty=document.createElement("span");qty.textContent="× "+fmt(line.qty,0);row.append(code,qty);rows.append(row);});
+      setText("reviewQty",fmt(t.qty||0,0));setText("reviewSubtotal",fmt(t.marks||0,0));setText("reviewRedeem",fmt(t.redeemMarks||0,0));setText("reviewMarks",fmt(Math.max(0,Number(t.marks||0)-Number(t.redeemMarks||0)),0));
+      (async()=>{try{const me=await ensureSession();const books=me.shift?.notebooks||[],book=books.find(x=>x.is_current)||books[0],meta=book?.notebooks?(Array.isArray(book.notebooks)?book.notebooks[0]:book.notebooks):null,serial=Number(meta?.serial||book?.notebook_serial||0),paper=Number(meta?.next_paper_no||me.shift?.current_paper_no||1);if(serial>0)setText("reviewOrderNo",fmt(serial+paper-1,0));if(book)draft.notebook_serial=String(book.notebook_serial);}catch(e){notice($("reviewError"),friendly(e.code||e.message));}})();
+      $("editOrderButton").addEventListener("click",()=>location.href="./pos.html");
+      $("cancelOrderButton").addEventListener("click",async()=>{if(!confirm("CANCEL THIS ORDER?"))return;const btn=$("cancelOrderButton");btn.disabled=true;try{if(draft.method==="qr"&&draft.order_id)await api("cancel_qr_order",{order_id:draft.order_id});else await api("cancel_cd_order",{items:draft.items});clearDraft();location.replace("./pos.html");}catch(e){notice($("reviewError"),friendly(e.code||e.message));btn.disabled=false;}});
+      $("reviewNextButton").addEventListener("click",()=>{saveDraft(draft);location.href="./payment.html";});
+      $("skipPaperButton").addEventListener("click",async()=>{const btn=$("skipPaperButton");if(!confirm("Skip this paper number? It will not be reused."))return;btn.disabled=true;try{const x=await api("skip_paper_form",{notebook_serial:draft.notebook_serial,reason:"DAMAGED_FORM"});if(x.next_order_no!=null)setText("reviewOrderNo",fmt(x.next_order_no,0));notice($("reviewError"),"PAPER NUMBER SKIPPED.","success");}catch(e){notice($("reviewError"),friendly(e.code||e.message));btn.disabled=false;}});
     }
   }
-
-  // Order slip
-  const slipRoot = $("slipRoot");
-  if (slipRoot) {
-    bindLogout();
-    const issued = loadIssued();
-    if (!issued) location.replace("./pos.html");
-    else {
-      setText("slipOrderNo", fmt(issued.printed_order_no || issued.order_no,0));
-      setText("slipPaperNo", "");
-      setText("slipNotebook", issued.notebook_serial);
-      setText("slipTotalQty", fmt(issued.items_qty,0));
-      setText("slipTotalMarks", fmt(issued.total_marks,0));
-      const slipRows = $("slipLines");
-      slipRows.replaceChildren();
-      const items = issued.items || [];
-      slipRows.style.setProperty("--slip-row-count", String(Math.max(1, Math.min(8, items.length))));
-      items.forEach(item => {
-        const row = document.createElement("div"); row.className = "slip-row";
-        const itemCell = document.createElement("div"); itemCell.className = "slip-item-cell";
-        const check = document.createElement("span"); check.className = "slip-item-check"; check.setAttribute("aria-hidden","true");
-        const code = document.createElement("strong"); code.className = "slip-item-code"; code.textContent = String(item.item_code || item.code || "");
-        const name = document.createElement("span"); name.className = "slip-item-name"; name.textContent = String(item.name || item.commercial_name || "");
-        itemCell.append(check,code,name);
-        const qtyCell = document.createElement("div"); qtyCell.className = "slip-item-qty"; qtyCell.textContent = fmt(item.qty,0);
-        row.append(itemCell,qtyCell); slipRows.append(row);
-      });
-      $("newOrderButton").addEventListener("click", () => {
-        clearDraft(); clearIssued(); cartCleanup(); location.replace("./pos.html");
-      });
-      $("backToPosButton").addEventListener("click", () => location.href = "./pos.html");
+  const paymentRoot=$("paymentRoot");
+  if(paymentRoot){
+    bindLogout();const draft=loadDraft();if(!draft)location.replace("./pos.html");else{
+      const t=draft.totals||{},due=Math.max(0,Number(t.egp||0)-Number(draft.discount_egp??t.discount??0)-Number(t.redeemEgp||0)),input=$("paymentCashReceived");
+      setText("paymentItems",fmt(t.qty||0,0));setText("paymentMarks",fmt(t.marks||0,0));setText("paymentDue",fmt(due,2));input.value=String(draft.paid_egp||"");
+      const update=()=>{const paid=Math.max(0,parseNum(input.value)),change=Math.max(0,paid-due);draft.paid_egp=paid;t.due=due;t.paid=paid;t.change=change;draft.totals=t;setText("paymentChange",fmt(change,2));$("issueOrderButton").disabled=paid<due;saveDraft(draft);};
+      input.addEventListener("input",update);update();$("paymentBackButton").addEventListener("click",()=>location.href="./review-order.html");
+      $("walletChangeButton").addEventListener("click",()=>notice($("paymentMessage"),"CUSTOMER WALLET CHANGE WILL BE ENABLED LATER.","warning"));
+      $("issueOrderButton").addEventListener("click",async()=>{const btn=$("issueOrderButton");update();if(draft.paid_egp<due)return;btn.disabled=true;btn.textContent="ISSUING...";try{let result=draft.method==="qr"?await api("finalize_qr_order",{order_id:draft.order_id,notebook_serial:draft.notebook_serial,paid_egp:draft.paid_egp,discount_egp:draft.discount_egp,redeem_player_id:draft.redeem_player_id}):await api("create_cd_order",{notebook_serial:draft.notebook_serial,items:draft.items,paid_egp:draft.paid_egp,discount_egp:draft.discount_egp,redeem_player_id:draft.redeem_player_id});if(!result.ok)throw new Error(result.code||"ORDER_ISSUE_FAILED");const full=await api("order",{order_id:result.order_id});saveIssued(full.order);clearDraft();location.replace("./order-slip.html");}catch(e){notice($("paymentMessage"),friendly(e.code||e.message));btn.disabled=false;btn.textContent="ISSUE ORDER";}});
     }
   }
-
+  // Digital order slip.
+  const slipRoot=$("slipRoot");
+  if(slipRoot){bindLogout();const issued=loadIssued();if(!issued)location.replace("./pos.html");else{setText("slipOrderNo",fmt(issued.printed_order_no||issued.order_no,0));setText("slipTotalQty",fmt(issued.items_qty,0));setText("slipTotalMarks",fmt(issued.total_marks,0));const rows=$("slipLines");rows.innerHTML="";(issued.items||[]).forEach(item=>{const row=document.createElement("div");row.className="slip-code-row";const check=document.createElement("span");check.textContent="□";const code=document.createElement("strong");code.textContent=String(item.item_code||item.code||"");const qty=document.createElement("span");qty.textContent="× "+fmt(item.qty,0);row.append(check,code,qty);rows.append(row);});$("backToPosButton").addEventListener("click",()=>location.href="./pos.html");$("newOrderButton").addEventListener("click",()=>{clearDraft();clearIssued();cartCleanup();location.replace("./pos.html");});}}
   function cartCleanup() { try { sessionStorage.removeItem("barameel.cashier.cart.v1"); } catch {} }
 
   // Shift end / cash reconciliation
