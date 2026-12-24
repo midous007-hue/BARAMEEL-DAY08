@@ -516,3 +516,25 @@
 .order-scanner video,.marks-scanner video{display:block;width:100%!important;height:100%!important;object-fit:contain!important;background:#061525}
 .order-scanner:after,.marks-scanner:after{content:"";position:absolute;z-index:15;left:50%;top:50%;width:min(62%,230px);aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #f9b628;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.10),0 0 16px rgba(249,182,40,.65);pointer-events:none}
 .order-scanner:before,.marks-scanner:before{content:"ALIGN QR HERE";position:absolute;z-index:16;left:50%;top:calc(50% + min(31%,116px));transform:translateX(-50%);padding:3px 8px;border-radius:6px;background:#f9b628;color:#092b45;font-weight:900;font-size:12px;white-space:nowrap;pointer-events:none}
+
+
+/* QR ORDER SCANNER — fast continuous scan with the original red sweep line. */
+.order-scanner,.marks-scanner{position:relative!important;overflow:hidden!important;background:#061525!important}
+.order-scanner:after,.marks-scanner:after{
+ content:""!important;position:absolute!important;z-index:30!important;left:7%!important;top:50%!important;
+ width:86%!important;height:3px!important;transform:translateY(-50%)!important;
+ border:0!important;border-radius:99px!important;background:#ff2929!important;
+ box-shadow:0 0 7px 2px #ff2929,0 0 18px 5px #ff292988!important;
+ animation:barameelQrRedSweep 1.15s ease-in-out infinite alternate!important;pointer-events:none!important
+}
+.order-scanner:before,.marks-scanner:before{content:none!important}
+.order-scanner video,.marks-scanner video{object-fit:cover!important}
+@keyframes barameelQrRedSweep{from{top:25%}to{top:75%}}
+.order-detected-backdrop{z-index:10050!important;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(3,18,31,.78)}
+.order-detected-backdrop.show{display:flex!important}
+.order-detected-card{width:min(88%,430px);padding:26px 22px 22px;border:3px solid #f2a93b;border-radius:24px;background:#fff0d6;color:#082d48;text-align:center;box-shadow:0 12px 40px #0007;font-family:'Roboto Condensed',Arial,sans-serif}
+.order-detected-check{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:#14744f;color:#fff;font-size:42px;font-weight:900}
+.order-detected-card h2{margin:8px 0;font-size:26px;font-weight:900}
+.order-detected-card p{margin:8px 0 16px;font-size:16px;font-weight:700}
+.order-detected-details{display:flex;justify-content:center;gap:18px;margin:0 0 20px;font-size:17px;font-weight:900}
+.order-detected-card button{width:100%;min-height:52px;border:0;border-radius:999px;background:#ef4b12;color:white;font-size:22px;font-weight:900}
