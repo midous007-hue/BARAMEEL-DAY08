@@ -86,7 +86,7 @@
       prices.querySelector(".price-egp").textContent = money(price) + " EGP";
       const quantityRow = document.createElement("div");
       quantityRow.className = "quantity-row";
-      quantityRow.innerHTML = '<span class="quantity-label">QUANTITY</span><div class="quantity-control"><button type="button" data-delta="-1" aria-label="Decrease quantity">−</button><output class="quantity-value">0</output><button type="button" data-delta="1" aria-label="Increase quantity">+</button></div>';
+      quantityRow.innerHTML = '<div class="quantity-control"><button type="button" data-delta="-1" aria-label="Decrease quantity">−</button><output class="quantity-value">0</output><button type="button" data-delta="1" aria-label="Increase quantity">+</button></div>';
       const output = quantityRow.querySelector("output");
       const buttons = quantityRow.querySelectorAll("button");
       buttons[0].disabled = true;
