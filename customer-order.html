@@ -50,7 +50,9 @@ h1{font-size:26px;margin:8px 0}.sub{font-size:14px;opacity:.72;margin:0 0 18px}
  async function init(){
   status.textContent='CONNECTING TO BARAMEEL WORLD…';
   try{const player=await BR.syncPlayer();if(!player?.ok)throw new Error(player?.code||'PLAYER_SETUP_REQUIRED');
-   const result=await BR.customerOrderCatalog();if(!result.ok)throw new Error(result.code||'CATALOG_UNAVAILABLE');items=result.items||[];\n   try{const raw=sessionStorage.getItem('barameel-menu-draft');if(raw){const draft=JSON.parse(raw);(Array.isArray(draft)?draft:[]).forEach(row=>{const code=String(row.code||'');const quantity=Number(row.quantity??row.qty)||0;if(items.some(x=>x.code===code)&&quantity>0)cart[code]=Math.min(99,quantity)});sessionStorage.removeItem('barameel-menu-draft')}}catch{}\n   render();status.textContent='';
+   const result=await BR.customerOrderCatalog();if(!result.ok)throw new Error(result.code||'CATALOG_UNAVAILABLE');items=result.items||[];
+   try{const raw=sessionStorage.getItem('barameel-menu-draft');if(raw){const draft=JSON.parse(raw);(Array.isArray(draft)?draft:[]).forEach(row=>{const code=String(row.code||'');const quantity=Number(row.quantity??row.qty)||0;if(items.some(x=>x.code===code)&&quantity>0)cart[code]=Math.min(99,quantity)});sessionStorage.removeItem('barameel-menu-draft')}}catch{}
+   render();status.textContent='';
   }catch(e){status.textContent='COULD NOT LOAD MENU: '+String(e.message||e).replaceAll('_',' ')}
  }
  create.addEventListener('click',async()=>{
