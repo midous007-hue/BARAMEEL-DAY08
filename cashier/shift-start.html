@@ -4,22 +4,25 @@ permalink: /cashier/shift-start.html
 ---
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#092b45"><title>BARAMEEL — SHIFT START</title>
-<link rel="stylesheet" href="./styles.css?v=cashier-visibility-audio-20261225-r3"><script src="../config.js?v=screen-calibration-v4"></script>
-</head><body class="art-page">
-<main class="art-screen shift-start-screen">
-<img class="screen-art" src="./assets/screens/02-shift-start.webp" alt="BARAMEEL SHIFT START">
-<form id="shiftStartForm">
-<strong id="cashierName" class="shift-cashier-name">—</strong>
-<strong id="shiftStartTime" class="shift-time-value">—</strong>
-<div id="notebookRows" class="shift-notebook-rows"></div>
-<button id="addNotebook" class="art-button shift-add-notebook" type="button" aria-label="Change notebook">
-</button>
-<input id="openingFloat" type="hidden" value="0">
-<p id="shiftStartError" class="art-message shift-error" role="alert"></p>
-<button id="startShiftButton" class="art-button shift-submit" type="submit" aria-label="Start shift"></button>
-</form>
-<button class="art-button shift-logout" type="button" data-logout aria-label="Log out"></button>
+<meta name="theme-color" content="#14234F"><title>BARAMEEL — SHIFT START</title>
+<link rel="stylesheet" href="./styles.css?v=barameel-live-screens-r6"><script src="../config.js?v=screen-calibration-v4"></script>
+</head><body class="live-page">
+<main class="live-page-shell">
+  <header class="live-brand-header"><img src="../assets/menu-families-home/barameel-neon-crown-logo.webp" alt="BARAMEEL"><div class="live-brand-stripes"></div><div class="live-screen-heading"><span class="live-heading-icon">▣</span><div><strong>SHIFT START</strong><small>REGISTER YOUR WORK SESSION</small></div></div></header>
+  <section class="shift-live-card">
+    <div class="shift-live-row"><span class="shift-live-icon">●</span><div><small>CASHIER</small><strong id="cashierName">—</strong></div></div>
+    <div class="shift-live-row"><span class="shift-live-icon">◷</span><div><small>SHIFT START TIME</small><strong id="shiftStartTime">—</strong></div></div>
+    <form id="shiftStartForm">
+      <label class="live-input-label" for="firstOrderNumber"> <span id="shiftSerialCaption">FIRST ORDER NUMBER</span></label>
+      <div id="notebookRows" class="shift-live-input"></div>
+      <span id="notebookActionLabel" class="shift-live-note"></span>
+      <button id="addNotebook" class="live-secondary-button" type="button" disabled>＋ ADD ANOTHER NOTEBOOK</button>
+      <input id="openingFloat" type="hidden" value="0">
+      <p id="shiftStartError" class="live-status" role="alert"></p>
+      <button id="startShiftButton" class="live-primary-button" type="submit">START SHIFT <span>→</span></button>
+    </form>
+  </section>
+  <button class="live-logout-button" type="button" data-logout>LOG OUT</button>
 </main>
-<script src="./app.js?v=cashier-visibility-audio-20261225-r3"></script>
+<script src="./app.js?v=barameel-live-screens-r6"></script>
 </body></html>
