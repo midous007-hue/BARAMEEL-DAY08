@@ -44,6 +44,6 @@ Deno.serve(async req => {
     p_items:Array.isArray(body.items)?body.items:[],
     p_idempotency_key:body.idempotency_key?String(body.idempotency_key):crypto.randomUUID(),
   });
-  if(error){console.error("[customer-orders]",error);return json({ok:false,code:String(error.message||"ORDER_CREATE_FAILED").replace(/^P0001:\\s*/,"")},400);}
+  if(error){console.error("[customer-orders]",error);return json({ok:false,code:String(error.message||"ORDER_CREATE_FAILED").replace(/^P0001:\s*/,"")},400);}
   return json(data);
 });
