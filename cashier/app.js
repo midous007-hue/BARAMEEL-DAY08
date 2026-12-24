@@ -433,22 +433,55 @@
       }
     }
     async function startScanner(containerId, callback) {
-      if (!$(containerId) || scanner) return;
+      const host = $(containerId);
+      if (!host || scanner) return;
+      const fallback = $(containerId + "Fallback");
       if (!window.Html5Qrcode) {
-        setText(containerId + "Fallback", "CAMERA SCANNER UNAVAILABLE — ENTER THE CODE BELOW.");
+        if (fallback) fallback.textContent = "QR READER DID NOT LOAD — CHECK INTERNET OR ENTER THE CODE MANUALLY.";
         return;
       }
+      let accepted = false;
+      const onSuccess = decoded => {
+        if (accepted) return;
+        accepted = true;
+        const value = String(decoded || "").trim();
+        if (fallback) fallback.textContent = "QR DETECTED — CHECKING ORDER…";
+        void stopScanner().then(() => { if (value) callback(value); });
+      };
       try {
-        scanner = new Html5Qrcode(containerId);
-        const cameras = await Html5Qrcode.getCameras();
-        const camera = cameras.find(c => /back|rear|environment/i.test(c.label));
-        const config = { fps: 12, qrbox: { width: 230, height: 230 }, aspectRatio: 1 };
-        const onSuccess = decoded => { void stopScanner(); callback(decoded.trim()); };
-        if (camera) await scanner.start(camera.id, config, onSuccess, () => {});
-        else await scanner.start({ facingMode: "environment" }, config, onSuccess, () => {});
+        const formats = window.Html5QrcodeSupportedFormats
+          ? [Html5QrcodeSupportedFormats.QR_CODE]
+          : undefined;
+        scanner = new Html5Qrcode(containerId, { formatsToSupport: formats, verbose: false });
+        const config = {
+          fps: 15,
+          qrbox: (viewWidth, viewHeight) => {
+            const size = Math.max(150, Math.min(280, Math.floor(Math.min(viewWidth, viewHeight) * .72)));
+            return { width: size, height: size };
+          },
+          aspectRatio: 1,
+          disableFlip: false,
+          videoConstraints: { facingMode: { ideal: "environment" } }
+        };
+        if (fallback) fallback.textContent = "STARTING BACK CAMERA — ALLOW ACCESS…";
+        try {
+          await scanner.start({ facingMode: "environment" }, config, onSuccess, () => {});
+        } catch (rearError) {
+          const cameras = await Html5Qrcode.getCameras();
+          const rear = cameras.find(c => /back|rear|environment|world/i.test(c.label));
+          if (!rear) throw rearError;
+          await scanner.start(rear.id, config, onSuccess, () => {});
+        }
+        if (fallback) fallback.textContent = "QR SCANNER READY — PLACE THE CUSTOMER QR INSIDE THE FRAME.";
+        host.setAttribute("aria-label", "Live QR code scanner using the rear camera");
       } catch (error) {
-        setText(containerId + "Fallback", "ALLOW CAMERA ACCESS OR ENTER THE CODE MANUALLY.");
-        stopScanner();
+        const message = String(error?.message || error || "").toLowerCase();
+        if (fallback) {
+          fallback.textContent = message.includes("permission") || message.includes("denied")
+            ? "CAMERA PERMISSION BLOCKED — ALLOW CAMERA ACCESS IN BROWSER SETTINGS."
+            : "COULD NOT START QR SCANNER — USE THE MANUAL ORDER CODE BELOW.";
+        }
+        await stopScanner();
       }
     }
     async function stopScanner() {
