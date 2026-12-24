@@ -912,3 +912,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .pos-redesign-page .pos-code-quantity.visible{color:#c51e2b!important;background:#fff!important}
 @media(max-width:380px){.pos-redesign-page #itemGrid .pos-family-items{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}.pos-redesign-page .pos-code-card{min-height:56px!important;height:56px!important;gap:4px!important}.pos-redesign-page .pos-code-quantity{width:30px!important;min-width:30px!important;height:30px!important;font-size:18px!important}.pos-redesign-page .pos-code-label{font-size:19px!important}}
 @media(min-width:600px){.pos-redesign-page #itemGrid .pos-family-items{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+
+/* Family headings: visible code + readable family name */
+.pos-redesign-page .pos-family-heading{align-items:center!important;gap:11px!important}
+.pos-redesign-page .pos-family-code{background:#f2a93b!important;color:#14234f!important;border:2px solid #14234f!important;font-size:23px!important;font-weight:1000!important;text-shadow:none!important}
+.pos-redesign-page .pos-family-name{display:block!important;flex:1!important;margin:0!important;color:#14234f!important;font-size:clamp(17px,4.8vw,22px)!important;font-weight:1000!important;line-height:1.05!important}
+.pos-redesign-page .pos-family-heading small{color:#5d6571!important;font-size:11px!important;font-weight:900!important}
+.qr-live-panel .qr-camera-shell #orderScanner{overflow:hidden!important}
+.qr-live-panel .qr-camera-shell #orderScanner video{object-fit:contain!important;background:#102d45!important}
+.qr-live-panel .qr-camera-shell #orderScanner canvas{display:none!important}
+.qr-live-panel .qr-camera-shell #orderScanner #qr-shaded-region{border-width:0!important}
