@@ -323,16 +323,16 @@
     // Pixel-calibrated to the printed item rectangles in 03-item-entry.webp (942 × 1670).
     // Each entry is [left%, top%, width%, height%] relative to the artwork canvas.
     const itemHotspots = {
-      C01:[18.77,19.69,26.56,5.05],
-      F01:[18.77,27.21,25.19,5.21],F02:[45.04,27.21,25.19,5.21],F03:[71.30,27.21,25.49,5.21],
-      G01:[18.87,34.89,25.58,5.21],G02:[45.62,34.89,26.07,5.21],
-      K01:[18.87,42.46,25.10,5.21],K02:[45.04,42.46,25.19,5.21],K03:[71.30,42.46,25.49,5.21],
-      R01:[18.87,49.86,25.29,4.06],R02:[45.33,49.86,25.19,4.06],R03:[71.69,49.86,25.19,4.06],
-      R04:[18.87,54.31,25.29,4.06],R05:[45.33,54.31,25.39,4.06],
-      V01:[18.87,60.29,25.19,3.95],V02:[45.23,60.29,25.10,3.95],V03:[71.50,60.29,25.29,3.95],
-      V04:[18.87,64.67,25.19,3.95],V05:[45.23,64.67,25.19,3.95],V06:[71.60,64.67,25.19,3.95],
-      T01:[18.87,70.38,26.46,4.99],
-      M01:[29.47,77.40,22.08,4.61],S01:[52.43,77.40,21.79,4.61],D01:[75.10,77.40,21.89,4.61]
+      C01:[18.9,24.8,26.0,4.75],
+      F01:[18.9,31.5,25.1,4.8],F02:[45.2,31.5,25.1,4.8],F03:[71.5,31.5,25.0,4.8],
+      G01:[18.9,38.2,25.1,4.8],G02:[45.4,38.2,25.5,4.8],
+      K01:[18.9,44.9,25.1,4.8],K02:[45.2,44.9,25.1,4.8],K03:[71.5,44.9,25.0,4.8],
+      R01:[18.9,51.6,25.1,4.25],R02:[45.3,51.6,25.1,4.25],R03:[71.6,51.6,25.0,4.25],
+      R04:[18.9,55.9,25.1,4.25],R05:[45.3,55.9,25.1,4.25],
+      V01:[18.9,61.1,25.1,3.95],V02:[45.2,61.1,25.1,3.95],V03:[71.5,61.1,25.0,3.95],
+      V04:[18.9,65.0,25.1,3.95],V05:[45.2,65.0,25.1,3.95],V06:[71.5,65.0,25.0,3.95],
+      T01:[18.9,70.4,26.2,4.8],
+      M01:[29.5,76.0,22.0,4.5],S01:[52.4,76.0,21.8,4.5],D01:[75.1,76.0,21.8,4.5]
     };
     function renderCatalog() {
       itemGrid.innerHTML = "";
@@ -441,12 +441,11 @@
       try {
         scanner = new Html5Qrcode(containerId);
         const cameras = await Html5Qrcode.getCameras();
-        const camera = cameras.find(c => /back|rear|environment/i.test(c.label)) || cameras[0];
-        if (!camera) throw new Error("NO_CAMERA");
-        await scanner.start(camera.id, { fps: 10, qrbox: { width: 230, height: 230 }, aspectRatio: 1 }, (decoded) => {
-          stopScanner();
-          callback(decoded.trim());
-        }, () => {});
+        const camera = cameras.find(c => /back|rear|environment/i.test(c.label));
+        const config = { fps: 12, qrbox: { width: 230, height: 230 }, aspectRatio: 1 };
+        const onSuccess = decoded => { void stopScanner(); callback(decoded.trim()); };
+        if (camera) await scanner.start(camera.id, config, onSuccess, () => {});
+        else await scanner.start({ facingMode: "environment" }, config, onSuccess, () => {});
       } catch (error) {
         setText(containerId + "Fallback", "ALLOW CAMERA ACCESS OR ENTER THE CODE MANUALLY.");
         stopScanner();
