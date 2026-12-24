@@ -1007,3 +1007,37 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .slip-card .flow-actions button{font-size:13px!important}
 .flow-end-shift-button{display:block!important;flex:0 0 auto!important;width:100%!important;min-height:42px!important;height:42px!important;margin:0!important;border:2px solid #14234f!important;border-radius:10px!important;background:#14234f!important;color:#fff!important;font-size:15px!important;font-weight:1000!important}
 @media(max-height:760px){.flow-shell .live-brand-header>img{height:30px!important}.flow-shell .live-brand-header{gap:3px!important}.flow-shell .live-screen-heading{min-height:36px!important}.flow-shell .flow-card{padding:7px!important;gap:3px!important}.flow-shell .review-code-list{gap:3px!important}.flow-shell .review-code-row,.flow-shell .slip-code-row{min-height:29px!important;padding:2px 7px!important}.flow-shell .flow-totals>div{padding:4px 6px!important}.payment-card .payment-total-block{padding:6px!important}.payment-card .payment-cash-input{flex-basis:42px!important;height:42px!important;min-height:42px!important}.payment-card .payment-change-block{min-height:52px!important}.payment-card .wallet-change-button{height:38px!important;min-height:38px!important;flex-basis:38px!important}.flow-shell .flow-actions button,.flow-shell .flow-actions .live-primary-button{height:39px!important;min-height:39px!important}}
+
+
+/* FIXED POS FRAME: only the item catalogue scrolls; header, order tabs and basket stay visible */
+html:has(body.pos-redesign-page),body.pos-redesign-page{height:100%!important;min-height:100%!important;overflow:hidden!important}
+body.pos-redesign-page{height:100dvh!important;min-height:100dvh!important;overflow:hidden!important;padding:0!important}
+.pos-redesign-page #posRoot.pos-art-workspace{width:100%!important;max-width:1100px!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;margin:0 auto!important;padding:calc(env(safe-area-inset-top,0px) + 6px) 8px calc(env(safe-area-inset-bottom,0px) + 7px)!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;box-sizing:border-box!important}
+.pos-redesign-page #cdPanel.pos-cd-screen{flex:1 1 auto!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;gap:7px!important;padding:0!important}
+.pos-redesign-page .pos-cd-header,.pos-redesign-page .pos-order-tabs{position:relative!important;z-index:35!important;flex:0 0 auto!important}
+.pos-redesign-page .pos-cd-header{margin:0!important}
+.pos-redesign-page .pos-order-tabs{margin:0!important}
+.pos-redesign-page #familyTabs{flex:0 0 auto!important}
+.pos-redesign-page #itemGrid.pos-item-catalog{flex:1 1 0!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important;padding:2px 2px 10px!important;align-content:start!important}
+.pos-redesign-page #itemGrid .pos-family-group{flex:0 0 auto!important}
+.pos-redesign-page .pos-cart-panel{position:relative!important;inset:auto!important;z-index:40!important;flex:0 0 auto!important;width:100%!important;max-height:none!important;margin:0!important;padding:6px!important;box-shadow:0 -5px 14px #14234f18,0 3px 0 var(--navy)!important}
+.pos-redesign-page .pos-cart-heading{margin-bottom:4px!important}
+.pos-redesign-page .pos-cart-metrics{margin-bottom:4px!important}
+.pos-redesign-page .pos-redeem-button{margin-bottom:4px!important}
+.pos-redesign-page #qrPanel.qr-live-panel{position:absolute!important;z-index:60!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;overflow-y:auto!important;border-radius:18px!important}
+@media(max-height:700px){
+ .pos-redesign-page #posRoot.pos-art-workspace{padding-top:3px!important;padding-bottom:3px!important}
+ .pos-redesign-page .pos-cd-screen{gap:4px!important}
+ .pos-redesign-page .pos-cd-header{padding:4px 7px!important}
+ .pos-redesign-page .pos-brand-image{max-height:42px!important}
+ .pos-redesign-page .pos-user-chip{min-height:32px!important;padding:3px!important}
+ .pos-redesign-page .pos-order-tabs .pos-tab-button{min-height:36px!important}
+ .pos-redesign-page .pos-cart-panel{padding:4px!important}
+ .pos-redesign-page .pos-cart-metric{padding:2px!important}
+ .pos-redesign-page .pos-redeem-button{min-height:28px!important}
+ .pos-redesign-page .pos-review-button{min-height:38px!important}
+}
+@media(min-width:700px){
+ .pos-redesign-page #posRoot.pos-art-workspace{padding-left:16px!important;padding-right:16px!important}
+ .pos-redesign-page .pos-cart-panel{max-width:none!important}
+}
