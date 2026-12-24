@@ -503,3 +503,10 @@
 .review-change-value{left:61.5%!important;top:80.7%!important;width:31.5%!important;height:4.0%!important}
 .art-modal-backdrop .redeem-screen{width:min(100vw,calc(100dvh * .563473),960px)!important;max-width:960px!important;max-height:100dvh!important}
 @media(max-width:600px){.art-screen{width:min(100vw,calc(100dvh * var(--screen-ratio,.5635)),960px)!important}.pos-art-workspace{width:min(100vw,calc(100dvh * .564072),960px)!important}.review-customer-qr-hotspot{left:55%!important;top:51.2%!important;width:41%!important;height:4.8%!important}}
+
+/* Cashier QR reader: clear camera viewport and visible live scan guide */
+.order-scanner,.marks-scanner{background:#07172a!important;border:3px solid #f9b628;box-shadow:0 0 0 3px #092b45,0 0 18px #f9b62855}
+.order-scanner video,.marks-scanner video{width:100%!important;height:100%!important;object-fit:cover!important}
+.order-scanner canvas,.marks-scanner canvas{max-width:100%!important}
+.order-scanner #qr-shaded-region,.marks-scanner #qr-shaded-region{border-color:rgba(249,182,40,.72)!important}
+#orderScannerFallback,#marksScannerFallback{z-index:20;text-shadow:0 1px 2px #fff}
