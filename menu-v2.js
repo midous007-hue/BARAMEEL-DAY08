@@ -12,6 +12,7 @@
     {code:"D",name:"DRINKS",items:[["D01","VOLUME",20,200]]},
     {code:"T",name:"UNASSIGNED FAMILY",items:[["T01","TAMTAM",75,750]]}
   ];
+  const descriptions = {"C01":"Sausage or hot dog with mozzarella on a skewer, coated in thick batter, diced fried potato and seasoned cornflakes. Served with hot cheese sauce and light ketchup.","F01":"Grilled beef burger with seasoned fries, Romano, cheddar and mozzarella, crispy onion and pickle; coated, fried and finished with hot sauce.","F02":"Beef luncheon, sausage and hot dog with fries, cheese mix, crispy onion, pickle and a mildly spicy olive mix; coated and fried.","F03":"Chicken luncheon, chicken sausage and cooked chicken shawarma with fries, cheese mix, crispy onion and pickle; coated and fried.","G01":"Crispy fried boree cone filled with about 200g fries, sauces and grated cheese.","G02":"Crispy boree cone with about 200g fries, about 100g cooked protein, sauces and grated cheese.","K01":"Baked patty base with fries, sauces, crispy onion and pickle. No grated cheese.","K02":"Baked patty base with fries, cooked beef doner, cheese mix, sauces, crispy onion and pickle.","K03":"Baked patty base with fries, crispy chicken, cheese mix, sauces, crispy onion and pickle.","M01":"Crispy kunafa roll on a food-safe wooden stick, filled with date paste, sweet cheese or dark chocolate; finished with light syrup and a topping.","R01":"Tortilla with fries, cooked beef doner, cheese mix, pickle, tahini, garlic sauce and crispy onion.","R02":"Tortilla with fries, cooked chicken shawarma, cheese mix, pickle, garlic sauce, paprika sauce and crispy onion.","R03":"Tortilla with fries, crispy chicken, cheese mix, pickle, paprika sauce, ranch and crispy onion.","R04":"Tortilla with fries, pickle, crispy onion, garlic sauce and cheddar sauce. No protein or cheese mix.","R05":"Goulash sheets filled with cooked minced-meat asag and pre-fried cheese, rolled, coated in seasoned batter and panko, then deep-fried.","S01":"Chocolate-nut soft serve in a cone. Exact serving size and topping quantities are not specified in the product archive.","V01":"150g fries tossed with 2g Barameel seasoning.","V02":"200g fries with cheddar, garlic sauce, seasoning, pickle and crispy onion, served in a cone.","V03":"300g fries with cheddar, garlic sauce, seasoning, pickle and crispy onion, served on an open plate.","V04":"Fries topped with chicken shawarma, cheddar, garlic sauce, seasoning, pickle and crispy onion.","V05":"Fries topped with beef doner, tahini, cheddar, seasoning, pickle and crispy onion.","V06":"Fries topped with crispy chicken, cheddar, paprika sauce, seasoning, pickle and crispy onion.","D01":"BARAMEEL drink. Product flavour and ingredients are not specified in the current menu records.","T01":"TAMTAM — فطير توست. The available product record does not contain a confirmed ingredient description."};
   const friesImages = {
     V01:"./assets/menu-families/fries/Retro Barameel Seasoned Fries Box.webp",
     V02:"./assets/menu-families/fries/BARAMEEL Loaded Fry Cone.webp",
@@ -70,7 +71,7 @@
       info.className = "product-info";
       const codeEl = document.createElement("span");
       codeEl.className = "product-code";
-      codeEl.textContent = code + " · " + family.name;
+      codeEl.textContent = code;
       const nameEl = document.createElement("h4");
       nameEl.className = "product-name";
       nameEl.textContent = name;
@@ -89,10 +90,14 @@
         const next = Math.max(0,(quantities.get(code)||0)+Number(button.dataset.delta));
         if (next) quantities.set(code,next); else quantities.delete(code);
         output.textContent = String(next);
+        card.classList.toggle("is-selected", next > 0);
         buttons[0].disabled = next===0;
         updateBasket();
       }));
-      info.append(codeEl,nameEl,prices,quantityRow);
+      const description = document.createElement("p");
+      description.className = "product-description";
+      description.textContent = descriptions[code] || "Product details will be added after the final specification is approved.";
+      info.append(codeEl,nameEl,description,prices,quantityRow);
       card.append(visual,info);
       list.append(card);
     });
@@ -127,7 +132,7 @@
   backdrop.addEventListener("click",closeSheet);
   document.getElementById("buildOrder").addEventListener("click",openSheet);
   document.getElementById("sheetBuild").addEventListener("click",()=>{
-    const draft=selectedItems().map(({item,qty})=>({code:item.code,quantity:qty}));
+    const draft=selectedItems().map(({item,qty})=>({code:item.code,quantity:qty,name:item.name,price_egp:item.price,marks:item.marks}));
     sessionStorage.setItem("barameel-menu-draft",JSON.stringify(draft));
     window.location.href="./customer-order.html?from=menu-v2";
   });
