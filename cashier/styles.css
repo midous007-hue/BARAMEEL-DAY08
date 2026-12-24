@@ -728,3 +728,70 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  .pos-redesign-page #itemGrid .pos-family-items{grid-template-columns:repeat(8,minmax(0,1fr))!important}
  .pos-redesign-page #itemGrid .pos-item-button{height:52px!important;min-height:52px!important}
 }
+
+
+/* BARAMEEL TOUCH-FIRST POS — phone first, scales up cleanly for tablets and touch desktops */
+.pos-redesign-page{padding:10px 10px 18px!important}
+.pos-redesign-page .pos-art-workspace{width:min(100%,1100px)!important;max-width:1100px!important}
+.pos-redesign-page .pos-cd-screen{gap:12px!important;padding:4px 0 18px!important}
+.pos-redesign-page .pos-cd-header{grid-template-columns:46px 1fr!important;min-height:0!important;padding:9px 10px!important;gap:8px!important;border-radius:18px!important}
+.pos-redesign-page .pos-brand-logo{grid-column:1/-1;grid-row:1;width:min(100%,230px)!important;height:62px!important;justify-self:center}
+.pos-redesign-page .pos-icon-button{grid-column:1;grid-row:2;width:44px!important;height:44px!important}
+.pos-redesign-page .pos-user-strip{grid-column:2;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px!important}
+.pos-redesign-page .pos-user-chip{min-height:42px;padding:6px 5px!important;font-size:clamp(11px,2.8vw,15px)!important;border-radius:11px!important}
+.pos-redesign-page .pos-order-tabs{gap:7px!important;padding:5px!important;border-radius:17px!important}
+.pos-redesign-page .pos-tab-button{min-height:52px!important;font-size:clamp(17px,4.4vw,22px)!important;border-radius:12px!important}
+.pos-family-tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 2px 10px;scrollbar-width:thin;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.pos-family-tab{flex:0 0 66px;min-width:66px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:2px solid var(--navy);border-radius:14px;background:var(--paper);color:var(--navy);box-shadow:0 3px 0 #c8b99e;touch-action:manipulation}
+.pos-family-tab strong{font-size:25px;line-height:1;font-weight:900}
+.pos-family-tab small{font-size:12px;font-weight:900}
+.pos-family-tab.active{background:var(--gold);border-color:var(--navy);box-shadow:inset 0 0 0 2px var(--family-color),0 3px 0 var(--navy)}
+.pos-redesign-page #itemGrid{display:block!important;min-height:240px}
+.pos-redesign-page #itemGrid .pos-family-group{padding:10px!important;border:2px solid var(--navy)!important;border-radius:17px!important}
+.pos-redesign-page #itemGrid .pos-family-heading{display:flex!important;align-items:center!important;gap:9px!important;margin:0 0 10px!important;padding:0 0 9px!important;border-bottom:2px solid #d9c8aa!important}
+.pos-redesign-page #itemGrid .pos-family-code{width:42px!important;height:42px!important;font-size:25px!important;border-radius:11px!important}
+.pos-redesign-page #itemGrid .pos-family-heading h2{flex:1;margin:0;font-size:clamp(18px,4.6vw,25px);font-weight:900}
+.pos-redesign-page #itemGrid .pos-family-heading small{font-size:13px!important;font-weight:900}
+.pos-family-items{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+.pos-item-card{min-width:0;display:flex;flex-direction:column;gap:7px;padding:8px;border:2px solid var(--navy);border-radius:15px;background:#fff8eb;box-shadow:0 3px 0 #c8b99e}
+.pos-item-card.selected{background:#fff0c8;border-color:var(--family-color);box-shadow:inset 0 0 0 1px var(--family-color),0 3px 0 #c8b99e}
+.pos-item-add{width:100%;min-width:0;min-height:105px;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:7px;padding:3px;border:0;background:transparent;color:var(--navy);text-align:left;touch-action:manipulation}
+.pos-item-topline{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.pos-redesign-page .pos-item-code{min-height:28px;padding:4px 7px!important;border-radius:8px;background:var(--navy)!important;color:#fff8eb!important;font-size:clamp(14px,3.8vw,18px)!important;letter-spacing:0!important}
+.pos-redesign-page .pos-item-price{margin:0;color:#bd3a18;font-size:clamp(13px,3.4vw,17px);font-weight:900;white-space:nowrap}
+.pos-redesign-page .pos-item-name{min-height:38px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:clamp(15px,3.9vw,19px)!important;line-height:1.1!important;font-weight:900}
+.pos-item-egp{font-size:13px;font-weight:800;color:#586674}
+.pos-qty-controls{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:7px}
+.pos-qty-button{height:44px;border:2px solid var(--navy);border-radius:11px;background:var(--navy);color:#fff;font-size:27px;font-weight:900;line-height:1}
+.pos-qty-button:disabled{opacity:.25}
+.pos-qty-value{min-width:0;text-align:center;color:var(--navy);font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.pos-redesign-page .pos-cart-panel{bottom:4px!important;padding:10px!important;border-radius:16px!important}
+.pos-redesign-page .pos-cart-heading{font-size:16px!important}
+.pos-redesign-page .pos-cart-metric small{font-size:11px!important}
+.pos-redesign-page .pos-cart-metric strong{font-size:clamp(16px,4.4vw,23px)!important}
+.pos-redesign-page .pos-redeem-button{min-height:44px!important;font-size:16px!important}
+.pos-redesign-page .pos-review-button{min-height:56px!important;font-size:clamp(19px,5vw,25px)!important}
+@media(min-width:560px){
+ .pos-redesign-page{padding:16px 18px 24px!important}
+ .pos-redesign-page .pos-cd-header{grid-template-columns:56px 1fr!important}
+ .pos-redesign-page .pos-brand-logo{width:270px!important;height:72px!important}
+ .pos-family-tab{flex-basis:78px;min-width:78px;min-height:72px}
+ .pos-family-items{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+ .pos-item-add{min-height:118px}
+}
+@media(min-width:900px){
+ .pos-redesign-page{padding:22px 24px 30px!important}
+ .pos-family-items{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .pos-item-card{padding:12px}
+ .pos-item-add{min-height:130px}
+ .pos-qty-controls{grid-template-columns:50px 1fr 50px}
+ .pos-qty-button{height:50px}
+}
+@media(max-width:360px){
+ .pos-redesign-page{padding-left:6px!important;padding-right:6px!important}
+ .pos-family-items{gap:6px!important}
+ .pos-item-card{padding:6px;border-radius:12px}
+ .pos-item-add{min-height:100px}
+ .pos-qty-controls{grid-template-columns:38px 1fr 38px;gap:4px}
+ .pos-qty-button{height:40px}
+}
