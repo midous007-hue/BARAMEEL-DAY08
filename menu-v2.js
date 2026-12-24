@@ -140,20 +140,36 @@
     window.location.href="./customer-order.html?from=menu-v2";
   });
 
-  const observer=new IntersectionObserver(entries=>{
-    const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-    if(!visible)return;
-    const active=visible.target.dataset.familySection;
-    nav.querySelectorAll(".family-tab").forEach(tab=>{
-      const selected=tab.dataset.family===active;
-      tab.classList.toggle("is-active",selected);
-      // Family navigation is a fixed grid; do not scroll tabs into view while the user scrolls the page.
-    });
-  },{rootMargin:"-145px 0px -58% 0px",threshold:[0,.15,.35,.6]});
-  document.querySelectorAll("[data-family-section]").forEach(section=>observer.observe(section));
-  nav.querySelectorAll(".family-tab").forEach(tab=>tab.addEventListener("click",e=>{
+  const familySections=[...document.querySelectorAll("[data-family-section]")];
+  const familyTabs=[...nav.querySelectorAll(".family-tab")];
+  let familyScrollTick=false;
+  function setActiveFamily(){
+    familyScrollTick=false;
+    const navBottom=nav.getBoundingClientRect().bottom;
+    let active=familySections[0]?.dataset.familySection;
+    for(const section of familySections){
+      if(section.getBoundingClientRect().top<=navBottom+28) active=section.dataset.familySection;
+      else break;
+    }
+    familyTabs.forEach(tab=>tab.classList.toggle("is-active",tab.dataset.family===active));
+  }
+  function onFamilyScroll(){
+    if(familyScrollTick)return;
+    familyScrollTick=true;
+    requestAnimationFrame(setActiveFamily);
+  }
+  window.addEventListener("scroll",onFamilyScroll,{passive:true});
+  window.addEventListener("resize",setActiveFamily);
+  familyTabs.forEach(tab=>tab.addEventListener("click",e=>{
     e.preventDefault();
-    document.getElementById("family-"+tab.dataset.family)?.scrollIntoView({behavior:"smooth",block:"start"});
+    const section=document.getElementById("family-"+tab.dataset.family);
+    if(!section)return;
+    const offset=nav.getBoundingClientRect().height+14;
+    const target=Math.max(0,section.getBoundingClientRect().top+window.scrollY-offset);
+    window.scrollTo({top:target,behavior:"smooth"});
+    history.replaceState(null,"","#family-"+tab.dataset.family);
+    familyTabs.forEach(t=>t.classList.toggle("is-active",t===tab));
   }));
+  setActiveFamily();
   updateBasket();
 })();
