@@ -304,6 +304,19 @@
       return data;
     }catch(e){console.error('[BARAMEEL API]',path,e);return {ok:false,code:'NETWORK_ERROR',error:'NETWORK_ERROR',message:friendlyError('NETWORK_ERROR')};}
   }
+  async function customerOrderApi(body){
+    if(!API_BASE)return {ok:false,code:'BACKEND_NOT_CONFIGURED'};
+    const session=await ensureAuth();
+    if(!session?.access_token)return {ok:false,code:'AUTH_UNAVAILABLE'};
+    try{
+      const response=await fetch(API_BASE+'/customer-orders',{method:'POST',headers:{'content-type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify(body),cache:'no-store'});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok||data?.ok===false)return {ok:false,...data,code:data.code||'ORDER_REQUEST_FAILED'};
+      return data;
+    }catch(error){console.error('[BARAMEEL CUSTOMER ORDER]',error);return {ok:false,code:'NETWORK_ERROR'};}
+  }
+  async function customerOrderCatalog(){return customerOrderApi({action:'catalog'});}
+  async function createCustomerOrder(items,idempotencyKey=makeId('customer-order')){return customerOrderApi({action:'create',items,idempotency_key:idempotencyKey});}
   async function track(event,meta={}){return api('/analytics',{event_name:event,payload:{...meta,path:location.pathname,ts:Date.now()}});}
   async function syncPlayer(){
     const avatar=selectedAvatar();
@@ -391,7 +404,7 @@
     return null;
   }
 
-  window.BR={VERSION,safeStorage,safeSession,makeId,friendlyError,normalizeReward,AVATARS,RARITY,get state(){return state},setNickname,setAvatar,setRunner,selectedAvatar,selected,playSelect,playAvatarSelect,pieces,canonImageId,hasPiece,count,mergePlayer,play,playSelect,playCompletionSound,haptic,markRunHowItWorksSeen,playPointsCountUp,playJackpot,playRewardReveal,rewardSpec,go,goAfter,idle,preload,preloadAll,flash,api,track,syncPlayer,scanUniversal,scanCheckpoint,duoLink,duoStatus,redeemMaster,fetchCollection,listCollections,parseUniversalQR,saveState,ensureAuth,API_BASE};
+  window.BR={VERSION,safeStorage,safeSession,makeId,friendlyError,normalizeReward,AVATARS,RARITY,get state(){return state},setNickname,setAvatar,setRunner,selectedAvatar,selected,playSelect,playAvatarSelect,pieces,canonImageId,hasPiece,count,mergePlayer,play,playSelect,playCompletionSound,haptic,markRunHowItWorksSeen,playPointsCountUp,playJackpot,playRewardReveal,rewardSpec,go,goAfter,idle,preload,preloadAll,flash,api,track,syncPlayer,scanUniversal,scanCheckpoint,duoLink,duoStatus,redeemMaster,fetchCollection,listCollections,parseUniversalQR,saveState,ensureAuth,customerOrderCatalog,createCustomerOrder,API_BASE};
   if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js?v='+VERSION,{updateViaCache:'none'}).catch(()=>{});}
   if(document.body?.dataset?.backend==='required') idle(async()=>{const r=await syncPlayer();try{sessionStorage.setItem('barameelPlayerSync',JSON.stringify({ok:!!r?.ok,code:r?.code||null,error:r?.error||null,ts:Date.now()}));}catch{}});
 })();
