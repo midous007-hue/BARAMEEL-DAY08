@@ -156,3 +156,12 @@ button{font:inherit}
 .product-card.is-selected .quantity-value{color:#fff}
 .product-card.is-selected .product-visual{border-color:#F2A93B;background:#f5e9d2}
 @media(max-width:380px){.product-card{grid-template-columns:112px minmax(0,1fr);min-height:0}.product-visual,.product-visual img{min-height:136px}.product-description{font-size:10px;line-height:1.25}.product-name{font-size:18px}}
+
+/* Compact retro title row: item code on the right */
+.product-title-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;direction:ltr;margin:0 0 5px}
+.product-title-row .product-name{flex:1;min-width:0;margin:0;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:900;font-size:clamp(19px,4.9vw,24px);line-height:1.02;letter-spacing:-.045em;text-transform:uppercase;color:#14234F;text-shadow:.35px .35px 0 currentColor,-.25px 0 0 currentColor}
+.product-title-row .product-code{flex:0 0 auto;order:2;min-width:47px;justify-content:center;padding:6px 8px;border:1px solid #a92f25;border-radius:8px;background:#d9481f;color:#fff;font-size:13px;font-weight:1000;letter-spacing:.04em;box-shadow:0 2px 0 #8e291e}
+.product-description{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:5px 0 7px;color:#5d6270;font-size:clamp(11px,2.8vw,12px);line-height:1.28;font-weight:650;min-height:2.56em;max-height:2.56em}
+.product-card.is-selected .product-title-row .product-name{color:#fff}
+.product-card.is-selected .product-title-row .product-code{background:#F0642A;border-color:#F2A93B;color:#fff;box-shadow:0 2px 0 #8e291e}
+@media(max-width:380px){.product-title-row .product-name{font-size:17px}.product-title-row .product-code{min-width:43px;padding:5px 6px;font-size:12px}.product-description{font-size:10px;min-height:2.56em}}
