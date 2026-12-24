@@ -364,3 +364,29 @@ button{font:inherit}
  .product-description{font-size:10px!important}
  .ingredients-list{font-size:9px!important}
 }
+
+/* BARAMEEL mobile menu card refinement */
+.product-card{grid-template-columns:minmax(92px,27%) minmax(0,1fr)!important;gap:9px!important;padding:8px!important;align-items:stretch!important}
+.product-visual,.product-visual img,.product-placeholder{min-height:100px!important;height:100%!important;max-height:122px!important}
+.product-visual{align-self:center!important;margin-top:8px!important}
+.product-visual img{object-fit:contain!important;padding:9px!important;transform:translateY(5px)}
+.product-title-row{display:grid!important;grid-template-columns:minmax(0,1fr) 48px!important;gap:7px!important;width:100%!important;align-items:stretch!important}
+.product-title-row .product-name{width:100%!important;min-height:42px!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:6px 8px!important;border:2px solid #f2a93b!important;border-radius:10px!important;background:#14234f!important;color:#fff8eb!important;text-align:center!important;font-family:'Ranchers','Lilita One',Impact,sans-serif!important;font-size:clamp(19px,5.2vw,25px)!important;line-height:1.05!important;white-space:normal!important;overflow-wrap:anywhere!important;text-overflow:clip!important;text-shadow:1px 1px 0 #071b35!important}
+.product-title-row .product-code{grid-column:2;grid-row:1;align-self:stretch!important;width:48px!important;min-width:48px!important;min-height:42px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:13px!important}
+.product-card.is-selected .product-title-row .product-name{color:#fff8eb!important}
+.quantity-row{width:100%!important;justify-content:flex-end!important;margin-top:5px!important;padding-top:0!important}
+.quantity-label{display:none!important}
+.quantity-control{display:flex!important;align-items:center!important;gap:9px!important;margin:0!important}
+.quantity-control button{width:34px!important;height:34px!important;font-size:23px!important}
+.quantity-value{min-width:22px!important;font-size:20px!important}
+.product-prices{margin-top:3px!important;gap:3px 8px!important}
+.product-description{margin:3px 0 5px!important}
+.product-ingredients{margin-bottom:4px!important}
+@media(max-width:380px){
+.product-card{grid-template-columns:88px minmax(0,1fr)!important;gap:7px!important}
+.product-visual,.product-visual img,.product-placeholder{min-height:92px!important;max-height:112px!important}
+.product-title-row{grid-template-columns:minmax(0,1fr) 44px!important;gap:5px!important}
+.product-title-row .product-name{font-size:clamp(18px,5.3vw,22px)!important;min-height:40px!important;padding:5px!important}
+.product-title-row .product-code{width:44px!important;min-width:44px!important;min-height:40px!important}
+.quantity-control button{width:31px!important;height:31px!important}
+}
