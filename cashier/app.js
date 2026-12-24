@@ -436,18 +436,80 @@
       const host = $(containerId);
       if (!host || scanner) return;
       const fallback = $(containerId + "Fallback");
-      if (!window.Html5Qrcode) {
-        if (fallback) fallback.textContent = "QR READER DID NOT LOAD — CHECK INTERNET OR ENTER THE CODE MANUALLY.";
-        return;
-      }
       let accepted = false;
       const onSuccess = decoded => {
         if (accepted) return;
         accepted = true;
         const value = String(decoded || "").trim();
-        if (fallback) fallback.textContent = "QR DETECTED — CHECKING ORDER…";
+        if (fallback) fallback.textContent = "QR DETECTED — LOADING CUSTOMER ORDER…";
         void stopScanner().then(() => { if (value) callback(value); });
       };
+      if (fallback) fallback.textContent = "OPENING REAR CAMERA…";
+      // Use the browser's native QR decoder first. This avoids showing a camera
+      // preview without an active decoder on Android devices.
+      if ("BarcodeDetector" in window && navigator.mediaDevices?.getUserMedia) {
+        let stream = null, video = null, timer = null, busy = false, stopped = false;
+        try {
+          const detector = new BarcodeDetector({ formats: ["qr_code"] });
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }
+          });
+          video = document.createElement("video");
+          video.autoplay = true;
+          video.muted = true;
+          video.playsInline = true;
+          video.setAttribute("playsinline", "");
+          video.setAttribute("muted", "");
+          video.srcObject = stream;
+          host.replaceChildren(video);
+          await video.play();
+          const cleanup = async () => {
+            stopped = true;
+            if (timer) clearTimeout(timer);
+            if (stream) stream.getTracks().forEach(track => track.stop());
+            if (video) { video.pause(); video.srcObject = null; }
+            host.replaceChildren();
+          };
+          scanner = { stop: cleanup, clear: async () => {} };
+          const decodeFrame = async () => {
+            if (stopped || accepted) return;
+            if (!busy && video.readyState >= 2) {
+              busy = true;
+              try {
+                const codes = await detector.detect(video);
+                if (codes?.length && codes[0].rawValue) {
+                  onSuccess(codes[0].rawValue);
+                  busy = false;
+                  return;
+                }
+              } catch (_) {
+                // Keep scanning subsequent frames; transient decode misses are normal.
+              }
+              busy = false;
+            }
+            if (!stopped && !accepted) timer = setTimeout(decodeFrame, 120);
+          };
+          if (fallback) fallback.textContent = "QR SCANNER ACTIVE — HOLD THE CUSTOMER QR STEADY INSIDE THE FRAME.";
+          host.setAttribute("aria-label", "Active QR code reader using the rear camera");
+          decodeFrame();
+          return;
+        } catch (error) {
+          if (stream) stream.getTracks().forEach(track => track.stop());
+          if (video) { video.pause(); video.srcObject = null; }
+          host.replaceChildren();
+          const reason = String(error?.name || error?.message || "").toLowerCase();
+          if (fallback && (reason.includes("permission") || reason.includes("denied"))) {
+            fallback.textContent = "CAMERA PERMISSION BLOCKED — ALLOW CAMERA ACCESS IN BROWSER SETTINGS.";
+            return;
+          }
+          // Continue to the bundled QR decoder below if native decoding is unavailable.
+        }
+      }
+      if (!window.Html5Qrcode) {
+        if (fallback) fallback.textContent = "QR DECODER UNAVAILABLE — CHECK INTERNET OR ENTER THE ORDER CODE MANUALLY.";
+        return;
+      }
       try {
         const formats = window.Html5QrcodeSupportedFormats
           ? [Html5QrcodeSupportedFormats.QR_CODE]
@@ -455,32 +517,22 @@
         scanner = new Html5Qrcode(containerId, { formatsToSupport: formats, verbose: false });
         const config = {
           fps: 15,
-          qrbox: (viewWidth, viewHeight) => {
-            const size = Math.max(150, Math.min(280, Math.floor(Math.min(viewWidth, viewHeight) * .72)));
+          qrbox: (w, h) => {
+            const size = Math.max(150, Math.min(280, Math.floor(Math.min(w, h) * .72)));
             return { width: size, height: size };
           },
           aspectRatio: 1,
           disableFlip: false,
           videoConstraints: { facingMode: { ideal: "environment" } }
         };
-        if (fallback) fallback.textContent = "STARTING BACK CAMERA — ALLOW ACCESS…";
-        try {
-          await scanner.start({ facingMode: "environment" }, config, onSuccess, () => {});
-        } catch (rearError) {
-          const cameras = await Html5Qrcode.getCameras();
-          const rear = cameras.find(c => /back|rear|environment|world/i.test(c.label));
-          if (!rear) throw rearError;
-          await scanner.start(rear.id, config, onSuccess, () => {});
-        }
-        if (fallback) fallback.textContent = "QR SCANNER READY — PLACE THE CUSTOMER QR INSIDE THE FRAME.";
-        host.setAttribute("aria-label", "Live QR code scanner using the rear camera");
+        await scanner.start({ facingMode: "environment" }, config, onSuccess, () => {});
+        if (fallback) fallback.textContent = "QR SCANNER ACTIVE — HOLD THE CUSTOMER QR INSIDE THE FRAME.";
       } catch (error) {
-        const message = String(error?.message || error || "").toLowerCase();
-        if (fallback) {
-          fallback.textContent = message.includes("permission") || message.includes("denied")
+        const reason = String(error?.name || error?.message || "").toLowerCase();
+        if (fallback) fallback.textContent =
+          reason.includes("permission") || reason.includes("denied")
             ? "CAMERA PERMISSION BLOCKED — ALLOW CAMERA ACCESS IN BROWSER SETTINGS."
-            : "COULD NOT START QR SCANNER — USE THE MANUAL ORDER CODE BELOW.";
-        }
+            : "QR SCANNER COULD NOT START — USE THE MANUAL ORDER CODE BELOW.";
         await stopScanner();
       }
     }
