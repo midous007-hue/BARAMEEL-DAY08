@@ -196,3 +196,63 @@ button{font:inherit}
 }
 .family-heading{border-bottom:3px solid var(--navy);padding-bottom:12px}
 .family-heading h3{font-family:'Lilita One','Arial Rounded MT Bold',system-ui,sans-serif;font-weight:400;letter-spacing:.035em}
+
+/* Product name: bold, high-contrast BARAMEEL title plaque */
+.product-title-row{
+  display:flex;align-items:stretch;gap:8px;margin:0 0 8px;
+}
+.product-title-row .product-name{
+  display:flex;align-items:center;flex:1;min-height:44px;
+  padding:7px 11px;border:2px solid #f2a93b;border-radius:10px;
+  background:#14234f;color:#fff7e5;
+  font-family:'Lilita One','Arial Rounded MT Bold',system-ui,sans-serif;
+  font-size:clamp(22px,6vw,29px);font-style:normal;font-weight:400;
+  line-height:1.02;letter-spacing:.015em;text-transform:uppercase;
+  text-shadow:1px 2px 0 #07132f,0 0 1px #f2a93b;
+  box-shadow:inset 0 -3px 0 #0b1738,0 2px 0 #d9481f;
+}
+.product-title-row .product-code{
+  align-self:center;min-width:54px;min-height:32px;padding:5px 8px;
+  border:2px solid #a92f25;border-radius:8px;background:#d9481f;color:#fff;
+  font-size:14px;font-weight:1000;letter-spacing:.035em;
+}
+.product-card.is-selected .product-title-row .product-name{
+  background:#f2a93b;color:#14234f;border-color:#fff1c9;
+  text-shadow:none;box-shadow:inset 0 -3px 0 #c77b18,0 2px 0 #fff1c9;
+}
+.product-card.is-selected .product-title-row .product-code{
+  background:#fff7e5;color:#14234f;border-color:#f2a93b;
+}
+/* Short description on its own line; ingredient chips on the next row */
+.product-description{
+  display:block;margin:0 0 6px;min-height:0;max-height:none;
+  color:#555d6d;font-size:clamp(12px,3.2vw,14px);
+  font-weight:700;line-height:1.28;overflow:visible;
+}
+.product-ingredients{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;
+  margin:0 0 9px;padding:6px 8px;border-left:3px solid #f0642a;
+  border-radius:0 7px 7px 0;background:#f5e9d2;
+  color:#14234f;line-height:1.2;
+}
+.ingredients-label{
+  flex:0 0 auto;color:#a33b23;font-size:9px;font-weight:1000;
+  letter-spacing:.07em;text-transform:uppercase;
+}
+.ingredients-list{
+  min-width:0;font-size:clamp(10px,2.7vw,12px);font-weight:850;
+  letter-spacing:.005em;
+}
+.product-card.is-selected .product-description{color:#f5e9d2}
+.product-card.is-selected .product-ingredients{
+  background:#24345f;border-left-color:#f2a93b;color:#fff7e5;
+}
+.product-card.is-selected .ingredients-label{color:#f2a93b}
+@media(max-width:380px){
+  .product-title-row .product-name{min-height:41px;padding:6px 8px;font-size:21px}
+  .product-title-row .product-code{min-width:48px;font-size:12px}
+  .product-description{font-size:11px}
+  .product-ingredients{padding:5px 6px;gap:4px}
+  .ingredients-label{font-size:8px}
+  .ingredients-list{font-size:10px}
+}
