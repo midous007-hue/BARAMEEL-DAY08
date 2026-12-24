@@ -795,3 +795,41 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  .pos-qty-controls{grid-template-columns:38px 1fr 38px;gap:4px}
  .pos-qty-button{height:40px}
 }
+
+
+/* BARAMEEL CODED LOGIN — no artwork backgrounds, no placeholder copy, no focus frame */
+.cashier-login-page{min-height:100dvh!important;height:auto!important;overflow:auto!important;display:block!important;padding:0!important;background:#f5e9d2!important;color:#14234f!important}
+.cashier-login-shell{width:min(100%,560px);min-height:100dvh;margin:0 auto;padding:clamp(22px,7vw,42px) clamp(20px,6vw,34px) 24px;display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(28px,7vh,58px);background:#f5e9d2}
+.cashier-login-shell .brand-header{display:flex;flex-direction:column;align-items:center;gap:17px;padding:14px 0 24px;position:relative}
+.cashier-login-shell .brand-header:before{content:"";position:absolute;left:-40px;right:-40px;top:-42px;height:190px;background:#14234f;border-radius:0 0 50% 50%;z-index:0}
+.cashier-login-shell .brand-mark{position:relative;z-index:1;width:min(68%,250px);height:88px;object-fit:contain;object-position:center;filter:drop-shadow(0 4px 0 #f0642a)}
+.brand-ribbon{position:relative;z-index:1;width:min(100%,390px);display:flex;align-items:center;justify-content:center;gap:12px;padding:11px 20px;border-radius:999px;background:#f2a93b;color:#14234f}
+.brand-ribbon strong{font-size:clamp(23px,6vw,32px);font-weight:1000;letter-spacing:.09em}
+.brand-ribbon span{height:5px;flex:1;max-width:42px;border-radius:9px;background:#14234f}
+.cashier-login-form{display:flex;flex-direction:column;gap:25px;margin-top:5px}
+.cashier-login-form .login-field{display:flex;flex-direction:column;gap:9px}
+.cashier-login-form label{color:#14234f;font-size:clamp(17px,4.5vw,21px);font-weight:1000;letter-spacing:.055em}
+.cashier-login-form input{width:100%;height:66px;min-width:0;padding:0 19px;border:3px solid #14234f;border-radius:19px;background:#fffdf8;color:#14234f;font-size:22px!important;font-weight:800;box-shadow:0 4px 0 #d8c8a9;outline:none!important}
+.cashier-login-form input:focus,.cashier-login-form input:focus-visible{outline:none!important;border-color:#14234f!important;box-shadow:0 0 0 4px #f2a93b55,0 4px 0 #d8c8a9!important}
+.cashier-login-form input::placeholder{color:transparent!important}
+.pin-field-wrap{position:relative}
+.pin-field-wrap input{padding-right:70px}
+.pin-toggle{position:absolute;right:9px;top:9px;width:48px;height:48px;border:0;border-radius:13px;background:#f5e9d2;color:#14234f;font-size:24px;font-weight:900}
+.cashier-login-form .login-error{min-height:0;margin:0;color:#b92724;text-align:center;font-size:16px!important}
+.cashier-login-form .login-primary{width:100%;min-height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border:3px solid #14234f;border-radius:19px;background:#f0642a;color:white;font-size:24px;font-weight:1000;box-shadow:0 5px 0 #14234f}
+.cashier-login-form .login-primary b{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#f2a93b;color:#14234f;font-size:30px}
+.login-footer{margin-top:auto;padding:24px 0 5px;display:flex;align-items:center;justify-content:center;gap:12px;color:#14234f;font-size:12px;font-weight:1000;letter-spacing:.12em}
+.login-footer i{width:8px;height:8px;border-radius:50%;background:#f0642a}
+@media(min-height:760px){.cashier-login-shell{justify-content:center}.cashier-login-shell .brand-header{padding-bottom:28px}}
+/* POS phone correction: two spacious cards per row, never compressed into five tiny columns. */
+.pos-redesign-page #itemGrid .pos-family-items{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.pos-redesign-page #itemGrid .pos-item-card{width:100%;min-width:0;padding:9px!important;display:flex!important;flex-direction:column!important}
+.pos-redesign-page #itemGrid .pos-item-add{min-height:116px!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:space-between!important;gap:8px!important}
+.pos-redesign-page #itemGrid .pos-item-name{display:-webkit-box!important;min-height:42px!important;white-space:normal!important;overflow:hidden!important;font-size:clamp(16px,4.4vw,20px)!important;line-height:1.15!important}
+.pos-redesign-page #itemGrid .pos-qty-controls{grid-template-columns:44px minmax(34px,1fr) 44px!important;gap:7px!important}
+.pos-redesign-page #itemGrid .pos-qty-button{width:44px!important;height:44px!important;min-height:44px!important;font-size:28px!important}
+.pos-redesign-page #itemGrid .pos-qty-value{font-size:28px!important}
+.pos-redesign-page .pos-brand-image{grid-column:1/-1;grid-row:1;display:block;width:min(68%,220px);height:58px;object-fit:contain;justify-self:center}
+.pos-redesign-page .pos-cd-header{grid-template-columns:44px 1fr!important}
+@media(min-width:560px){.pos-redesign-page #itemGrid .pos-family-items{grid-template-columns:repeat(3,minmax(0,1fr))!important}.pos-redesign-page .pos-brand-image{width:240px;height:66px}}
+@media(min-width:900px){.pos-redesign-page #itemGrid .pos-family-items{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
