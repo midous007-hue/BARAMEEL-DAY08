@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
 :root{
   --navy:#14234F;--orange:#F0642A;--red:#D9481F;--gold:#F2A93B;--cream:#F5E9D2;
   --ink:#17213d;--muted:#69718a;--line:#e7dfd1;--paper:#fffdf8;--surface:#f8f4ec;
@@ -165,9 +166,6 @@ button{font:inherit}
 .product-card.is-selected .product-title-row .product-name{color:#fff}
 .product-card.is-selected .product-title-row .product-code{background:#F0642A;border-color:#F2A93B;color:#fff;box-shadow:0 2px 0 #8e291e}
 @media(max-width:380px){.product-title-row .product-name{font-size:17px}.product-title-row .product-code{min-width:43px;padding:5px 6px;font-size:12px}.product-description{font-size:10px;min-height:2.56em}}
-
-/* BARAMEEL retro lettering inspired by the cashier login wordmark */
-@import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
 .product-title-row .product-name{
   font-family:'Lilita One','Arial Rounded MT Bold',system-ui,sans-serif;
   font-style:normal;
@@ -255,4 +253,20 @@ button{font:inherit}
   .product-ingredients{padding:5px 6px;gap:4px}
   .ingredients-label{font-size:8px}
   .ingredients-list{font-size:10px}
+}
+
+/* Final mobile title fit: keep long product names on clean lines */
+.product-title-row{width:100%;min-width:0;gap:7px;align-items:center}
+.product-title-row .product-name{
+  min-width:0;white-space:nowrap;word-break:normal;overflow-wrap:normal;
+  flex:1 1 auto;display:flex;align-items:center;
+  font-family:'Lilita One','Arial Rounded MT Bold',system-ui,sans-serif;
+  font-size:clamp(17px,4.25vw,23px);line-height:1.08;
+  letter-spacing:0;text-overflow:clip;padding:7px 8px;
+}
+.product-title-row .product-code{flex:0 0 54px;width:54px;min-width:54px;padding:5px 4px;font-size:12px;letter-spacing:0}
+@media(max-width:380px){
+ .product-title-row{gap:5px}
+ .product-title-row .product-name{font-size:clamp(16px,4.6vw,19px);padding:6px 6px}
+ .product-title-row .product-code{flex-basis:48px;width:48px;min-width:48px;font-size:11px}
 }
