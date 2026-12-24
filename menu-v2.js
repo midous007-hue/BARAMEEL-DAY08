@@ -62,7 +62,7 @@
         const letter = document.createElement("b");
         letter.textContent = family.code;
         const label = document.createElement("span");
-        label.textContent = "PRODUCT IMAGE";
+        label.textContent = family.name;
         placeholder.append(letter,label);
         visual.append(placeholder);
       }
@@ -101,14 +101,14 @@
   });
 
   function selectedItems(){return [...quantities.entries()].map(([code,qty])=>({item:allItems.get(code),qty})).filter(x=>x.item)}
-  function totals(){const chosen=selectedItems();return {count:chosen.reduce((s,x)=>s+x.qty,0),total:chosen.reduce((s,x)=>s+x.item.price*x.qty,0)}}
+  function totals(){const chosen=selectedItems();return {count:chosen.reduce((s,x)=>s+x.qty,0),total:chosen.reduce((s,x)=>s+x.item.price*x.qty,0),marks:chosen.reduce((s,x)=>s+x.item.marks*x.qty,0)}}
   function updateBasket(){
     const t=totals();
     basketMeta.textContent=t.count ? t.count+" item"+(t.count===1?"":"s")+" selected" : "No items selected";
-    basketTotal.textContent=money(t.total*10)+" MARKS";
+    basketTotal.textContent=money(t.marks)+" MARKS";
     buildButton.disabled=!t.count;
     document.getElementById("sheetBuild").disabled=!t.count;
-    sheetTotal.textContent=money(t.total*10)+" MARKS";
+    sheetTotal.textContent=money(t.marks)+" MARKS";
     lines.replaceChildren();
     selectedItems().forEach(({item,qty})=>{
       const line=document.createElement("div");line.className="basket-line";
