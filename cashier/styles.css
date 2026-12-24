@@ -485,3 +485,21 @@
 /* The Shift Start artwork already contains these captions; don't paint a second copy over them. */
 .shift-start-screen .shift-time-caption,
 .shift-start-screen .shift-notebook-action-label{display:none!important}
+
+/* FINAL SCREEN CALIBRATION — artwork text remains untouched; controls are transparent hit areas. */
+.shift-start-screen .shift-notebook-caption,.shift-start-screen .shift-time-caption,.shift-start-screen .shift-notebook-action-label{display:none!important}
+.shift-start-screen .shift-notebook-rows{left:25.4%!important;top:52.0%!important;width:65.2%!important;height:5.0%!important}
+.shift-start-screen .shift-notebook-rows .input{background:transparent!important;border:0!important;box-shadow:none!important;text-align:center!important;padding:0!important}
+.shift-start-screen .shift-add-notebook{left:7.5%!important;top:60.0%!important;width:85%!important;height:6.0%!important;z-index:16!important}
+.shift-start-screen .shift-submit{left:6.5%!important;top:69.4%!important;width:87%!important;height:8.0%!important;z-index:16!important}
+.item-entry-hotspot,.item-entry-hotspot.selected{z-index:9!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important}
+.item-entry-hotspot .item-qty-value{left:58%!important;top:8%!important;width:38%!important;height:84%!important}
+.item-qty-value{pointer-events:none!important}
+.item-qr-hotspot{left:51%!important;top:12.45%!important;width:46%!important;height:5.1%!important;z-index:18!important}
+.review-customer-qr-hotspot{left:55%!important;top:51.2%!important;width:41%!important;height:4.8%!important;z-index:18!important}
+.review-due-value{left:61.5%!important;top:69.2%!important;width:31.5%!important;height:4.0%!important}
+.review-cash-input{left:54.7%!important;top:75.0%!important;width:30.4%!important;height:4.2%!important}
+.review-cash-confirm{left:86.5%!important;top:74.7%!important;width:10.5%!important;height:4.8%!important}
+.review-change-value{left:61.5%!important;top:80.7%!important;width:31.5%!important;height:4.0%!important}
+.art-modal-backdrop .redeem-screen{width:min(100vw,calc(100dvh * .563473),960px)!important;max-width:960px!important;max-height:100dvh!important}
+@media(max-width:600px){.art-screen{width:min(100vw,calc(100dvh * var(--screen-ratio,.5635)),960px)!important}.pos-art-workspace{width:min(100vw,calc(100dvh * .564072),960px)!important}.review-customer-qr-hotspot{left:55%!important;top:51.2%!important;width:41%!important;height:4.8%!important}}
