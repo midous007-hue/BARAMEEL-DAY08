@@ -615,3 +615,59 @@
 
 /* The CD tab is visible on the rebuilt POS screen; legacy artwork pages keep their own rules. */
 .pos-redesign-page #cdTab{display:block!important}
+
+
+/* COMPACT CASHIER ENTRY — code-first, high-density touch targets. */
+.pos-cd-screen{gap:9px!important;padding:4px 0 12px!important}
+.pos-cd-header{grid-template-columns:42px 1fr 42px!important;gap:7px!important;min-height:0!important;padding:6px 9px 8px!important;border-width:2px!important;border-radius:20px!important;box-shadow:0 3px 0 var(--navy)!important}
+.pos-icon-button{width:38px!important;height:38px!important;font-size:21px!important}
+.pos-brand-logo{width:min(100%,190px)!important;height:49px!important;background-size:300% auto!important}
+.pos-user-strip{gap:5px!important}
+.pos-user-chip{padding:5px 3px!important;border-radius:11px!important;font-size:clamp(10px,2.6vw,14px)!important;gap:4px!important}
+.pos-chip-icon{font-size:13px!important}
+.pos-order-tabs{gap:5px!important;padding:4px!important;border-width:2px!important;border-radius:17px!important;box-shadow:0 2px 0 var(--navy)!important}
+.pos-tab-button{min-height:42px!important;border-width:2px!important;border-radius:13px!important;font-size:clamp(16px,4vw,21px)!important}
+.pos-tab-icon{margin-right:5px!important}
+.pos-item-catalog{display:flex!important;flex-direction:column!important;gap:8px!important}
+.pos-family-group{padding:5px 7px 7px!important;border-width:2px!important;border-radius:15px!important;box-shadow:0 2px 0 rgba(8,45,72,.14)!important}
+.pos-family-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:7px!important;margin:0 0 6px!important;padding:0 1px 5px!important;border:0!important;position:relative!important}
+.pos-family-heading:after{content:""!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:3px!important;border-radius:99px!important;background:linear-gradient(90deg,#14234f 0%,#f0642a 28%,#d9481f 52%,#f2a93b 76%,#14234f 100%)!important}
+.pos-family-code{width:30px!important;height:30px!important;border:2px solid var(--navy)!important;border-radius:9px!important;font-size:20px!important;line-height:1!important}
+.pos-family-heading small{font-size:12px!important;font-weight:900!important;color:#5c6268!important}
+.pos-family-items{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+.pos-item-button{min-width:0!important;min-height:54px!important;height:54px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:4px 3px!important;border:2px solid var(--navy)!important;border-radius:12px!important;background:#fff4df!important;box-shadow:0 2px 0 #c8b99e!important;text-align:center!important;touch-action:manipulation!important}
+.pos-item-button:active{transform:translateY(1px)!important;box-shadow:0 1px 0 #c8b99e!important}
+.pos-item-button.selected{background:var(--family-color)!important;border-color:var(--family-color)!important;box-shadow:inset 0 0 0 2px #fff6e6,0 2px 0 var(--navy)!important;color:#fff!important}
+.pos-item-code{display:block!important;min-width:0!important;padding:2px 1px!important;background:transparent!important;color:var(--navy)!important;font-size:clamp(16px,4.5vw,21px)!important;font-weight:900!important;letter-spacing:-.035em!important;line-height:1!important;white-space:nowrap!important}
+.pos-item-button.selected .pos-item-code{color:#fff!important}
+.pos-item-quantity{display:none!important;flex:none!important;min-width:22px!important;width:22px!important;height:22px!important;padding:0!important;border:2px solid #fff!important;border-radius:50%!important;background:#d7192d!important;color:#fff!important;font-size:14px!important;font-weight:900!important;line-height:1!important;box-shadow:0 1px 0 #7c0c19!important}
+.pos-item-quantity.visible{display:flex!important}
+.pos-cart-panel{position:sticky!important;bottom:5px!important;padding:9px!important;border-width:2px!important;border-radius:18px!important;box-shadow:0 3px 0 var(--navy),0 6px 18px #082d4825!important}
+.pos-cart-heading{margin-bottom:6px!important;font-size:14px!important}
+.pos-cart-heading span:last-child{padding:3px 8px!important}
+.pos-cart-metrics{gap:5px!important;margin-bottom:6px!important}
+.pos-cart-metric{padding:5px 3px!important;border-width:2px!important;border-radius:11px!important}
+.pos-cart-metric small{font-size:9px!important}
+.pos-cart-metric strong{font-size:clamp(14px,3.8vw,19px)!important}
+.pos-redeem-button{min-height:34px!important;margin-bottom:6px!important;border-width:2px!important;border-radius:11px!important;font-size:14px!important}
+.pos-review-button{min-height:48px!important;padding:5px 10px!important;border-width:2px!important;border-radius:14px!important;font-size:clamp(18px,4.8vw,23px)!important;box-shadow:0 3px 0 var(--navy)!important}
+.pos-review-count{padding:5px 7px!important;border-radius:9px!important;font-size:12px!important}
+@media(min-width:680px){
+ .pos-redesign-page{padding:10px 18px 18px!important}
+ .pos-cd-screen{gap:10px!important}
+ .pos-cd-header{grid-template-columns:46px 1fr 46px!important}
+ .pos-brand-logo{width:210px!important;height:55px!important}
+ .pos-family-items{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ .pos-item-button{min-height:58px!important;height:58px!important}
+}
+@media(min-width:980px){
+ .pos-family-items{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+}
+@media(max-width:380px){
+ .pos-redesign-page{padding:6px 6px 14px!important}
+ .pos-family-items{gap:5px!important}
+ .pos-item-button{height:50px!important;min-height:50px!important;border-radius:10px!important}
+ .pos-item-code{font-size:clamp(14px,4.2vw,17px)!important}
+ .pos-family-group{padding:4px 5px 6px!important}
+ .pos-family-code{width:27px!important;height:27px!important;font-size:18px!important}
+}
