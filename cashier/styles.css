@@ -612,3 +612,6 @@
  .pos-item-button{min-height:108px;padding:8px;border-width:2px;border-radius:15px}
  .pos-family-code{width:36px;height:36px;font-size:21px}
 }
+
+/* The CD tab is visible on the rebuilt POS screen; legacy artwork pages keep their own rules. */
+.pos-redesign-page #cdTab{display:block!important}
