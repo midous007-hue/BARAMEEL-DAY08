@@ -75,6 +75,9 @@
       const nameEl = document.createElement("h4");
       nameEl.className = "product-name";
       nameEl.textContent = name;
+      const titleRow = document.createElement("div");
+      titleRow.className = "product-title-row";
+      titleRow.append(nameEl, codeEl);
             const prices = document.createElement("div");
       prices.className = "product-prices";
       prices.innerHTML = '<span class="price-marks"></span><span class="price-egp"></span>';
@@ -97,7 +100,7 @@
       const description = document.createElement("p");
       description.className = "product-description";
       description.textContent = descriptions[code] || "Product details will be added after the final specification is approved.";
-      info.append(codeEl,nameEl,description,prices,quantityRow);
+      info.append(titleRow,description,prices,quantityRow);
       card.append(visual,info);
       list.append(card);
     });
