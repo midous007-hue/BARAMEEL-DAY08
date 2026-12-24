@@ -43,6 +43,16 @@ permalink: /cashier/pos.html
 <button class="art-button qr-apply-hotspot" type="button" id="applyQrOrder" aria-label="Apply QR order"></button>
 </section>
 
+<div id="orderDetectedModal" class="art-modal-backdrop order-detected-backdrop" role="dialog" aria-modal="true" aria-labelledby="orderDetectedTitle">
+  <div class="order-detected-card">
+    <div class="order-detected-check">✓</div>
+    <h2 id="orderDetectedTitle">ORDER DETECTED</h2>
+    <p>Customer order loaded successfully.</p>
+    <div class="order-detected-details"><strong id="orderDetectedNumber"></strong><span id="orderDetectedItems"></span></div>
+    <button id="orderDetectedOk" type="button">OK</button>
+  </div>
+</div>
+
 <div id="redeemModal" class="art-modal-backdrop">
   <div class="art-screen redeem-screen">
     <img class="screen-art" src="./assets/screens/06-qr-scan.webp" alt="SCAN CUSTOMER QR">
