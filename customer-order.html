@@ -28,7 +28,7 @@ h1{font-size:26px;margin:8px 0}.sub{font-size:14px;opacity:.72;margin:0 0 18px}
 <div id="catalog"></div><p id="orderStatus" role="status"></p>
 <section id="qrPanel"><h2>YOUR ORDER QR</h2><div id="qrCanvas"></div><div id="qrOrderMeta"></div><p class="expiry" id="qrExpiry"></p><button id="newOrder" class="secondary" type="button">CREATE ANOTHER ORDER</button></section>
 </main>
-<footer class="order-footer"><div class="total-row"><span id="totalQty">0 ITEMS</span><span id="totalPrice">EGP 0.00 • 0 MARKS</span></div><button id="createOrder" class="primary" type="button" disabled>GENERATE ORDER QR</button></footer>
+<footer class="order-footer"><div class="total-row"><span id="totalQty">0 ITEMS</span><span id="totalPrice">0 MARKS</span></div><button id="createOrder" class="primary" type="button" disabled>GENERATE ORDER QR</button></footer>
 <script src="./config.js?v=customer-order-flow-v1"></script><script src="./app.js?v=customer-order-flow-v1"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (()=>{
@@ -42,7 +42,7 @@ h1{font-size:26px;margin:8px 0}.sub{font-size:14px;opacity:.72;margin:0 0 18px}
   catalog.innerHTML='';
   for(const [family,rows] of groups){const section=document.createElement('section');section.className='order-group';section.innerHTML='<h2>'+esc(family).toUpperCase()+'</h2>';
    rows.forEach(item=>{const q=cart[item.code]||0,row=document.createElement('div');row.className='product';
-    row.innerHTML='<div><strong>'+esc(item.name)+'</strong><small>'+esc(item.code)+' • '+Number(item.marks||0)+' MARKS • '+money(item.price_egp)+'</small></div><div class="qty"><button type="button" data-code="'+esc(item.code)+'" data-step="-1" aria-label="Remove one">−</button><b>'+q+'</b><button type="button" data-code="'+esc(item.code)+'" data-step="1" aria-label="Add one">+</button></div>';section.append(row);
+    row.innerHTML='<div><strong>'+esc(item.name)+'</strong><small>'+esc(item.code)+' • '+Number(item.marks||0)+' MARKS'+'</small></div><div class="qty"><button type="button" data-code="'+esc(item.code)+'" data-step="-1" aria-label="Remove one">−</button><b>'+q+'</b><button type="button" data-code="'+esc(item.code)+'" data-step="1" aria-label="Add one">+</button></div>';section.append(row);
    });catalog.append(section)}
   catalog.querySelectorAll('button[data-code]').forEach(b=>b.addEventListener('click',()=>{const code=b.dataset.code;cart[code]=Math.max(0,Math.min(99,(cart[code]||0)+Number(b.dataset.step)));render()}));
   const t=totals();document.getElementById('totalQty').textContent=t.qty+' ITEMS';document.getElementById('totalPrice').textContent=t.marks.toLocaleString('en-US')+' MARKS';create.disabled=locked||t.qty===0;
