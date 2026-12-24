@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ranchers&display=swap');
+
 :root{
   --navy:#14234F;--orange:#F0642A;--red:#D9481F;--gold:#F2A93B;--cream:#F5E9D2;
   --ink:#17213d;--muted:#69718a;--line:#e7dfd1;--paper:#fffdf8;--surface:#f8f4ec;
@@ -269,4 +270,97 @@ button{font:inherit}
  .product-title-row{gap:5px}
  .product-title-row .product-name{font-size:clamp(16px,4.6vw,19px);padding:6px 6px}
  .product-title-row .product-code{flex-basis:48px;width:48px;min-width:48px;font-size:11px}
+}
+
+/* BARAMEEL display lettering: strong hand-painted retro face */
+.product-title-row .product-name,
+.family-heading h3,
+.family-grid .family-tab b{
+  font-family:'Ranchers','Lilita One',Impact,sans-serif;
+  font-weight:400;
+  letter-spacing:.025em;
+}
+.product-title-row{gap:6px;align-items:center}
+.product-title-row .product-name{
+  white-space:nowrap!important;
+  word-break:keep-all!important;
+  overflow-wrap:normal!important;
+  min-width:0;
+  flex:1 1 auto;
+  display:block;
+  font-size:clamp(16px,4.45vw,22px)!important;
+  line-height:1.05!important;
+  padding:7px 7px!important;
+  text-overflow:clip;
+}
+.product-title-row .product-code{
+  flex:0 0 48px!important;
+  width:48px!important;
+  min-width:48px!important;
+  min-height:34px!important;
+  font-size:12px!important;
+}
+/* Make all family names readable in the fixed five-column selector */
+.family-nav-track.family-grid{gap:6px;padding:9px 8px}
+.family-grid .family-tab{
+  min-height:72px;
+  padding:6px 2px;
+  gap:4px;
+  justify-content:center;
+}
+.family-grid .family-tab img{width:22px;height:22px}
+.family-grid .family-tab b{font-size:22px;line-height:1}
+.family-grid .family-tab span{
+  display:block;
+  width:100%;
+  white-space:normal!important;
+  overflow:visible;
+  font-size:clamp(8.5px,2.25vw,10px)!important;
+  line-height:1.12!important;
+  font-weight:950;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.family-grid .family-tab[data-family="T"] span{font-size:9px!important}
+/* Reduce card height while preserving the product image */
+.product-list{gap:10px}
+.product-card{
+  grid-template-columns:minmax(100px,31%) minmax(0,1fr)!important;
+  gap:9px!important;
+  padding:8px!important;
+  min-height:0!important;
+  border-radius:15px;
+}
+.product-visual,.product-visual img,.product-placeholder{
+  min-height:112px!important;
+  max-height:138px;
+  height:100%;
+}
+.product-info{gap:0;justify-content:flex-start}
+.product-title-row{margin:0 0 5px!important}
+.product-description{
+  margin:0 0 4px!important;
+  font-size:11px!important;
+  line-height:1.22!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+.product-ingredients{
+  margin:0 0 5px!important;
+  padding:4px 6px!important;
+  gap:3px 5px!important;
+}
+.ingredients-label{font-size:8px!important}
+.ingredients-list{font-size:10px!important;line-height:1.15}
+.product-prices{margin-top:2px!important}
+.quantity-row,.quantity-control{margin-top:4px}
+@media(max-width:380px){
+ .family-grid .family-tab{min-height:68px}
+ .family-grid .family-tab span{font-size:8px!important}
+ .product-card{grid-template-columns:96px minmax(0,1fr)!important;gap:8px!important}
+ .product-visual,.product-visual img,.product-placeholder{min-height:108px!important}
+ .product-title-row .product-name{font-size:16px!important;padding:6px 5px!important}
+ .product-title-row .product-code{flex-basis:44px!important;width:44px!important;min-width:44px!important;font-size:11px!important}
+ .product-description{font-size:10px!important}
+ .ingredients-list{font-size:9px!important}
 }
