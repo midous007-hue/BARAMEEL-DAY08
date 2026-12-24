@@ -833,3 +833,22 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .pos-redesign-page .pos-cd-header{grid-template-columns:44px 1fr!important}
 @media(min-width:560px){.pos-redesign-page #itemGrid .pos-family-items{grid-template-columns:repeat(3,minmax(0,1fr))!important}.pos-redesign-page .pos-brand-image{width:240px;height:66px}}
 @media(min-width:900px){.pos-redesign-page #itemGrid .pos-family-items{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+
+
+/* CD ORDER — code-only touch cards, quantity appears only after selection */
+.pos-redesign-page .pos-family-tabs{display:flex!important;gap:10px!important;overflow-x:auto!important;padding:4px 3px 12px!important}
+.pos-redesign-page .pos-family-tab{flex:0 0 62px!important;min-width:62px!important;width:62px!important;height:62px!important;min-height:62px!important;padding:0!important;border:3px solid var(--navy)!important;border-radius:19px!important;background:#fff8eb!important;color:var(--navy)!important;font-size:30px!important;font-weight:1000!important;box-shadow:0 4px 0 #c8b99e!important}
+.pos-redesign-page .pos-family-tab.active{background:var(--gold)!important;border-color:var(--navy)!important;box-shadow:inset 0 0 0 3px var(--family-color),0 4px 0 var(--navy)!important}
+.pos-redesign-page #itemGrid .pos-family-group{padding:10px!important}
+.pos-redesign-page #itemGrid .pos-family-heading{display:flex!important;justify-content:flex-start!important;min-height:0!important;margin:0 0 10px!important;padding:0 0 8px!important;border-bottom:4px solid transparent!important;border-image:linear-gradient(90deg,#14234f 0%,#f0642a 35%,#d9481f 65%,#f2a93b 100%) 1!important}
+.pos-redesign-page #itemGrid .pos-family-code{width:42px!important;height:42px!important;font-size:27px!important}
+.pos-redesign-page #itemGrid .pos-family-items{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+.pos-redesign-page .pos-code-card{position:relative!important;min-width:0!important;min-height:88px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:9px 5px!important;border:3px solid var(--navy)!important;border-radius:20px!important;background:#fff8eb!important;color:var(--navy)!important;box-shadow:0 4px 0 #c8b99e!important;touch-action:manipulation!important;user-select:none!important;-webkit-user-select:none!important}
+.pos-redesign-page .pos-code-card:active{transform:translateY(2px)!important;box-shadow:0 2px 0 #c8b99e!important}
+.pos-redesign-page .pos-code-card.selected{background:#fff1d5!important;border-color:var(--navy)!important}
+.pos-redesign-page .pos-code-label{font-size:clamp(23px,6.5vw,31px)!important;font-weight:1000!important;letter-spacing:-.02em!important;line-height:1!important}
+.pos-redesign-page .pos-code-quantity{display:none!important;min-width:42px!important;height:42px!important;padding:0 8px!important;align-items:center!important;justify-content:center!important;border:3px solid #c51e2b!important;border-radius:13px!important;background:#fff!important;color:#c51e2b!important;font-size:27px!important;font-weight:1000!important;line-height:1!important;box-shadow:0 2px 0 #c51e2b!important}
+.pos-redesign-page .pos-code-quantity.visible{display:flex!important}
+@media(max-width:380px){.pos-redesign-page #itemGrid .pos-family-items{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pos-redesign-page .pos-code-card{min-height:82px!important}}
+@media(min-width:560px){.pos-redesign-page #itemGrid .pos-family-items{grid-template-columns:repeat(4,minmax(0,1fr))!important}.pos-redesign-page .pos-code-card{min-height:94px!important}}
+@media(min-width:900px){.pos-redesign-page #itemGrid .pos-family-items{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
