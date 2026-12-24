@@ -351,96 +351,62 @@
           tab.type = "button";
           tab.className = "pos-family-tab" + (family === activeFamily ? " active" : "");
           tab.style.setProperty("--family-color", familyColors[family] || "#14234f");
-          const label = document.createElement("strong");
-          label.textContent = family;
-          const count = document.createElement("small");
-          count.textContent = grouped.get(family).length;
-          tab.append(label, count);
-          tab.setAttribute("aria-label", (familyTitle[family] || family) + ", " + count.textContent + " items");
+          tab.textContent = family;
+          tab.setAttribute("aria-label", "Family " + family);
           tab.addEventListener("click", () => { activeFamily = family; renderCatalog(); });
           familyNav.append(tab);
         }
       }
       if (!activeFamily || !grouped.has(activeFamily)) return;
-      const items = grouped.get(activeFamily);
-      const family = activeFamily;
       const group = document.createElement("section");
       group.className = "pos-family-group";
-      group.dataset.family = family;
+      group.dataset.family = activeFamily;
       const heading = document.createElement("div");
       heading.className = "pos-family-heading";
-      heading.style.setProperty("--family-color", familyColors[family] || "#082d48");
-      const code = document.createElement("span");
-      code.className = "pos-family-code";
-      code.textContent = family;
-      const title = document.createElement("h2");
-      title.textContent = familyTitle[family] || ("FAMILY " + family);
-      const count = document.createElement("small");
-      count.textContent = items.length + " ITEMS";
-      heading.append(code, title, count);
+      const familyLetter = document.createElement("strong");
+      familyLetter.className = "pos-family-code";
+      familyLetter.textContent = activeFamily;
+      heading.append(familyLetter);
       const cards = document.createElement("div");
       cards.className = "pos-family-items";
-      for (const item of items) {
+      for (const item of grouped.get(activeFamily)) {
         const qty = Number(cart[item.code] || 0);
-        const card = document.createElement("article");
-        card.className = "pos-item-card" + (qty ? " selected" : "");
-        card.style.setProperty("--family-color", familyColors[family] || "#082d48");
-        const add = document.createElement("button");
-        add.type = "button";
-        add.className = "pos-item-add";
-        add.setAttribute("aria-label", "Add one " + item.name);
-        const top = document.createElement("span");
-        top.className = "pos-item-topline";
-        const itemCode = document.createElement("strong");
-        itemCode.className = "pos-item-code";
-        itemCode.textContent = item.code;
-        const price = document.createElement("strong");
-        price.className = "pos-item-price";
-        price.textContent = fmt(item.marks, 0) + " MARKS";
-        top.append(itemCode, price);
-        const name = document.createElement("span");
-        name.className = "pos-item-name";
-        name.textContent = item.name || item.name_ar || item.code;
-        const egp = document.createElement("span");
-        egp.className = "pos-item-egp";
-        egp.textContent = money(item.price_egp);
-        add.append(top, name, egp);
-        add.addEventListener("click", () => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "pos-code-card" + (qty ? " selected" : "");
+        card.setAttribute("aria-label", item.code + (qty ? ", quantity " + qty : ""));
+        const code = document.createElement("strong");
+        code.className = "pos-code-label";
+        code.textContent = item.code;
+        const badge = document.createElement("span");
+        badge.className = "pos-code-quantity" + (qty ? " visible" : "");
+        badge.textContent = qty ? String(qty) : "";
+        card.append(code, badge);
+        let holdTimer = null;
+        let didHold = false;
+        card.addEventListener("pointerdown", () => {
+          didHold = false;
+          holdTimer = window.setTimeout(() => {
+            didHold = true;
+            if (Number(cart[item.code] || 0) > 0) {
+              delete cart[item.code];
+              playArcadeSound("cancel");
+              renderCatalog();
+              renderTotals();
+            }
+          }, 650);
+        });
+        ["pointerup","pointerleave","pointercancel"].forEach(type => card.addEventListener(type, () => {
+          if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+        }));
+        card.addEventListener("contextmenu", event => event.preventDefault());
+        card.addEventListener("click", () => {
+          if (didHold) { didHold = false; return; }
           cart[item.code] = Math.min(99, Number(cart[item.code] || 0) + 1);
           playArcadeSound("select", cart[item.code]);
           renderCatalog();
           renderTotals();
         });
-        const controls = document.createElement("div");
-        controls.className = "pos-qty-controls";
-        const minus = document.createElement("button");
-        minus.type = "button";
-        minus.className = "pos-qty-button minus";
-        minus.textContent = "−";
-        minus.disabled = qty <= 0;
-        minus.setAttribute("aria-label", "Remove one " + item.name);
-        minus.addEventListener("click", () => {
-          const next = Math.max(0, Number(cart[item.code] || 0) - 1);
-          if (next) cart[item.code] = next; else delete cart[item.code];
-          playArcadeSound("cancel");
-          renderCatalog(); renderTotals();
-        });
-        const value = document.createElement("strong");
-        value.className = "pos-qty-value";
-        value.textContent = String(qty);
-        const plus = document.createElement("button");
-        plus.type = "button";
-        plus.className = "pos-qty-button plus";
-        plus.textContent = "+";
-        plus.disabled = qty >= 99;
-        plus.setAttribute("aria-label", "Add one " + item.name);
-        plus.addEventListener("click", () => {
-          cart[item.code] = Math.min(99, Number(cart[item.code] || 0) + 1);
-          playArcadeSound("select", cart[item.code]);
-          renderCatalog(); renderTotals();
-        });
-        controls.append(minus, value, plus);
-        card.append(add, controls);
         cards.append(card);
       }
       group.append(heading, cards);
