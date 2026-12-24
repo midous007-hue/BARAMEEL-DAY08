@@ -3,21 +3,38 @@ layout: null
 permalink: /cashier/
 ---
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#092b45"><title>BARAMEEL CASHIER</title>
-<link rel="stylesheet" href="./styles.css?v=cashier-visibility-audio-20261225-r3"><script src="../config.js?v=screen-calibration-v4"></script>
-</head><body class="art-page">
-<main class="art-screen login-screen">
-<img class="screen-art" src="./assets/screens/01-login.webp" alt="BARAMEEL CASHIER">
-<form id="loginForm" autocomplete="on">
-<input id="cashierCode" class="art-input login-code" name="username" type="text" autocomplete="username" placeholder="Enter cashier code" required maxlength="40" aria-label="Cashier code">
-<input id="pin" class="art-input login-pin" name="password" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter PIN" required minlength="4" maxlength="12" aria-label="PIN">
-<button id="togglePin" class="art-button pin-eye" type="button" aria-label="Show PIN"></button>
-<p id="loginError" class="art-message login-error" role="alert" aria-live="polite"></p>
-<button id="loginButton" class="art-button login-submit" type="submit" aria-label="Log in"></button>
-</form>
-
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14234F">
+<title>BARAMEEL CASHIER</title>
+<link rel="stylesheet" href="./styles.css?v=barameel-coded-ui-20261225-r5">
+<script src="../config.js?v=screen-calibration-v4"></script>
+</head>
+<body class="art-page cashier-login-page">
+<main class="cashier-login-shell">
+  <header class="brand-header">
+    <img class="brand-mark" src="../assets/menu-families-home/barameel-neon-crown-logo.webp" alt="BARAMEEL">
+    <div class="brand-ribbon"><span></span><strong>CASHIER</strong><span></span></div>
+  </header>
+  <form id="loginForm" class="cashier-login-form" autocomplete="on">
+    <div class="login-field">
+      <label for="cashierCode">CASHIER CODE</label>
+      <input id="cashierCode" name="username" type="text" autocomplete="username" required maxlength="40" aria-label="Cashier code" placeholder="">
+    </div>
+    <div class="login-field">
+      <label for="pin">PIN</label>
+      <div class="pin-field-wrap">
+        <input id="pin" name="password" type="password" inputmode="numeric" autocomplete="current-password" required minlength="4" maxlength="12" aria-label="PIN" placeholder="">
+        <button id="togglePin" class="pin-toggle" type="button" aria-label="Show PIN">◉</button>
+      </div>
+    </div>
+    <p id="loginError" class="art-message login-error" role="alert" aria-live="polite"></p>
+    <button id="loginButton" class="login-primary" type="submit"><span>LOG IN</span><b>→</b></button>
+  </form>
+  <footer class="login-footer"><span>BARAMEEL</span><i></i><span>NOT JUST A MEAL</span></footer>
 </main>
-<script src="./app.js?v=cashier-visibility-audio-20261225-r3"></script>
-</body></html>
+<script src="./app.js?v=barameel-coded-ui-20261225-r5"></script>
+</body>
+</html>
