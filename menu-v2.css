@@ -131,3 +131,8 @@ button{font:inherit}
 .quantity-value{font-size:20px;min-width:20px}
 @media(min-width:700px){.family-nav-track.family-grid{max-width:900px;margin:auto}.product-list{grid-template-columns:1fr}.product-card{grid-template-columns:170px minmax(0,1fr);min-height:205px}.product-visual{min-height:180px}}
 @media(max-width:380px){.family-nav-track.family-grid{gap:5px;padding-inline:8px}.family-grid .family-tab{min-height:58px}.product-card{grid-template-columns:108px minmax(0,1fr);gap:10px;padding:9px;min-height:176px}.product-visual,.product-placeholder{min-height:150px}.product-name{font-size:18px}.price-marks{font-size:19px}.quantity-control{gap:10px}.quantity-control button{width:35px;height:35px}}
+
+.family-grid .family-tab img{width:clamp(22px,6vw,34px);height:clamp(22px,6vw,34px);object-fit:contain;display:block;filter:drop-shadow(0 1px 1px #14234f22)}
+.family-grid .family-tab b{font-size:17px}
+.family-grid .family-tab span{font-size:clamp(7px,1.9vw,9px)}
+@media(max-width:380px){.family-grid .family-tab img{width:23px;height:23px}}
