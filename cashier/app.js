@@ -324,7 +324,7 @@
       const reviewButton = $("reviewOrderButton");
       if (reviewButton) reviewButton.disabled = t.qty < 1;
     }
-    const familyColors = {C:"#c92d3b",F:"#f2a51e",G:"#30343a",K:"#1599a2",R:"#235d91",V:"#f05a20",T:"#a52e58",M:"#17734d",S:"#17734d",D:"#17734d"};
+    const familyColors = {C:"#c92d3b",F:"#f2a51e",G:"#30343a",K:"#1599a2",R:"#235d91",V:"#f05a20",T:"#a52e58",M:"#17734d",S:"#16865a",D:"#208b95"};
     function renderCatalog() {
       itemGrid.innerHTML = "";
       const grouped = new Map();
@@ -346,11 +346,9 @@
         const code = document.createElement("span");
         code.className = "pos-family-code";
         code.textContent = family;
-        const title = document.createElement("h2");
-        title.textContent = familyTitle[family] || family + " ITEMS";
         const count = document.createElement("small");
-        count.textContent = items.length + (items.length === 1 ? " ITEM" : " ITEMS");
-        heading.append(code,title,count);
+        count.textContent = items.length;
+        heading.append(code,count);
         const cards = document.createElement("div");
         cards.className = "pos-family-items";
         for (const item of items) {
@@ -359,26 +357,14 @@
           button.type = "button";
           button.className = "pos-item-button" + (qty ? " selected" : "");
           button.style.setProperty("--family-color", familyColors[family] || "#082d48");
-          button.setAttribute("aria-label", item.code + " " + item.name + ", " + money(item.price_egp) + ", " + fmt(item.marks,0) + " Marks");
-          const top = document.createElement("span");
-          top.className = "pos-item-topline";
+          button.setAttribute("aria-label", item.code + (qty ? ", quantity " + qty : ""));
           const itemCode = document.createElement("strong");
           itemCode.className = "pos-item-code";
           itemCode.textContent = item.code;
           const qtyBadge = document.createElement("span");
           qtyBadge.className = "pos-item-quantity" + (qty ? " visible" : "");
           qtyBadge.textContent = qty || "";
-          top.append(itemCode,qtyBadge);
-          const name = document.createElement("span");
-          name.className = "pos-item-name";
-          name.textContent = item.name;
-          const price = document.createElement("span");
-          price.className = "pos-item-price";
-          price.textContent = money(item.price_egp);
-          const marks = document.createElement("span");
-          marks.className = "pos-item-marks";
-          marks.textContent = fmt(item.marks,0) + " MARKS";
-          button.append(top,name,price,marks);
+          button.append(itemCode,qtyBadge);
           let holdTimer = null, didHold = false;
           button.addEventListener("pointerdown", () => {
             didHold = false;
