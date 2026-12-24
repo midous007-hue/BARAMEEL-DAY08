@@ -310,6 +310,10 @@
       setText("totalEgp", money(t.egp));
       setText("totalQty", fmt(t.qty, 0));
       setText("posCartTotals", fmt(t.qty,0) + " ITEMS");
+      setText("posTotalQty", fmt(t.qty,0));
+      setText("posTotalMarks", fmt(t.marks,0));
+      setText("posTotalEgp", money(t.egp));
+      setText("posReviewCount", fmt(t.qty,0) + " ITEMS　→");
       setText("redeemValue", t.redeemMarks > 0 ? (fmt(t.redeemMarks, 0) + " MARKS = " + money(t.redeemEgp)) : "NO MARKS REDEEMED");
       setText("amountDue", money(t.due));
       setText("changeValue", money(t.change));
@@ -320,63 +324,86 @@
       const reviewButton = $("reviewOrderButton");
       if (reviewButton) reviewButton.disabled = t.qty < 1;
     }
-    // Pixel-calibrated to the printed item rectangles in 03-item-entry.webp (942 × 1670).
-    // Each entry is [left%, top%, width%, height%] relative to the artwork canvas.
-    const itemHotspots = {
-      C01:[18.9,24.8,26.0,4.75],
-      F01:[18.9,31.5,25.1,4.8],F02:[45.2,31.5,25.1,4.8],F03:[71.5,31.5,25.0,4.8],
-      G01:[18.9,38.2,25.1,4.8],G02:[45.4,38.2,25.5,4.8],
-      K01:[18.9,44.9,25.1,4.8],K02:[45.2,44.9,25.1,4.8],K03:[71.5,44.9,25.0,4.8],
-      R01:[18.9,51.6,25.1,4.25],R02:[45.3,51.6,25.1,4.25],R03:[71.6,51.6,25.0,4.25],
-      R04:[18.9,55.9,25.1,4.25],R05:[45.3,55.9,25.1,4.25],
-      V01:[18.9,61.1,25.1,3.95],V02:[45.2,61.1,25.1,3.95],V03:[71.5,61.1,25.0,3.95],
-      V04:[18.9,65.0,25.1,3.95],V05:[45.2,65.0,25.1,3.95],V06:[71.5,65.0,25.0,3.95],
-      T01:[18.9,70.4,26.2,4.8],
-      M01:[29.5,76.0,22.0,4.5],S01:[52.4,76.0,21.8,4.5],D01:[75.1,76.0,21.8,4.5]
-    };
+    const familyColors = {C:"#c92d3b",F:"#f2a51e",G:"#30343a",K:"#1599a2",R:"#235d91",V:"#f05a20",T:"#a52e58",M:"#17734d",S:"#17734d",D:"#17734d"};
     function renderCatalog() {
       itemGrid.innerHTML = "";
+      const grouped = new Map();
       for (const item of catalog) {
-        const position = itemHotspots[item.code];
-        if (!position) continue;
-        const qty = Number(cart[item.code] || 0);
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "item-entry-hotspot" + (qty ? " selected" : "");
-        button.style.left = position[0] + "%";
-        button.style.top = position[1] + "%";
-        button.style.width = position[2] + "%";
-        button.style.height = position[3] + "%";
-        button.setAttribute("aria-label", item.code + " " + item.name + ", " + fmt(item.marks,0) + " Marks");
-        if (qty) {
-          const badge = document.createElement("span");
-          badge.className = "item-qty-value";
-          badge.textContent = qty;
-          badge.dataset.digits = String(String(qty).length);
-          button.append(badge);
-        }
-        let holdTimer = null, didHold = false;
-        button.addEventListener("pointerdown", () => {
-          didHold = false;
-          holdTimer = window.setTimeout(() => {
-            didHold = true;
-            if (Number(cart[item.code] || 0) > 0) playArcadeSound("cancel");
-            delete cart[item.code];
+        const family = String(item.code || "").charAt(0).toUpperCase();
+        if (!family) continue;
+        if (!grouped.has(family)) grouped.set(family, []);
+        grouped.get(family).push(item);
+      }
+      for (const family of familyOrder) {
+        const items = grouped.get(family);
+        if (!items?.length) continue;
+        const group = document.createElement("section");
+        group.className = "pos-family-group";
+        group.dataset.family = family;
+        const heading = document.createElement("div");
+        heading.className = "pos-family-heading";
+        heading.style.setProperty("--family-color", familyColors[family] || "#082d48");
+        const code = document.createElement("span");
+        code.className = "pos-family-code";
+        code.textContent = family;
+        const title = document.createElement("h2");
+        title.textContent = familyTitle[family] || family + " ITEMS";
+        const count = document.createElement("small");
+        count.textContent = items.length + (items.length === 1 ? " ITEM" : " ITEMS");
+        heading.append(code,title,count);
+        const cards = document.createElement("div");
+        cards.className = "pos-family-items";
+        for (const item of items) {
+          const qty = Number(cart[item.code] || 0);
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "pos-item-button" + (qty ? " selected" : "");
+          button.style.setProperty("--family-color", familyColors[family] || "#082d48");
+          button.setAttribute("aria-label", item.code + " " + item.name + ", " + money(item.price_egp) + ", " + fmt(item.marks,0) + " Marks");
+          const top = document.createElement("span");
+          top.className = "pos-item-topline";
+          const itemCode = document.createElement("strong");
+          itemCode.className = "pos-item-code";
+          itemCode.textContent = item.code;
+          const qtyBadge = document.createElement("span");
+          qtyBadge.className = "pos-item-quantity" + (qty ? " visible" : "");
+          qtyBadge.textContent = qty || "";
+          top.append(itemCode,qtyBadge);
+          const name = document.createElement("span");
+          name.className = "pos-item-name";
+          name.textContent = item.name;
+          const price = document.createElement("span");
+          price.className = "pos-item-price";
+          price.textContent = money(item.price_egp);
+          const marks = document.createElement("span");
+          marks.className = "pos-item-marks";
+          marks.textContent = fmt(item.marks,0) + " MARKS";
+          button.append(top,name,price,marks);
+          let holdTimer = null, didHold = false;
+          button.addEventListener("pointerdown", () => {
+            didHold = false;
+            holdTimer = window.setTimeout(() => {
+              didHold = true;
+              if (Number(cart[item.code] || 0) > 0) playArcadeSound("cancel");
+              delete cart[item.code];
+              renderCatalog();
+              renderTotals();
+            }, 650);
+          });
+          ["pointerup","pointerleave","pointercancel"].forEach(evt => button.addEventListener(evt, () => {
+            if (holdTimer) clearTimeout(holdTimer);
+          }));
+          button.addEventListener("click", () => {
+            if (didHold) return;
+            cart[item.code] = Math.min(99, Number(cart[item.code] || 0) + 1);
+            playArcadeSound("select", cart[item.code]);
             renderCatalog();
             renderTotals();
-          }, 650);
-        });
-        ["pointerup","pointerleave","pointercancel"].forEach(evt => button.addEventListener(evt, () => {
-          if (holdTimer) clearTimeout(holdTimer);
-        }));
-        button.addEventListener("click", () => {
-          if (didHold) return;
-          cart[item.code] = Math.min(99, qty + 1);
-          playArcadeSound("select", qty + 1);
-          renderCatalog();
-          renderTotals();
-        });
-        itemGrid.append(button);
+          });
+          cards.append(button);
+        }
+        group.append(heading,cards);
+        itemGrid.append(group);
       }
     }
     function setTab(tab) {
