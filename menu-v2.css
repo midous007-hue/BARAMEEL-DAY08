@@ -136,3 +136,23 @@ button{font:inherit}
 .family-grid .family-tab b{font-size:17px}
 .family-grid .family-tab span{font-size:clamp(7px,1.9vw,9px)}
 @media(max-width:380px){.family-grid .family-tab img{width:23px;height:23px}}
+
+/* Final product-card refinement */
+.product-card{min-height:0;grid-template-columns:minmax(118px,34%) minmax(0,1fr);gap:12px;padding:10px;border-radius:17px;transition:background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.product-visual{min-height:142px;align-self:stretch;background:#f2dfbb;border:1px solid #e2cfae}
+.product-visual img{width:100%;height:100%;min-height:142px;max-height:170px;object-fit:cover;padding:0}
+.product-info{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.product-code{display:inline-flex;align-items:center;min-height:23px;padding:3px 8px;border-radius:7px;background:#f4e4c9;color:#8c5b24;font-size:11px;font-weight:950;letter-spacing:.1em}
+.product-name{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:900;letter-spacing:-.025em;text-transform:uppercase;font-size:clamp(19px,5vw,24px);line-height:1.03;margin:6px 0 5px}
+.product-description{display:block;margin:0 0 7px;color:#5d6270;font-size:clamp(11px,3vw,13px);line-height:1.28;font-weight:600}
+.product-prices{margin-top:auto}
+.product-card.is-selected{background:#14234F;border-color:#14234F;box-shadow:0 6px 18px #14234f30,inset 0 0 0 2px #F2A93B}
+.product-card.is-selected .product-name{color:#fff}
+.product-card.is-selected .product-code{background:#F2A93B;color:#14234F}
+.product-card.is-selected .product-description{color:#f5e9d2}
+.product-card.is-selected .price-marks{color:#F2A93B}
+.product-card.is-selected .price-egp{color:#f5e9d2b8}
+.product-card.is-selected .quantity-label{color:#f5e9d2}
+.product-card.is-selected .quantity-value{color:#fff}
+.product-card.is-selected .product-visual{border-color:#F2A93B;background:#f5e9d2}
+@media(max-width:380px){.product-card{grid-template-columns:112px minmax(0,1fr);min-height:0}.product-visual,.product-visual img{min-height:136px}.product-description{font-size:10px;line-height:1.25}.product-name{font-size:18px}}
