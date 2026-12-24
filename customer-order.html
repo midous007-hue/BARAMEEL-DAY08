@@ -24,7 +24,12 @@ h1{font-size:clamp(25px,7vw,34px);margin:8px 0}
 .code-label{font-size:12px;font-weight:900;letter-spacing:.12em;opacity:.7}
 .order-code{display:block;margin:7px 0;font-size:clamp(24px,8vw,34px);font-weight:1000;letter-spacing:.08em;overflow-wrap:anywhere}
 .code-help{font-size:13px;line-height:1.4;color:#555;margin:0}
-.expiry{font-weight:950;color:#9b3d1e;font-size:18px;margin:16px 0}
+.expiry{font-weight:950;color:#9b3d1e;font-size:16px;margin:10px 0}
+.receipt-lines{display:grid;gap:5px;text-align:left;margin:12px 0;padding:10px 0;border-top:1px dashed #cfc2ad;border-bottom:1px dashed #cfc2ad}
+.receipt-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:13px;line-height:1.3}
+.receipt-line strong{font-weight:900}.receipt-line small{display:block;color:#666;margin-top:2px}
+.receipt-total{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;text-align:left;font-size:13px;font-weight:900}
+.receipt-total strong{font-size:20px;color:var(--orange)}.receipt-total b{font-size:19px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
 .action{min-height:50px;padding:11px 12px;border:2px solid var(--navy);border-radius:13px;background:#fff;color:var(--navy);font-size:15px;font-weight:950}
 .action.primary{grid-column:1/-1;background:var(--orange);border-color:var(--orange);color:#fff}
@@ -36,12 +41,14 @@ h1{font-size:clamp(25px,7vw,34px);margin:8px 0}
 </head>
 <body>
 <main class="order-shell">
-<header class="order-head"><a href="./world.html">← WORLD</a><div class="brand">BARAMEEL</div><span>ORDER</span></header>
+<header class="order-head"><a href="./world.html">← WORLD</a><div class="brand">BARAMEEL</div><span>ORDER RECEIPT</span></header>
 <h1>YOUR ORDER</h1>
 <p class="sub">Your selected items are being submitted. Show the QR to the cashier, or give them the order code below.</p>
 <p id="status" role="status">PREPARING YOUR ORDER…</p>
 <section id="qrPanel" aria-live="polite">
 <h2 class="qr-title">YOUR ORDER QR</h2>
+<div id="receiptLines" class="receipt-lines"></div>
+<div class="receipt-total"><span>ORDER TOTAL</span><strong id="receiptMarks">0 MARKS</strong><b id="receiptEgp">EGP 0</b></div>
 <div id="qrCanvas"></div>
 <div id="qrOrderMeta" class="meta"></div>
 <div class="code-box">
@@ -95,7 +102,17 @@ h1{font-size:clamp(25px,7vw,34px);margin:8px 0}
    new QRCode(document.getElementById('qrCanvas'),{text:String(payload),width:260,height:260,colorDark:'#14234F',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
    const orderCode=String(result.order_no??result.order_id??'');
    text('orderCode',orderCode||'—');
-   text('qrOrderMeta','ORDER #'+(result.order_no??'—')+' • '+Number(result.items_qty||draft.reduce((n,x)=>n+x.qty,0))+' ITEMS • '+Number(result.total_marks||0).toLocaleString('en-US')+' MARKS');
+   const receipt=document.getElementById('receiptLines');receipt.replaceChildren();
+   draft.forEach(line=>{
+    const row=document.createElement('div');row.className='receipt-line';
+    const left=document.createElement('div');const name=document.createElement('strong');name.textContent=(line.code||'')+'  '+(line.name||'ITEM');const detail=document.createElement('small');detail.textContent='QTY '+line.qty+' × '+Number(line.marks||0).toLocaleString('en-US')+' MARKS';left.append(name,detail);
+    const value=document.createElement('strong');value.textContent=(Number(line.qty)*Number(line.marks||0)).toLocaleString('en-US')+' M';row.append(left,value);receipt.append(row);
+   });
+   const sumMarks=draft.reduce((n,x)=>n+Number(x.qty)*Number(x.marks||0),0);
+   const sumEgp=draft.reduce((n,x)=>n+Number(x.qty)*Number(x.price_egp??(Number(x.marks||0)/10)),0);
+   text('receiptMarks',sumMarks.toLocaleString('en-US')+' MARKS');
+   text('receiptEgp','EGP '+sumEgp.toLocaleString('en-US',{maximumFractionDigits:2}));
+   text('qrOrderMeta','ORDER #'+(result.order_no??'—')+' • '+Number(result.items_qty||draft.reduce((n,x)=>n+x.qty,0))+' ITEMS');
    const expiry=result.expires_at?new Date(result.expires_at):new Date(Date.now()+15*60*1000);
    text('qrExpiry','VALID UNTIL '+expiry.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
    panel.style.display='block';
