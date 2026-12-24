@@ -393,21 +393,20 @@
       const result = await api("load_qr_order", { qr_value: value });
       pendingOrder = result.order;
       if (redeemCustomer && redeemCustomer.id !== pendingOrder.customer_id) redeemCustomer = null;
-      $("qrOrderLoaded").classList.remove("hidden");
-      setText("qrOrderNumber", "ORDER #" + pendingOrder.order_no);
-      setText("qrOrderItems", pendingOrder.items_qty + " ITEMS");
-      setText("qrOrderTotal", money(pendingOrder.total_egp) + "  •  " + fmt(pendingOrder.total_marks,0) + " MARKS");
-      setText("qrExpiry", "EXPIRES " + (pendingOrder.qr_expires_at ? new Date(pendingOrder.qr_expires_at).toLocaleTimeString() : "SOON"));
+      $("qrOrderLoaded").classList.add("hidden");
       renderTotals();
-      stopScanner();
     }
     async function onOrderQr(value) {
       try {
         setText("qrScanMessage", "CHECKING CUSTOMER ORDER...");
         await loadQrOrder(value);
-        setText("qrScanMessage", "ORDER LOADED. REVIEW THE ITEMS AND ENTER PAYMENT.");
+        setText("qrScanMessage", "");
+        $("orderDetectedNumber").textContent = "ORDER #" + pendingOrder.order_no;
+        $("orderDetectedItems").textContent = pendingOrder.items_qty + " ITEMS";
+        $("orderDetectedModal").classList.add("show");
       } catch (error) {
         setText("qrScanMessage", friendly(error.code || error.message));
+        if (activeTab === "qr") setTimeout(() => startScanner("orderScanner", onOrderQr), 500);
       }
     }
     function openModal(id) { $(id).classList.add("show"); }
@@ -441,73 +440,11 @@
         if (accepted) return;
         accepted = true;
         const value = String(decoded || "").trim();
-        if (fallback) fallback.textContent = "QR DETECTED — LOADING CUSTOMER ORDER…";
         void stopScanner().then(() => { if (value) callback(value); });
       };
-      if (fallback) fallback.textContent = "OPENING REAR CAMERA…";
-      // Use the browser's native QR decoder first. This avoids showing a camera
-      // preview without an active decoder on Android devices.
-      if ("BarcodeDetector" in window && navigator.mediaDevices?.getUserMedia) {
-        let stream = null, video = null, timer = null, busy = false, stopped = false;
-        try {
-          const detector = new BarcodeDetector({ formats: ["qr_code"] });
-          stream = await navigator.mediaDevices.getUserMedia({
-            audio: false,
-            video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }
-          });
-          video = document.createElement("video");
-          video.autoplay = true;
-          video.muted = true;
-          video.playsInline = true;
-          video.setAttribute("playsinline", "");
-          video.setAttribute("muted", "");
-          video.srcObject = stream;
-          host.replaceChildren(video);
-          await video.play();
-          const cleanup = async () => {
-            stopped = true;
-            if (timer) clearTimeout(timer);
-            if (stream) stream.getTracks().forEach(track => track.stop());
-            if (video) { video.pause(); video.srcObject = null; }
-            host.replaceChildren();
-          };
-          scanner = { stop: cleanup, clear: async () => {} };
-          const decodeFrame = async () => {
-            if (stopped || accepted) return;
-            if (!busy && video.readyState >= 2) {
-              busy = true;
-              try {
-                const codes = await detector.detect(video);
-                if (codes?.length && codes[0].rawValue) {
-                  onSuccess(codes[0].rawValue);
-                  busy = false;
-                  return;
-                }
-              } catch (_) {
-                // Keep scanning subsequent frames; transient decode misses are normal.
-              }
-              busy = false;
-            }
-            if (!stopped && !accepted) timer = setTimeout(decodeFrame, 120);
-          };
-          if (fallback) fallback.textContent = "QR SCANNER ACTIVE — HOLD THE CUSTOMER QR STEADY INSIDE THE FRAME.";
-          host.setAttribute("aria-label", "Active QR code reader using the rear camera");
-          decodeFrame();
-          return;
-        } catch (error) {
-          if (stream) stream.getTracks().forEach(track => track.stop());
-          if (video) { video.pause(); video.srcObject = null; }
-          host.replaceChildren();
-          const reason = String(error?.name || error?.message || "").toLowerCase();
-          if (fallback && (reason.includes("permission") || reason.includes("denied"))) {
-            fallback.textContent = "CAMERA PERMISSION BLOCKED — ALLOW CAMERA ACCESS IN BROWSER SETTINGS.";
-            return;
-          }
-          // Continue to the bundled QR decoder below if native decoding is unavailable.
-        }
-      }
+      if (fallback) fallback.textContent = "POINT THE RED LINE AT THE CUSTOMER QR.";
       if (!window.Html5Qrcode) {
-        if (fallback) fallback.textContent = "QR DECODER UNAVAILABLE — CHECK INTERNET OR ENTER THE ORDER CODE MANUALLY.";
+        if (fallback) fallback.textContent = "QR READER UNAVAILABLE — CHECK YOUR CONNECTION.";
         return;
       }
       try {
@@ -516,23 +453,28 @@
           : undefined;
         scanner = new Html5Qrcode(containerId, { formatsToSupport: formats, verbose: false });
         const config = {
-          fps: 15,
+          fps: 30,
           qrbox: (w, h) => {
-            const size = Math.max(150, Math.min(280, Math.floor(Math.min(w, h) * .72)));
+            const size = Math.max(180, Math.min(320, Math.floor(Math.min(w, h) * .82)));
             return { width: size, height: size };
           },
           aspectRatio: 1,
           disableFlip: false,
-          videoConstraints: { facingMode: { ideal: "environment" } }
+          videoConstraints: {
+            facingMode: { ideal: "environment" },
+            width: { ideal: 1280 },
+            height: { ideal: 720 },
+            advanced: [{ focusMode: "continuous" }]
+          }
         };
         await scanner.start({ facingMode: "environment" }, config, onSuccess, () => {});
-        if (fallback) fallback.textContent = "QR SCANNER ACTIVE — HOLD THE CUSTOMER QR INSIDE THE FRAME.";
+        if (fallback) fallback.textContent = "SCANNING — MOVE THE QR THROUGH THE RED LINE.";
       } catch (error) {
         const reason = String(error?.name || error?.message || "").toLowerCase();
         if (fallback) fallback.textContent =
           reason.includes("permission") || reason.includes("denied")
             ? "CAMERA PERMISSION BLOCKED — ALLOW CAMERA ACCESS IN BROWSER SETTINGS."
-            : "QR SCANNER COULD NOT START — USE THE MANUAL ORDER CODE BELOW.";
+            : "QR SCANNER COULD NOT START — USE THE MANUAL ORDER CODE.";
         await stopScanner();
       }
     }
@@ -575,6 +517,14 @@
     $("redeemClear").addEventListener("click", () => { redeemCustomer = null; closeModal("redeemModal"); renderTotals(); });
     $("redeemManualButton").addEventListener("click", () => processMarksQr($("redeemManual").value.trim()));
     $("orderManualButton").addEventListener("click", () => onOrderQr($("orderManual").value.trim()));
+    $("orderDetectedOk").addEventListener("click", () => {
+      if (!pendingOrder) return;
+      $("orderDetectedModal").classList.remove("show");
+      const draft = makeDraft();
+      if (!draft.items.length) return;
+      saveDraft(draft);
+      location.href = "./review-order.html";
+    });
     ["input","change"].forEach(evt => {
       if (cashInput) cashInput.addEventListener(evt, renderTotals);
       if (discountInput) discountInput.addEventListener(evt, renderTotals);
