@@ -354,7 +354,12 @@
         const familyLetter = document.createElement("strong");
         familyLetter.className = "pos-family-code";
         familyLetter.textContent = family;
-        heading.append(familyLetter);
+        const familyName = document.createElement("h2");
+        familyName.className = "pos-family-name";
+        familyName.textContent = familyTitle[family] || family;
+        const familyCount = document.createElement("small");
+        familyCount.textContent = items.length + (items.length === 1 ? " ITEM" : " ITEMS");
+        heading.append(familyLetter, familyName, familyCount);
         const cards = document.createElement("div");
         cards.className = "pos-family-items";
         for (const item of items) {
@@ -457,43 +462,44 @@
       let accepted = false;
       const onSuccess = decoded => {
         if (accepted) return;
-        accepted = true;
         const value = String(decoded || "").trim();
-        void stopScanner().then(() => { if (value) callback(value); });
+        if (!value) return;
+        accepted = true;
+        if (fallback) fallback.textContent = "QR READ — LOADING ORDER…";
+        void stopScanner().then(() => callback(value));
       };
-      if (fallback) fallback.textContent = "POINT THE RED LINE AT THE CUSTOMER QR.";
+      if (fallback) fallback.textContent = "STARTING CAMERA — USE THE REAR CAMERA.";
       if (!window.Html5Qrcode) {
-        if (fallback) fallback.textContent = "QR READER UNAVAILABLE — CHECK YOUR CONNECTION.";
+        if (fallback) fallback.textContent = "QR READER NOT LOADED — CHECK INTERNET AND RELOAD.";
         return;
       }
       try {
         const formats = window.Html5QrcodeSupportedFormats
-          ? [Html5QrcodeSupportedFormats.QR_CODE]
+          ? [window.Html5QrcodeSupportedFormats.QR_CODE]
           : undefined;
-        scanner = new Html5Qrcode(containerId, { formatsToSupport: formats, verbose: false });
+        scanner = new window.Html5Qrcode(containerId, {
+          formatsToSupport: formats,
+          verbose: false,
+          experimentalFeatures: { useBarCodeDetectorIfSupported: true }
+        });
         const config = {
-          fps: 30,
-          qrbox: (w, h) => {
-            const size = Math.max(180, Math.min(320, Math.floor(Math.min(w, h) * .82)));
-            return { width: size, height: size };
-          },
+          fps: 15,
           aspectRatio: 1,
           disableFlip: false,
-          videoConstraints: {
-            facingMode: { ideal: "environment" },
-            width: { ideal: 1280 },
-            height: { ideal: 720 },
-            advanced: [{ focusMode: "continuous" }]
-          }
+          videoConstraints: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }
         };
-        await scanner.start({ facingMode: "environment" }, config, onSuccess, () => {});
-        if (fallback) fallback.textContent = "SCANNING — MOVE THE QR THROUGH THE RED LINE.";
+        let cameras = [];
+        try { cameras = await window.Html5Qrcode.getCameras(); } catch {}
+        const rear = cameras.find(camera => /back|rear|environment|world/i.test(camera.label || ""));
+        if (rear?.id) await scanner.start(rear.id, config, onSuccess, () => {});
+        else await scanner.start({ facingMode: "environment" }, config, onSuccess, () => {});
+        if (fallback) fallback.textContent = "CAMERA READY — HOLD THE QR STEADY INSIDE THE FRAME.";
       } catch (error) {
         const reason = String(error?.name || error?.message || "").toLowerCase();
         if (fallback) fallback.textContent =
           reason.includes("permission") || reason.includes("denied")
             ? "CAMERA PERMISSION BLOCKED — ALLOW CAMERA ACCESS IN BROWSER SETTINGS."
-            : "QR SCANNER COULD NOT START — USE THE MANUAL ORDER CODE.";
+            : "CAMERA COULD NOT START — ENTER THE ORDER CODE BELOW.";
         await stopScanner();
       }
     }
