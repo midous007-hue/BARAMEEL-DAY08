@@ -15,10 +15,7 @@
   const friesImages = {
     V01:"./assets/menu-families/fries/Retro Barameel Seasoned Fries Box.webp",
     V02:"./assets/menu-families/fries/BARAMEEL Loaded Fry Cone.webp",
-    V03:"./assets/menu-families/fries/Barameel Loaded Fries Product Cutout.webp",
-    V04:"./assets/menu-families/fries/Barameel Loaded Fries Retro Cutout.webp",
-    V05:"./assets/menu-families/fries/Phantom Gold Glow Logo.webp",
-    V06:"./assets/menu-families/fries/Loaded Barameel Sausage Cheese Fries.webp"
+    V03:"./assets/menu-families/fries/Barameel Retro Loaded Fries Tray.webp"
   };
   const quantities = new Map();
   const sections = document.getElementById("menuSections");
