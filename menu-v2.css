@@ -165,3 +165,34 @@ button{font:inherit}
 .product-card.is-selected .product-title-row .product-name{color:#fff}
 .product-card.is-selected .product-title-row .product-code{background:#F0642A;border-color:#F2A93B;color:#fff;box-shadow:0 2px 0 #8e291e}
 @media(max-width:380px){.product-title-row .product-name{font-size:17px}.product-title-row .product-code{min-width:43px;padding:5px 6px;font-size:12px}.product-description{font-size:10px;min-height:2.56em}}
+
+/* BARAMEEL retro lettering inspired by the cashier login wordmark */
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+.product-title-row .product-name{
+  font-family:'Lilita One','Arial Rounded MT Bold',system-ui,sans-serif;
+  font-style:normal;
+  font-weight:400;
+  letter-spacing:.005em;
+  text-transform:uppercase;
+  line-height:1.04;
+  text-shadow:1px 1px 0 #f2a93b,2px 2px 0 #14234f18;
+}
+.product-card.is-selected .product-title-row .product-name{
+  color:#fff7e5;
+  text-shadow:1px 1px 0 #f2a93b,2px 2px 0 #f2a93b55;
+}
+/* Full-bleed family separators */
+.family-section{position:relative;isolation:isolate;margin-bottom:38px;scroll-margin-top:150px}
+.family-section:not(:first-child){padding-top:24px}
+.family-section:not(:first-child)::before{
+  content:"";
+  position:relative;
+  display:block;
+  width:100vw;
+  height:9px;
+  margin:0 calc((100% - 100vw)/2) 22px;
+  background:linear-gradient(90deg,#14234f 0 58%,#f2a93b 58% 76%,#f0642a 76% 100%);
+  box-shadow:0 2px 0 #14234f18;
+}
+.family-heading{border-bottom:3px solid var(--navy);padding-bottom:12px}
+.family-heading h3{font-family:'Lilita One','Arial Rounded MT Bold',system-ui,sans-serif;font-weight:400;letter-spacing:.035em}
