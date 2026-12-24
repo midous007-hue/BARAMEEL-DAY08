@@ -125,7 +125,7 @@
           osc.frequency.setValueAtTime(620, start);
           osc.frequency.exponentialRampToValueAtTime(185, start + 0.19);
           gain.gain.setValueAtTime(0.0001, start);
-          gain.gain.exponentialRampToValueAtTime(0.052, start + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.16, start + 0.012);
           gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.21);
           osc.connect(gain); gain.connect(ctx.destination); osc.start(start); osc.stop(start + 0.23);
           return;
@@ -135,7 +135,7 @@
           const osc = ctx.createOscillator(), gain = ctx.createGain(), start = ctx.currentTime + delay;
           osc.type = "square"; osc.frequency.setValueAtTime(frequency, start);
           gain.gain.setValueAtTime(0.0001, start);
-          gain.gain.exponentialRampToValueAtTime(0.035, start + 0.006);
+          gain.gain.exponentialRampToValueAtTime(0.12, start + 0.006);
           gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.095);
           osc.connect(gain); gain.connect(ctx.destination); osc.start(start); osc.stop(start + 0.11);
         });
@@ -144,6 +144,13 @@
       else play();
     } catch {}
   }
+
+  // One clear arcade click for all cashier controls. Item cards already play their own quantity tone.
+  document.addEventListener("click", (event) => {
+    const control = event.target.closest("button, [role='button']");
+    if (!control || control.disabled || control.closest(".pos-item-button")) return;
+    playArcadeSound("tap");
+  }, true);
 
   // Login screen
   const loginForm = $("loginForm");
