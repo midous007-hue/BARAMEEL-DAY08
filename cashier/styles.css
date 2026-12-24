@@ -951,3 +951,59 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .payment-actions{grid-template-columns:.8fr 1.4fr}.payment-actions .live-primary-button{grid-column:auto;margin:0}
 .slip-card .review-code-list{max-height:54vh}.slip-code-row{grid-template-columns:32px 1fr auto;min-height:50px}.slip-code-row>span:first-child{font-size:23px;color:#16834f;font-weight:1000}
 @media(max-width:380px){.flow-card{padding:10px}.review-code-row{min-height:39px}.review-code-row strong,.slip-code-row strong{font-size:17px}.flow-totals strong{font-size:19px}.flow-actions button{font-size:14px}}
+
+
+/* COMPACT CASHIER FLOW: single viewport, touch-friendly controls */
+.flow-shell{width:min(100%,720px)!important;height:100svh!important;min-height:0!important;max-height:100svh!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;gap:6px!important;padding:5px 10px max(6px,env(safe-area-inset-bottom))!important}
+.flow-shell .live-brand-header{flex:0 0 auto!important;gap:5px!important;padding:0 0 2px!important}
+.flow-shell .live-brand-header>img{width:auto!important;height:38px!important;max-width:170px!important}
+.flow-shell .live-brand-stripes{height:7px!important;min-height:7px!important;box-shadow:none!important}
+.flow-shell .live-screen-heading{min-height:40px!important;padding:6px 12px!important;border-radius:12px!important}
+.flow-shell .live-screen-heading strong{font-size:clamp(20px,5vw,25px)!important}
+.flow-shell .live-screen-heading small{font-size:10px!important}
+.flow-shell .flow-card{flex:1 1 auto!important;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;gap:5px!important;padding:9px!important;border-radius:16px!important;box-shadow:0 2px 0 #d7c7aa!important}
+.flow-shell .flow-order-number{flex:0 0 auto!important;padding:6px 9px!important;min-height:36px!important}
+.flow-shell .flow-order-number span{font-size:12px!important}
+.flow-shell .flow-order-number strong{font-size:20px!important}
+.flow-shell .flow-order-number button{padding:5px 9px!important;font-size:12px!important}
+.flow-shell .flow-section-title{flex:0 0 auto!important;margin:2px 0 0!important;padding:4px 8px!important;border-bottom-width:4px!important;font-size:15px!important}
+.flow-shell .review-code-list{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;display:grid!important;grid-auto-rows:minmax(32px,1fr)!important;align-content:stretch!important;gap:4px!important}
+.flow-shell .review-code-row,.flow-shell .slip-code-row{min-height:32px!important;height:auto!important;padding:3px 8px!important;grid-template-columns:34px 1fr auto!important;border-radius:9px!important}
+.flow-shell .review-code-row strong,.flow-shell .slip-code-row strong{font-size:clamp(16px,4.2vw,20px)!important}
+.flow-shell .review-code-row span:last-child,.flow-shell .slip-code-row span:last-child{min-width:54px!important;padding:4px 8px!important;font-size:15px!important;border-radius:8px!important}
+.flow-shell .flow-totals{flex:0 0 auto!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin:2px 0 0!important}
+.flow-shell .flow-totals>div{min-width:0!important;padding:6px 7px!important;gap:2px!important;border-radius:9px!important}
+.flow-shell .flow-totals small{font-size:10px!important;line-height:1.05!important}
+.flow-shell .flow-totals strong{font-size:clamp(16px,4.4vw,21px)!important;line-height:1.1!important}
+.flow-shell .flow-totals .flow-grand{grid-column:1/-1!important;padding:7px 10px!important}
+.flow-shell .flow-actions{flex:0 0 auto!important;grid-template-columns:1fr 1fr 1.2fr!important;gap:6px!important;margin:3px 0 0!important}
+.flow-shell .flow-actions button,.flow-shell .flow-actions .live-primary-button{grid-column:auto!important;width:100%!important;min-height:43px!important;height:43px!important;margin:0!important;padding:5px 4px!important;border-radius:10px!important;font-size:clamp(11px,3vw,14px)!important;line-height:1.05!important}
+.flow-shell .flow-actions .live-primary-button{box-shadow:0 2px 0 #14234f!important}
+.flow-shell .live-status{flex:0 0 auto!important;min-height:0!important;margin:0!important;font-size:11px!important}
+.flow-shell .live-logout-button{display:none!important}
+.payment-card .payment-total-block{flex:0 0 auto!important;padding:9px!important;border-radius:12px!important}
+.payment-card .payment-total-block small{font-size:12px!important}
+.payment-card .payment-total-block strong{font-size:clamp(30px,8vw,39px)!important;margin:0!important;line-height:1.05!important}
+.payment-card .payment-stat-grid{flex:0 0 auto!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin:0!important}
+.payment-card .payment-stat-grid>div{padding:5px 3px!important;border-radius:9px!important;gap:1px!important}
+.payment-card .payment-stat-grid small{font-size:9px!important}
+.payment-card .payment-stat-grid strong{font-size:clamp(15px,4vw,19px)!important}
+.payment-card .live-input-label{flex:0 0 auto!important;margin:2px 0 0!important;font-size:14px!important}
+.payment-card .payment-cash-input{flex:0 0 48px!important;height:48px!important;min-height:48px!important;margin:0!important;padding:4px 10px!important;font-size:25px!important;border-width:2px!important;border-radius:11px!important}
+.payment-card .payment-change-block{flex:1 1 65px!important;min-height:60px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;padding:6px!important;border-radius:11px!important}
+.payment-card .payment-change-block small{font-size:12px!important}
+.payment-card .payment-change-block strong{font-size:clamp(25px,7vw,34px)!important;margin:0!important}
+.payment-card .wallet-change-button{flex:0 0 44px!important;min-height:44px!important;height:44px!important;margin:0!important;padding:4px 8px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;font-size:12px!important;border-radius:10px!important}
+.payment-card .wallet-change-button small{font-size:9px!important}
+.payment-card .payment-actions{grid-template-columns:1fr 1.3fr!important;margin-top:2px!important}
+.payment-card .payment-actions button{min-height:44px!important;height:44px!important;font-size:14px!important}
+.slip-card .review-code-list{flex:1 1 auto!important;max-height:none!important}
+.slip-card .flow-section-title{font-size:16px!important}
+.slip-card .slip-code-row{grid-template-columns:24px 1fr 64px!important;min-height:32px!important}
+.slip-card .slip-code-row>span:first-child{font-size:18px!important}
+.slip-card .flow-totals{grid-template-columns:1fr 1fr!important}
+.slip-card .flow-totals .flow-grand{grid-column:auto!important}
+.slip-card .flow-actions{grid-template-columns:1fr 1fr!important}
+.slip-card .flow-actions button{font-size:13px!important}
+.flow-end-shift-button{display:block!important;flex:0 0 auto!important;width:100%!important;min-height:42px!important;height:42px!important;margin:0!important;border:2px solid #14234f!important;border-radius:10px!important;background:#14234f!important;color:#fff!important;font-size:15px!important;font-weight:1000!important}
+@media(max-height:760px){.flow-shell .live-brand-header>img{height:30px!important}.flow-shell .live-brand-header{gap:3px!important}.flow-shell .live-screen-heading{min-height:36px!important}.flow-shell .flow-card{padding:7px!important;gap:3px!important}.flow-shell .review-code-list{gap:3px!important}.flow-shell .review-code-row,.flow-shell .slip-code-row{min-height:29px!important;padding:2px 7px!important}.flow-shell .flow-totals>div{padding:4px 6px!important}.payment-card .payment-total-block{padding:6px!important}.payment-card .payment-cash-input{flex-basis:42px!important;height:42px!important;min-height:42px!important}.payment-card .payment-change-block{min-height:52px!important}.payment-card .wallet-change-button{height:38px!important;min-height:38px!important;flex-basis:38px!important}.flow-shell .flow-actions button,.flow-shell .flow-actions .live-primary-button{height:39px!important;min-height:39px!important}}
