@@ -43,7 +43,7 @@ h1{font-size:clamp(25px,7vw,34px);margin:8px 0}
 <main class="order-shell">
 <header class="order-head"><a href="./world.html">← WORLD</a><div class="brand">BARAMEEL</div><span>ORDER RECEIPT</span></header>
 <h1>YOUR ORDER</h1>
-<p class="sub">Your selected items are being submitted. Show the QR to the cashier, or give them the order code below.</p>
+<p class="sub">No payment is taken here. Your order is prepared on your phone; show the QR to the cashier, or give them the order code below.</p>
 <p id="status" role="status">PREPARING YOUR ORDER…</p>
 <section id="qrPanel" aria-live="polite">
 <h2 class="qr-title">YOUR ORDER QR</h2>
@@ -78,7 +78,7 @@ h1{font-size:clamp(25px,7vw,34px);margin:8px 0}
  let draft=[],created=null,creating=false;
  const text=(id,value)=>document.getElementById(id).textContent=value;
  function readDraft(){
-  try{const raw=sessionStorage.getItem('barameel-menu-draft');const parsed=JSON.parse(raw||'[]');return Array.isArray(parsed)?parsed.map(x=>({code:String(x.code||''),qty:Number(x.quantity??x.qty)||0})).filter(x=>x.code&&x.qty>0):[]}
+  try{const raw=sessionStorage.getItem('barameel-menu-draft');const parsed=JSON.parse(raw||'[]');return Array.isArray(parsed)?parsed.map(x=>({code:String(x.code||''),name:String(x.name||''),qty:Number(x.quantity??x.qty)||0,marks:Number(x.marks)||0,price_egp:Number(x.price_egp)||0})).filter(x=>x.code&&x.qty>0):[]}
   catch{return []}
  }
  function qrCanvas(){
