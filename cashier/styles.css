@@ -1517,3 +1517,69 @@ body.pos-redesign-page .pos-review-count{
   font-size:10px!important;
   padding:2px 5px!important;
 }
+
+
+/* R18 — dock exactly at the bottom of the app viewport; restore comfortable catalog rhythm */
+body.pos-redesign-page .pos-cart-panel{
+  bottom:0!important;
+  padding:7px!important;
+  margin:0!important;
+  border-bottom-left-radius:0!important;
+  border-bottom-right-radius:0!important;
+}
+body.pos-redesign-page .pos-review-button{
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  padding:3px 10px!important;
+  font-size:clamp(16px,4.3vw,19px)!important;
+}
+body.pos-redesign-page .pos-review-count{font-size:10px!important;padding:2px 6px!important}
+
+/* Balanced spacing: denser than the original, but not cramped */
+body.pos-redesign-page #itemGrid.pos-item-catalog{
+  gap:7px!important;
+  padding:0 2px 225px!important;
+  scroll-padding-bottom:225px!important;
+}
+body.pos-redesign-page #itemGrid .pos-family-group{
+  padding:6px!important;
+  border-radius:13px!important;
+}
+body.pos-redesign-page #itemGrid .pos-family-heading{
+  margin:0 0 5px!important;
+  padding:0 1px 5px!important;
+  gap:6px!important;
+}
+body.pos-redesign-page #itemGrid .pos-family-code{
+  width:29px!important;height:29px!important;font-size:18px!important;
+}
+body.pos-redesign-page #itemGrid .pos-family-name{
+  font-size:clamp(16px,4vw,19px)!important;
+}
+body.pos-redesign-page #itemGrid .pos-family-heading small{font-size:10px!important}
+body.pos-redesign-page #itemGrid .pos-family-items{gap:5px!important}
+body.pos-redesign-page #itemGrid .pos-code-card{
+  height:46px!important;min-height:46px!important;max-height:46px!important;
+  padding:3px!important;gap:4px!important;border-radius:10px!important;
+}
+body.pos-redesign-page #itemGrid .pos-code-label{
+  font-size:clamp(18px,5vw,22px)!important;
+}
+body.pos-redesign-page #itemGrid .pos-code-quantity{
+  min-width:24px!important;height:24px!important;
+  font-size:16px!important;border-radius:7px!important;
+}
+/* Keep the Barameel multicolor separator bold and visible */
+body.pos-redesign-page #itemGrid .pos-family-heading{
+  border-bottom:4px solid transparent!important;
+  border-image:linear-gradient(90deg,#14234f 0%,#168b91 24%,#f2a93b 48%,#f0642a 72%,#14234f 100%) 1!important;
+}
+@media(max-height:760px){
+ body.pos-redesign-page #itemGrid.pos-item-catalog{
+   padding-bottom:210px!important;scroll-padding-bottom:210px!important;
+ }
+ body.pos-redesign-page #itemGrid .pos-code-card{
+   height:43px!important;min-height:43px!important;max-height:43px!important;
+ }
+}
