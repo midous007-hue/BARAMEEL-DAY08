@@ -745,3 +745,164 @@ button{font:inherit}
 .product-card.is-selected .mark-token{border:0!important;background-color:transparent!important}
 @media(max-width:430px){.marks-breakdown{gap:3px!important;min-height:37px!important}.mark-token{flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}}
 @media(max-width:360px){.mark-token{flex-basis:31px!important;width:31px!important;height:31px!important;min-width:31px!important;min-height:31px!important}}
+
+
+/* R28 — family editorial banners, product-photo layout and retro header */
+.family-nav{display:none!important}
+.app-header{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  min-height:100px!important;
+  padding:18px clamp(16px,4vw,30px)!important;
+  background:linear-gradient(110deg,#14234f 0%,#14234f 63%,#1c315f 100%)!important;
+  border-bottom:5px solid #f0642a!important;
+  overflow:hidden!important;
+}
+.app-header::before{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:7px;
+  background:linear-gradient(90deg,#f2a93b 0 23%,#f0642a 23% 47%,#d9481f 47% 68%,#f5e9d2 68% 83%,#0d827d 83% 100%);
+}
+.app-header::after{
+  content:"";position:absolute;right:-26px;top:-45px;width:190px;height:150px;
+  border:2px solid #f2a93b55;border-radius:50%;transform:rotate(-18deg);
+  box-shadow:0 0 0 8px #f0642a18,0 0 0 17px #f2a93b12;
+  pointer-events:none;
+}
+.brand{position:relative;z-index:1;display:flex!important;align-items:center!important;text-decoration:none!important}
+.brand-name{
+  color:#fff4d9!important;
+  font-family:'Ranchers','Lilita One',Impact,sans-serif!important;
+  font-size:clamp(25px,6vw,36px)!important;
+  font-weight:400!important;letter-spacing:.04em!important;
+  text-shadow:3px 3px 0 #d9481f,5px 5px 0 #07132f!important;
+}
+.header-title{position:relative;z-index:1;text-align:right!important}
+.header-title .eyebrow{
+  color:#f2c778!important;font-size:clamp(10px,2.5vw,13px)!important;
+  font-weight:1000!important;letter-spacing:.16em!important;
+}
+.header-title h1{
+  margin:2px 0 0!important;color:#fff5dc!important;
+  font-family:'Ranchers','Lilita One',Impact,sans-serif!important;
+  font-size:clamp(27px,7vw,39px)!important;font-weight:400!important;
+  letter-spacing:.09em!important;text-shadow:2px 3px 0 #d9481f!important;
+}
+.menu-content{padding-top:20px!important}
+.family-section{scroll-margin-top:16px!important;margin:0 0 26px!important}
+.family-heading{
+  display:block!important;position:relative!important;
+  margin:0 0 13px!important;padding:13px 16px 12px 18px!important;
+  border:2px solid #e4a13b!important;border-radius:17px!important;
+  background:linear-gradient(105deg,#14234f 0%,#1c315f 70%,#263a67 100%)!important;
+  color:#fff4dc!important;box-shadow:0 4px 0 #d9481f,0 7px 14px #14234f18!important;
+  overflow:hidden!important;
+}
+.family-heading::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:7px;
+  background:linear-gradient(180deg,#f2a93b,#f0642a,#d9481f)!important;
+}
+.family-heading::after{
+  content:"";position:absolute;right:-18px;top:-24px;width:100px;height:100px;
+  border:2px solid #f2a93b66;border-radius:50%;
+  box-shadow:0 0 0 8px #f2a93b12,0 0 0 17px #f0642a12;
+}
+.family-heading-main{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;position:relative;z-index:1}
+.family-heading h3{
+  margin:0!important;color:#fff3d9!important;
+  font-family:'Ranchers','Lilita One',Impact,sans-serif!important;
+  font-size:clamp(24px,6vw,32px)!important;font-weight:400!important;
+  letter-spacing:.035em!important;line-height:1.05!important;
+  text-shadow:2px 2px 0 #d9481f!important;
+}
+.family-count{
+  flex:none!important;padding:5px 9px!important;border-radius:999px!important;
+  background:#f2a93b!important;color:#14234f!important;
+  font-size:10px!important;font-weight:1000!important;letter-spacing:.06em!important;
+}
+.family-intro{
+  position:relative;z-index:1;margin:7px 0 0!important;max-width:850px!important;
+  color:#f8e8c9!important;font-size:clamp(13px,3.4vw,16px)!important;
+  line-height:1.35!important;font-weight:700!important;
+}
+.product-card{
+  display:flex!important;flex-direction:column!important;
+  gap:8px!important;padding:12px!important;
+  border:2px solid #e5d7bb!important;border-radius:20px!important;
+  background:linear-gradient(145deg,#fffefa,#fff7e8)!important;
+}
+.product-title-row{display:grid!important;grid-template-columns:minmax(0,1fr) 54px!important;gap:8px!important;margin:0!important}
+.product-title-row .product-name{
+  min-height:48px!important;font-size:clamp(22px,5.8vw,30px)!important;
+}
+.product-title-row .product-code{min-height:48px!important;width:auto!important;min-width:0!important}
+.product-description{
+  width:100%!important;margin:0!important;padding:2px 3px!important;
+  color:#283653!important;font-size:clamp(15px,3.8vw,18px)!important;
+  line-height:1.35!important;font-weight:750!important;
+}
+.product-ingredients{
+  width:100%!important;margin:0!important;padding:9px 12px!important;
+  border-left:5px solid #f0642a!important;border-radius:0 12px 12px 0!important;
+  background:linear-gradient(100deg,#f4e3c0,#fff4df)!important;
+}
+.ingredients-label{font-size:clamp(11px,2.8vw,13px)!important}
+.ingredients-list{font-size:clamp(14px,3.7vw,17px)!important;line-height:1.35!important}
+.product-action-row{
+  display:grid!important;grid-template-columns:92px minmax(0,1fr) auto!important;
+  align-items:center!important;gap:10px!important;margin:0!important;padding:4px 0 0!important;
+}
+.product-photo-pending{
+  display:grid!important;place-items:center!important;
+  width:92px!important;height:88px!important;min-height:88px!important;max-height:88px!important;
+  padding:7px!important;margin:0!important;border:2px dashed #d9b875!important;
+  border-radius:14px!important;
+  background:repeating-linear-gradient(135deg,#f7e8ca 0 9px,#fff5e3 9px 18px)!important;
+}
+.photo-note{
+  color:#9c532c!important;font-family:'Ranchers',Impact,sans-serif!important;
+  font-size:12px!important;letter-spacing:.06em!important;text-align:center!important;
+}
+.product-prices{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;margin:0!important}
+.price-marks{font-size:clamp(27px,7vw,36px)!important;line-height:1!important;font-weight:1000!important;color:#14234f!important}
+.price-egp{font-size:clamp(17px,4.4vw,21px)!important;line-height:1.1!important;font-weight:1000!important;color:#a44327!important}
+.marks-breakdown{display:flex!important;gap:4px!important;flex-wrap:wrap!important;align-items:center!important;margin-top:3px!important}
+.mark-token{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex:0 0 36px!important;background-size:300% 200%!important;border:0!important;border-radius:50%!important}
+.quantity-row{width:auto!important;margin:0!important;justify-content:flex-end!important}
+.quantity-control{display:flex!important;align-items:center!important;gap:4px!important;padding:4px!important;border:2px solid #d7c49d!important;border-radius:14px!important;background:#f8ecd4!important}
+.quantity-control button{width:36px!important;height:38px!important;font-size:25px!important;border-radius:11px!important}
+.quantity-value{min-width:22px!important;font-size:22px!important}
+.product-card.is-selected{background:linear-gradient(145deg,#192d5b,#14234f)!important;border-color:#f2a93b!important}
+.product-card.is-selected .product-description{color:#fff3dc!important}
+.product-card.is-selected .product-ingredients{background:#263961!important;border-left-color:#f2a93b!important}
+.product-card.is-selected .ingredients-list{color:#fff5df!important}
+.product-card.is-selected .ingredients-label{color:#f2c778!important}
+.product-card.is-selected .price-marks{color:#f2c778!important}
+.product-card.is-selected .price-egp{color:#ffe6bc!important}
+@media(max-width:430px){
+ .app-header{min-height:86px!important;padding:14px 15px!important}
+ .brand-name{font-size:25px!important}
+ .header-title h1{font-size:28px!important}
+ .family-heading{padding:11px 12px 10px 15px!important;margin-bottom:12px!important}
+ .family-heading h3{font-size:25px!important}
+ .family-intro{font-size:13px!important}
+ .product-card{padding:10px!important;gap:7px!important}
+ .product-action-row{grid-template-columns:76px minmax(0,1fr) auto!important;gap:7px!important}
+ .product-photo-pending{width:76px!important;height:74px!important;min-height:74px!important;max-height:74px!important}
+ .photo-note{font-size:10px!important}
+ .price-marks{font-size:clamp(22px,6vw,28px)!important}
+ .price-egp{font-size:16px!important}
+ .mark-token{width:31px!important;height:31px!important;min-width:31px!important;min-height:31px!important;flex-basis:31px!important}
+ .quantity-control{gap:2px!important;padding:3px!important}
+ .quantity-control button{width:30px!important;height:32px!important;font-size:22px!important}
+ .quantity-value{min-width:18px!important;font-size:19px!important}
+}
+@media(max-width:360px){
+ .product-action-row{grid-template-columns:65px minmax(0,1fr) auto!important;gap:5px!important}
+ .product-photo-pending{width:65px!important;height:65px!important;min-height:65px!important;max-height:65px!important}
+ .price-marks{font-size:21px!important}
+ .price-egp{font-size:14px!important}
+ .mark-token{width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;flex-basis:27px!important}
+}
