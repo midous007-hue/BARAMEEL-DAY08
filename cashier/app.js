@@ -377,6 +377,7 @@
           const card = document.createElement("button");
           card.type = "button";
           card.className = "pos-code-card" + (qty ? " selected" : "");
+          card.dataset.quantity = String(qty);
           card.setAttribute("aria-label", item.code + (qty ? ", quantity " + qty : ""));
           const code = document.createElement("strong");
           code.className = "pos-code-label";
