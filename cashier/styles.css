@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Righteous&family=Roboto:wght@500;600;700;800;900&family=Roboto+Condensed:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Righteous&family=Oswald:wght@500;600;700&family=Roboto+Mono:wght@600;700&family=Roboto:wght@500;600;700;800;900&family=Roboto+Condensed:wght@400;500;600;700;800;900&display=swap');
 :root{--navy:#082d48;--cream:#fff0d6;--paper:#fff8eb;--orange:#f04a0d;--gold:#f9b628;--teal:#208b95;--red:#b72131;--green:#14734b;--ink:#092e49;--muted:#65717c}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'Roboto Condensed',Arial,sans-serif;color:var(--navy)}body{background:var(--cream)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.42}.hidden{display:none!important}
 .art-page{margin:0;background:var(--cream);height:100dvh;min-height:100dvh;overflow:hidden;display:flex;justify-content:center;align-items:center}
@@ -1936,4 +1936,84 @@ body.live-page{
 @media(max-width:380px){
  .pos-redesign-page #itemGrid .pos-item-code,
  .pos-redesign-page .pos-item-code{font-size:16px!important;letter-spacing:.055em!important}
+}
+
+
+/* R24 — readable retro type, unclipped review summary, stable edit/review flow */
+body.live-page,body.pos-redesign-page{
+  font-family:'Oswald','Roboto Condensed',Arial,sans-serif!important;
+}
+.live-screen-heading strong,.flow-section-title strong,
+.flow-actions button,.live-primary-button,.live-secondary-button,
+.flow-cancel-button,.pos-review-button,.pos-tab-button,
+.payment-redeem-button,.payment-marks-controls button{
+  font-family:'Oswald','Roboto Condensed',Arial,sans-serif!important;
+  font-weight:700!important;
+  letter-spacing:.035em!important;
+}
+.flow-card,.flow-card input,.flow-card label,.flow-card small,
+.flow-card strong,.flow-card span,.payment-stat-grid,
+.payment-change-block{
+  font-family:'Oswald','Roboto Condensed',Arial,sans-serif!important;
+  font-weight:600;
+}
+.pos-redesign-page #itemGrid .pos-item-code,
+.flow-shell .review-code-row strong,
+.flow-shell .slip-code-row strong,
+.slip-item-code,.item-code-label{
+  font-family:'Roboto Mono',monospace!important;
+  font-weight:700!important;
+  font-variant-numeric:tabular-nums lining-nums!important;
+  letter-spacing:.025em!important;
+  line-height:1.2!important;
+}
+.pos-redesign-page #itemGrid .pos-item-code{font-size:clamp(15px,4.2vw,19px)!important}
+.flow-shell .review-code-row strong,.flow-shell .slip-code-row strong{font-size:clamp(17px,4.4vw,21px)!important}
+
+/* Review layout: the item list scrolls; all four totals and all actions remain fully visible. */
+#reviewRoot .review-card{
+  display:grid!important;
+  grid-template-rows:auto auto minmax(0,1fr) auto auto auto!important;
+  min-height:0!important;
+  gap:6px!important;
+}
+#reviewRoot .review-card .flow-order-number,
+#reviewRoot .review-card .flow-section-title,
+#reviewRoot .review-card .flow-totals,
+#reviewRoot .review-card #reviewError,
+#reviewRoot .review-card .flow-actions{min-width:0!important}
+#reviewRoot .review-card .review-code-list{
+  min-height:0!important;
+  max-height:none!important;
+  overflow-y:auto!important;
+  align-content:start!important;
+  grid-auto-rows:minmax(42px,auto)!important;
+  gap:6px!important;
+  flex:none!important;
+}
+#reviewRoot .review-card .flow-totals{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:auto auto!important;
+  flex:none!important;
+  margin:0!important;
+  padding:0!important;
+  gap:6px!important;
+}
+#reviewRoot .review-card .flow-totals>div{min-height:54px!important;padding:7px 8px!important}
+#reviewRoot .review-card .flow-totals .flow-grand{
+  grid-column:1/-1!important;
+  min-height:52px!important;
+  display:flex!important;
+}
+#reviewRoot .review-card .flow-actions{
+  flex:none!important;
+  margin:0!important;
+}
+#reviewRoot .review-card #reviewError{min-height:0!important;margin:0!important}
+#reviewRoot #editOrderButton{font-size:clamp(12px,3.2vw,15px)!important}
+@media(max-height:760px){
+  #reviewRoot .review-card .review-code-list{grid-auto-rows:minmax(36px,auto)!important}
+  #reviewRoot .review-card .flow-totals>div{min-height:48px!important}
+  #reviewRoot .review-card .flow-totals .flow-grand{min-height:46px!important}
 }
