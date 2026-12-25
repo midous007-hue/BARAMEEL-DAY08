@@ -446,6 +446,18 @@
       renderTotals();
     }
     async function onOrderQr(value) {
+      const scannedValue = String(value || "").trim().toUpperCase();
+      // Demo customer identity QR: scanner test only, never reads or redeems marks.
+      if (/^BM-DEMO[0-9]{4}$/.test(scannedValue)) {
+        setText("qrOrderNumber", "CUSTOMER QR — TEST");
+        setText("qrOrderItems", "CUSTOMER CODE: " + scannedValue);
+        setText("qrOrderTotal", "IDENTITY SCAN ONLY");
+        setText("qrExpiry", "NOT CONNECTED TO MARKS OR ORDERS");
+        $("qrOrderLoaded").classList.remove("hidden");
+        setText("qrScanMessage", "CUSTOMER QR DETECTED. TEST ONLY — NO MARKS WERE READ OR REDEEMED.");
+        if (activeTab === "qr") setTimeout(() => startScanner("orderScanner", onOrderQr), 700);
+        return;
+      }
       try {
         setText("qrScanMessage", "CHECKING CUSTOMER ORDER...");
         await loadQrOrder(value);
@@ -508,9 +520,13 @@
           experimentalFeatures: { useBarCodeDetectorIfSupported: true }
         });
         const config = {
-          fps: 15,
+          fps: 18,
           aspectRatio: 1,
           disableFlip: false,
+          qrbox: (viewfinderWidth, viewfinderHeight) => {
+            const edge = Math.floor(Math.min(viewfinderWidth, viewfinderHeight) * 0.72);
+            return { width: edge, height: edge };
+          },
           videoConstraints: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }
         };
         let cameras = [];
@@ -639,7 +655,7 @@
     else{
       const t=draft.totals||{},rows=$("reviewLines");rows.innerHTML="";
       (draft.lines||[]).forEach(line=>{const row=document.createElement("div");row.className="review-code-row";const code=document.createElement("strong");code.textContent=String(line.code||line.item_code||"");const price=document.createElement("span");price.className="review-line-price";price.textContent=fmt(Number(line.unit_marks??(Number(line.line_marks||0)/Math.max(1,Number(line.qty||1)))),0)+" M";const qty=document.createElement("span");qty.className="review-line-qty";qty.textContent="× "+fmt(line.qty,0);row.append(code,price,qty);rows.append(row);});
-      setText("reviewQty",fmt(t.qty||0,0));setText("reviewSubtotal",fmt(t.marks||0,0));setText("reviewRedeem",fmt(t.redeemMarks||0,0));setText("reviewMarks",fmt(Math.max(0,Number(t.marks||0)-Number(t.redeemMarks||0)),0));
+      setText("reviewQty",fmt(t.qty||0,0));setText("reviewTotalQty",fmt(t.qty||0,0));setText("reviewSubtotal",fmt(t.marks||0,0));setText("reviewRedeem",fmt(t.redeemMarks||0,0));setText("reviewMarks",fmt(Math.max(0,Number(t.marks||0)-Number(t.redeemMarks||0)),0));
       (async()=>{try{const me=await ensureSession();const books=me.shift?.notebooks||[],book=books.find(x=>x.is_current)||books[0],meta=book?.notebooks?(Array.isArray(book.notebooks)?book.notebooks[0]:book.notebooks):null,serial=Number(meta?.serial||book?.notebook_serial||0),paper=Number(meta?.next_paper_no||me.shift?.current_paper_no||1);if(serial>0)setText("reviewOrderNo",fmt(serial+paper-1,0));if(book)draft.notebook_serial=String(book.notebook_serial);}catch(e){notice($("reviewError"),friendly(e.code||e.message));}})();
       $("editOrderButton").addEventListener("click",()=>location.href="./pos.html");
       $("cancelOrderButton").addEventListener("click",async()=>{if(!confirm("CANCEL THIS ORDER?"))return;const btn=$("cancelOrderButton");btn.disabled=true;try{if(draft.method==="qr"&&draft.order_id)await api("cancel_qr_order",{order_id:draft.order_id});else{await api("cancel_cd_order",{items:draft.items});await api("skip_paper_form",{notebook_serial:draft.notebook_serial,reason:"CANCELLED_ORDER"});}clearDraft();location.replace("./pos.html");}catch(e){notice($("reviewError"),friendly(e.code||e.message));btn.disabled=false;}});
@@ -652,7 +668,7 @@
     bindLogout();const draft=loadDraft();if(!draft)location.replace("./pos.html");else{
       const t=draft.totals||{},input=$("paymentCashReceived"),rate=10;let due=0,scanner=null,scannedCustomer=null;
       const baseDue=()=>Math.max(0,Number(t.egp||0)-Number(draft.discount_egp??t.discount??0));
-      const update=()=>{due=Math.max(0,baseDue()-Number(t.redeemEgp||0));const paid=Math.max(0,parseNum(input.value)),change=Math.max(0,paid-due);draft.paid_egp=paid;t.due=due;t.paid=paid;t.change=change;draft.totals=t;setText("paymentDue",fmt(due,2));setText("paymentChange",fmt(change,2));setText("paymentRedeemMarks",fmt(t.redeemMarks||0,0));$("issueOrderButton").disabled=paid<due;saveDraft(draft);};
+      const update=()=>{due=Math.max(0,baseDue()-Number(t.redeemEgp||0));const entered=String(input.value||"").trim();const paid=entered===""?due:Math.max(0,parseNum(entered));const change=Math.max(0,paid-due);draft.paid_egp=paid;t.due=due;t.paid=paid;t.change=change;draft.totals=t;setText("paymentDue",fmt(due,2));setText("paymentChange",fmt(change,2));setText("paymentRedeemMarks",fmt(t.redeemMarks||0,0));$("issueOrderButton").disabled=entered!==""&&paid<due;setText("paymentMessage",entered!==""&&paid<due?"CASH RECEIVED IS BELOW THE AMOUNT DUE.":"");saveDraft(draft);};
       setText("paymentItems",fmt(t.qty||0,0));setText("paymentMarks",fmt(t.marks||0,0));setText("paymentDiscount",fmt(draft.discount_egp??t.discount??0,2));input.value=String(draft.paid_egp||"");
       const closeMarks=async()=>{if(scanner){try{await scanner.stop();}catch{}try{await scanner.clear();}catch{}scanner=null;}$("paymentMarksModal").classList.remove("show");};
       const lookup=async(value)=>{try{notice($("paymentMarksMessage"),"CHECKING CUSTOMER QR…","warning");const result=await api("lookup_marks",{qr_value:value});if(draft.pending_order?.customer_id&&result.customer.id!==draft.pending_order.customer_id)throw Object.assign(new Error("CUSTOMER_QR_MISMATCH"),{code:"CUSTOMER_QR_MISMATCH"});scannedCustomer={...result.customer,marks:Number(result.marks||0)};const max=Math.min(scannedCustomer.marks,Math.floor(baseDue()*rate*.15));setText("paymentCustomerName",result.customer.name||"CUSTOMER");setText("paymentCustomerBalance",fmt(result.marks,0)+" MARKS AVAILABLE");setText("paymentCustomerUsable",fmt(max,0)+" MARKS • "+money(max/rate)+" MAXIMUM");$("paymentCustomerResult").classList.remove("hidden");$("paymentApplyMarks").disabled=max<=0;$("paymentRemoveMarks").classList.toggle("hidden",!draft.redeem_player_id);notice($("paymentMarksMessage"),max>0?"CONFIRM TO APPLY UP TO 15% OF THE ORDER VALUE.":"NO REDEEMABLE MARKS AVAILABLE.","success");}catch(e){notice($("paymentMarksMessage"),friendly(e.code||e.message));}};
