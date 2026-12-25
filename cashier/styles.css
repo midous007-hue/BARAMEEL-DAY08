@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Righteous&family=Roboto+Condensed:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Righteous&family=Roboto:wght@500;600;700;800;900&family=Roboto+Condensed:wght@400;500;600;700;800;900&display=swap');
 :root{--navy:#082d48;--cream:#fff0d6;--paper:#fff8eb;--orange:#f04a0d;--gold:#f9b628;--teal:#208b95;--red:#b72131;--green:#14734b;--ink:#092e49;--muted:#65717c}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'Roboto Condensed',Arial,sans-serif;color:var(--navy)}body{background:var(--cream)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.42}.hidden{display:none!important}
 .art-page{margin:0;background:var(--cream);height:100dvh;min-height:100dvh;overflow:hidden;display:flex;justify-content:center;align-items:center}
@@ -1866,4 +1866,74 @@ body.live-page{
  .payment-card .payment-total-block strong{font-size:clamp(40px,10vw,52px)!important}
  .payment-card .payment-stat-grid>div{min-height:52px!important}
  .payment-card .payment-redeem-button{min-height:48px!important}
+}
+
+
+/* R23 — preserve the future wallet-change action and make every item code easy to distinguish */
+.payment-card .wallet-change-button{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-height:44px!important;
+  height:44px!important;
+  margin:0!important;
+  padding:5px 10px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  border:2px dashed #8a927f!important;
+  border-radius:12px!important;
+  background:linear-gradient(100deg,#f1eddf 0%,#e9e5d8 100%)!important;
+  color:#687267!important;
+  font-family:'Roboto',Arial,sans-serif!important;
+  font-size:clamp(12px,3.1vw,14px)!important;
+  font-weight:800!important;
+  letter-spacing:.015em!important;
+  line-height:1.1!important;
+  opacity:1!important;
+}
+.payment-card .wallet-change-button:disabled{
+  display:flex!important;
+  opacity:.88!important;
+  cursor:not-allowed!important;
+}
+.payment-card .wallet-change-button small{
+  display:inline!important;
+  margin:0!important;
+  font-family:'Roboto',Arial,sans-serif!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  letter-spacing:.035em!important;
+}
+
+/* Codes are operational identifiers, not condensed display text: distinguish R/2, O/0, I/1. */
+.pos-redesign-page #itemGrid .pos-item-code,
+.pos-redesign-page .pos-item-code,
+.flow-shell .review-code-row strong,
+.flow-shell .slip-code-row strong,
+.slip-item-code,
+.item-code-label{
+  font-family:'Roboto',Arial,sans-serif!important;
+  font-weight:800!important;
+  font-variant-numeric:tabular-nums lining-nums!important;
+  letter-spacing:.055em!important;
+  line-height:1.18!important;
+  text-rendering:geometricPrecision!important;
+  -webkit-font-smoothing:antialiased!important;
+}
+.pos-redesign-page #itemGrid .pos-item-code,
+.pos-redesign-page .pos-item-code{
+  font-size:clamp(16px,4.35vw,20px)!important;
+  padding:2px 3px!important;
+  letter-spacing:.065em!important;
+}
+.flow-shell .review-code-row strong,
+.flow-shell .slip-code-row strong{
+  font-size:clamp(19px,4.8vw,23px)!important;
+  letter-spacing:.065em!important;
+}
+.slip-item-code{letter-spacing:.06em!important}
+@media(max-width:380px){
+ .pos-redesign-page #itemGrid .pos-item-code,
+ .pos-redesign-page .pos-item-code{font-size:16px!important;letter-spacing:.055em!important}
 }
