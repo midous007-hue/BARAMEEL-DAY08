@@ -1041,3 +1041,10 @@ body.pos-redesign-page{height:100dvh!important;min-height:100dvh!important;overf
  .pos-redesign-page #posRoot.pos-art-workspace{padding-left:16px!important;padding-right:16px!important}
  .pos-redesign-page .pos-cart-panel{max-width:none!important}
 }
+
+
+/* REVIEW LIST FIX: rows keep natural compact height instead of stretching to fill the panel */
+.flow-shell .review-code-list{flex:0 1 auto!important;flex-grow:0!important;flex-shrink:1!important;min-height:0!important;height:auto!important;max-height:36vh!important;overflow-y:auto!important;display:grid!important;grid-template-rows:none!important;grid-auto-rows:minmax(36px,max-content)!important;align-content:start!important;gap:6px!important}
+.flow-shell .review-code-row{height:auto!important;min-height:42px!important;max-height:48px!important;align-self:start!important}
+.flow-shell .review-code-row strong{line-height:1.1!important}
+@media(max-height:760px){.flow-shell .review-code-list{max-height:32vh!important}.flow-shell .review-code-row{min-height:38px!important;max-height:42px!important}}
