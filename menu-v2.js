@@ -86,7 +86,7 @@
       const visual = document.createElement("div");
       visual.className = "product-visual";
       const img = document.createElement("img");
-      img.src = "./assets/menu-products/" + (productImages[code] || "");
+      img.src = "./assets/assets/menu-products/" + (productImages[code] || "");
       img.alt = name + " product";
       img.loading = "lazy";
       img.decoding = "async";
