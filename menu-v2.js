@@ -12,6 +12,7 @@
     {code:"D",name:"DRINKS",items:[["D01","VOLUME",20,200]]},
     {code:"T",name:"UNASSIGNED FAMILY",items:[["T01","TAMTAM",75,750]]}
   ];
+  const familyIntros = {"C":"Crispy golden corn dogs with a bold Barameel twist — made for a fun, satisfying bite.","F":"Our signature stuffed burgers, packed with rich fillings, melted cheese and a golden crispy finish.","G":"Golden crunchy cones loaded with fries, cheese and bold Barameel flavours.","K":"Kiko & Cargo bring baked pastry creations with generous, savoury fillings.","M":"Sweet Barameel treats with a golden crunch and a rich, indulgent finish.","R":"Big-flavour wraps layered with savoury fillings, signature sauces and satisfying crunch.","S":"Cool, creamy soft serve for a smooth and refreshing sweet finish.","V":"Crispy fries transformed into loaded Barameel favourites, full of flavour.","D":"Refreshing drinks made to complete your Barameel break.","T":"A special Barameel creation from our assorted collection."};
   const descriptions = {"C01":"Sausage and mozzarella, breaded and fried on a stick.","F01":"Beef burger with fries, mozzarella and crispy coating.","F02":"Beef luncheon, sausage and hot dog with melted cheese.","F03":"Chicken luncheon, sausage and shawarma with melted cheese.","G01":"Crispy fried cone filled with fries and cheese.","G02":"Crispy fried cone with fries, protein and cheese.","K01":"Baked patty with fries, sauces and crunchy pickles.","K02":"Baked patty with beef doner, fries and cheese.","K03":"Baked patty with crispy chicken, fries and cheese.","M01":"Golden kunafa roll with sweet filling and syrup.","R01":"Beef doner wrap with fries, cheese and tahini.","R02":"Chicken shawarma wrap with fries, cheese and garlic.","R03":"Crispy chicken wrap with fries, cheese and ranch.","R04":"Fries wrap with pickles and creamy cheddar sauce.","R05":"Crispy goulash rolls filled with minced meat and cheese.","S01":"Chocolate hazelnut soft serve in a cone.","V01":"Golden fries tossed with Barameel seasoning.","V02":"Loaded fries with cheddar, garlic sauce and pickles.","V03":"Large loaded fries with cheddar, garlic sauce and pickles.","V04":"Fries topped with chicken shawarma, cheddar and garlic.","V05":"Fries topped with beef doner, tahini and cheddar.","V06":"Fries topped with crispy chicken and paprika cheddar.","D01":"A refreshing Barameel drink.","T01":"Toasted pastry with a savoury or sweet filling."};
   const ingredients = {"C01":"Sausage • Mozzarella • Panko","F01":"Beef • Fries • Mozzarella","F02":"Beef luncheon • Sausage • Cheese","F03":"Chicken luncheon • Sausage • Shawarma","G01":"Boree cone • Fries • Cheese","G02":"Boree cone • Fries • Protein • Cheese","K01":"Baked patty • Fries • Sauces • Pickles","K02":"Baked patty • Beef doner • Fries • Cheese","K03":"Baked patty • Crispy chicken • Fries • Cheese","M01":"Kunafa • Sweet filling • Syrup","R01":"Beef doner • Fries • Cheese • Tahini","R02":"Chicken shawarma • Fries • Cheese • Garlic","R03":"Crispy chicken • Fries • Cheese • Ranch","R04":"Tortilla • Fries • Pickles • Cheddar","R05":"Goulash • Minced meat • Cheese","S01":"Soft serve • Chocolate • Hazelnut","V01":"Fries • Barameel seasoning","V02":"Fries • Cheddar • Garlic sauce • Pickles","V03":"Fries • Cheddar • Garlic sauce • Pickles","V04":"Fries • Chicken shawarma • Cheddar • Garlic","V05":"Fries • Beef doner • Tahini • Cheddar","V06":"Fries • Crispy chicken • Paprika cheddar","D01":"Barameel drink","T01":"Toasted pastry • Filling"};
   const productImages = {
@@ -54,7 +55,6 @@
   }
   const quantities = new Map();
   const sections = document.getElementById("menuSections");
-  const nav = document.getElementById("familyNav");
   const basketMeta = document.getElementById("basketMeta");
   const basketTotal = document.getElementById("basketTotal");
   const buildButton = document.getElementById("buildOrder");
@@ -70,12 +70,22 @@
     section.className = "family-section";
     section.id = "family-" + family.code;
     section.dataset.familySection = family.code;
+
     const heading = document.createElement("header");
     heading.className = "family-heading";
-    heading.innerHTML = '<span class="family-letter"></span><h3></h3><small></small>';
-    heading.querySelector(".family-letter").textContent = family.code;
-    heading.querySelector("h3").textContent = family.name;
-    heading.querySelector("small").textContent = family.items.length + (family.items.length === 1 ? " ITEM" : " ITEMS");
+    const headingMain = document.createElement("div");
+    headingMain.className = "family-heading-main";
+    const title = document.createElement("h3");
+    title.textContent = family.name;
+    const count = document.createElement("span");
+    count.className = "family-count";
+    count.textContent = family.items.length + (family.items.length === 1 ? " ITEM" : " ITEMS");
+    headingMain.append(title,count);
+    const intro = document.createElement("p");
+    intro.className = "family-intro";
+    intro.textContent = familyIntros[family.code] || "Discover more Barameel favourites.";
+    heading.append(headingMain,intro);
+
     const list = document.createElement("div");
     list.className = "product-list";
     family.items.forEach(([code,name,price,marks]) => {
@@ -83,27 +93,7 @@
       allItems.set(code,item);
       const card = document.createElement("article");
       card.className = "product-card";
-      const visual = document.createElement("div");
-      visual.className = "product-visual";
-      const img = document.createElement("img");
-      img.src = "./assets/assets/menu-products/" + (productImages[code] || "");
-      img.alt = name + " product";
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.onerror = () => {
-        img.remove();
-        const placeholder = document.createElement("div");
-        placeholder.className = "product-placeholder";
-        const letter = document.createElement("b");
-        letter.textContent = family.code;
-        const label = document.createElement("span");
-        label.textContent = "ARTWORK UPLOAD PENDING";
-        placeholder.append(letter,label);
-        visual.append(placeholder);
-      };
-      visual.append(img);
-      const info = document.createElement("div");
-      info.className = "product-info";
+
       const codeEl = document.createElement("span");
       codeEl.className = "product-code";
       codeEl.textContent = code;
@@ -112,7 +102,32 @@
       nameEl.textContent = name;
       const titleRow = document.createElement("div");
       titleRow.className = "product-title-row";
-      titleRow.append(nameEl, codeEl);
+      titleRow.append(nameEl,codeEl);
+
+      const description = document.createElement("p");
+      description.className = "product-description";
+      description.textContent = descriptions[code] || "Product details will be added after the final specification is approved.";
+
+      const ingredientRow = document.createElement("div");
+      ingredientRow.className = "product-ingredients";
+      const ingredientLabel = document.createElement("span");
+      ingredientLabel.className = "ingredients-label";
+      ingredientLabel.textContent = "MAIN INGREDIENTS";
+      const ingredientText = document.createElement("span");
+      ingredientText.className = "ingredients-list";
+      ingredientText.textContent = ingredients[code] || "Details to be confirmed";
+      ingredientRow.append(ingredientLabel,ingredientText);
+
+      // Current archive art is a printed CD label, not a food photograph.
+      // Reserve a compact photo well until the user supplies product-only photos.
+      const visual = document.createElement("div");
+      visual.className = "product-visual product-photo-pending";
+      visual.setAttribute("aria-label",name+" product photo area");
+      const photoNote = document.createElement("span");
+      photoNote.className = "photo-note";
+      photoNote.textContent = "PRODUCT PHOTO";
+      visual.append(photoNote);
+
       const prices = document.createElement("div");
       prices.className = "product-prices";
       const marksPrice = document.createElement("strong");
@@ -136,6 +151,7 @@
         breakdown.append(token);
       });
       prices.append(marksPrice,egpPrice,breakdown);
+
       const quantityRow = document.createElement("div");
       quantityRow.className = "quantity-row";
       quantityRow.innerHTML = '<div class="quantity-control"><button type="button" data-delta="-1" aria-label="Decrease quantity">−</button><output class="quantity-value">0</output><button type="button" data-delta="1" aria-label="Increase quantity">+</button></div>';
@@ -152,23 +168,11 @@
         playArcadeSound(delta);
         updateBasket();
       }));
+
       const actionRow=document.createElement("div");
       actionRow.className="product-action-row";
-      actionRow.append(prices,quantityRow);
-      const description = document.createElement("p");
-      description.className = "product-description";
-      description.textContent = descriptions[code] || "Product details will be added after the final specification is approved.";
-      const ingredientRow = document.createElement("div");
-      ingredientRow.className = "product-ingredients";
-      const ingredientLabel = document.createElement("span");
-      ingredientLabel.className = "ingredients-label";
-      ingredientLabel.textContent = "MAIN INGREDIENTS";
-      const ingredientText = document.createElement("span");
-      ingredientText.className = "ingredients-list";
-      ingredientText.textContent = ingredients[code] || "Details to be confirmed";
-      ingredientRow.append(ingredientLabel,ingredientText);
-      info.append(description,ingredientRow,actionRow);
-      card.append(titleRow,visual,info);
+      actionRow.append(visual,prices,quantityRow);
+      card.append(titleRow,description,ingredientRow,actionRow);
       list.append(card);
     });
     section.append(heading,list);
@@ -207,36 +211,5 @@
     window.location.href="./customer-order.html?from=menu-v2";
   });
 
-  const familySections=[...document.querySelectorAll("[data-family-section]")];
-  const familyTabs=[...nav.querySelectorAll(".family-tab")];
-  let familyScrollTick=false;
-  function setActiveFamily(){
-    familyScrollTick=false;
-    const navBottom=nav.getBoundingClientRect().bottom;
-    let active=familySections[0]?.dataset.familySection;
-    for(const section of familySections){
-      if(section.getBoundingClientRect().top<=navBottom+28) active=section.dataset.familySection;
-      else break;
-    }
-    familyTabs.forEach(tab=>tab.classList.toggle("is-active",tab.dataset.family===active));
-  }
-  function onFamilyScroll(){
-    if(familyScrollTick)return;
-    familyScrollTick=true;
-    requestAnimationFrame(setActiveFamily);
-  }
-  window.addEventListener("scroll",onFamilyScroll,{passive:true});
-  window.addEventListener("resize",setActiveFamily);
-  familyTabs.forEach(tab=>tab.addEventListener("click",e=>{
-    e.preventDefault();
-    const section=document.getElementById("family-"+tab.dataset.family);
-    if(!section)return;
-    const offset=nav.getBoundingClientRect().height+14;
-    const target=Math.max(0,section.getBoundingClientRect().top+window.scrollY-offset);
-    window.scrollTo({top:target,behavior:"smooth"});
-    history.replaceState(null,"","#family-"+tab.dataset.family);
-    familyTabs.forEach(t=>t.classList.toggle("is-active",t===tab));
-  }));
-  setActiveFamily();
   updateBasket();
 })();
