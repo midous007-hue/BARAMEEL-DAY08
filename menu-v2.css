@@ -906,3 +906,198 @@ button{font:inherit}
  .price-egp{font-size:14px!important}
  .mark-token{width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;flex-basis:27px!important}
 }
+
+/* R29 — faithfully rebuild the supplied BARAMEEL retro menu reference in live HTML/CSS */
+.app-header.retro-world-header{
+ position:relative!important;isolation:isolate;display:grid!important;
+ grid-template-columns:86px minmax(0,1fr) 118px!important;align-items:center!important;
+ gap:8px!important;min-height:126px!important;padding:12px 14px!important;
+ background:radial-gradient(circle at 50% 0%,#263a69 0,#14234f 62%,#07152f 100%)!important;
+ border-bottom:7px solid transparent!important;
+ border-image:linear-gradient(90deg,#f0642a,#f2a93b,#0d827d,#f0642a) 1!important;
+ overflow:hidden!important;
+}
+.retro-world-header:before{
+ content:"";position:absolute;inset:5px;border:2px solid #f2a93b;border-radius:18px;
+ box-shadow:0 0 0 3px #f0642a55,0 0 18px #f2a93b35;pointer-events:none;z-index:-1;
+}
+.retro-world-header:after{
+ content:"";position:absolute;inset:-80% -20%;z-index:-1;opacity:.23;
+ background:repeating-conic-gradient(from 0deg,#f2a93b 0 3deg,transparent 3deg 15deg);
+ animation:disco-orbit 36s linear infinite;pointer-events:none;
+}
+@keyframes disco-orbit{to{transform:rotate(360deg)}}
+.bruna-mascot{width:84px;height:100px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 2px #0007)}
+.header-wordmark{min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px}
+.barameel-script{
+ color:#fff0ce;font-family:Georgia,serif;font-style:italic;font-weight:900;
+ font-size:clamp(27px,7vw,48px);line-height:1;text-shadow:3px 3px 0 #d9481f,5px 5px 0 #07132f;
+ letter-spacing:-.06em;white-space:nowrap
+}
+.header-subtitle{color:#f2c778;font-size:8px;font-weight:1000;letter-spacing:.2em}
+.world-menu-badge{width:100%;max-width:120px;max-height:100px;object-fit:contain;filter:drop-shadow(0 4px 2px #0008)}
+.menu-intro-compact{margin:15px 0 18px!important}
+.menu-intro-compact h2{font-family:'Ranchers',Impact,sans-serif!important;font-size:clamp(25px,6vw,34px)!important;color:#14234f!important}
+.family-section{margin:0 0 25px!important;padding:0!important}
+.family-section:not(:first-child){padding-top:0!important}
+.family-section:not(:first-child)::before{display:none!important}
+.family-heading{
+ position:relative!important;display:grid!important;grid-template-columns:78px minmax(0,1fr) 30px!important;
+ grid-template-rows:auto auto;align-items:center!important;gap:0 10px!important;
+ margin:0 0 14px!important;padding:8px 12px!important;min-height:82px!important;
+ border:3px solid #f2a93b!important;border-radius:24px!important;
+ background:linear-gradient(105deg,#14234f,#192d59 72%,#0c1938)!important;
+ box-shadow:inset 0 0 0 2px #f5e9d2,0 4px 0 #d9481f,0 7px 14px #14234f20!important;
+ overflow:hidden!important;
+}
+.family-heading:before{content:"";position:absolute;inset:4px;border:1px solid #f0642a;border-radius:18px;pointer-events:none}
+.family-art{grid-column:1;grid-row:1/3;width:74px;height:64px;object-fit:contain;filter:drop-shadow(0 2px 2px #0006)}
+.family-heading h3{
+ grid-column:2;grid-row:1/3;margin:0!important;color:#fff0ce!important;
+ font-family:'Ranchers',Impact,sans-serif!important;font-size:clamp(22px,5.8vw,34px)!important;
+ font-weight:400!important;line-height:1.05!important;letter-spacing:.02em!important;
+ text-shadow:2px 3px 0 #d9481f!important;
+}
+.family-intro{grid-column:2;grid-row:2;margin:3px 0 0!important;color:#fff0ce!important;font-size:12px!important;line-height:1.22!important;font-weight:750!important}
+.family-checker{grid-column:3;grid-row:1/3;width:28px;height:28px;background:conic-gradient(#f0642a 25%,transparent 0 50%,#f0642a 0 75%,transparent 0);background-size:18px 18px;align-self:center}
+.product-list{display:grid!important;grid-template-columns:1fr!important;gap:16px!important}
+.product-card{
+ display:grid!important;grid-template-columns:minmax(112px,31%) minmax(0,1fr)!important;
+ grid-template-rows:auto!important;gap:0 12px!important;align-items:stretch!important;
+ min-height:0!important;padding:10px!important;border:3px solid #e5a33b!important;
+ border-radius:23px!important;background:linear-gradient(145deg,#fff8e8,#f7e5c6)!important;
+ box-shadow:inset 0 0 0 3px #fffdf4,0 4px 0 #d9481f,0 7px 18px #14234f15!important;
+}
+.product-visual{
+ grid-column:1;grid-row:1;align-self:stretch!important;
+ width:100%!important;min-height:220px!important;height:100%!important;
+ margin:0!important;padding:0!important;border:2px solid #d7a45d!important;
+ border-radius:18px 10px 18px 18px!important;overflow:hidden!important;
+ background:#e8c998!important;box-shadow:inset 0 0 0 3px #fff1d3!important;
+}
+.product-visual img{display:block!important;width:100%!important;height:100%!important;min-height:220px!important;max-height:none!important;object-fit:cover!important;object-position:center!important;padding:0!important}
+.product-info{grid-column:2;grid-row:1;min-width:0!important;display:flex!important;flex-direction:column!important;gap:7px!important;align-items:stretch!important}
+.product-title-row{display:grid!important;grid-template-columns:minmax(0,1fr) 52px!important;gap:7px!important;margin:0!important;align-items:stretch!important}
+.product-title-row .product-name{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ min-height:48px!important;padding:6px 8px!important;border:3px solid #f2a93b!important;
+ border-radius:17px!important;background:#14234f!important;color:#fff3d9!important;
+ font-family:'Ranchers',Impact,sans-serif!important;font-size:clamp(19px,5.4vw,29px)!important;
+ font-weight:400!important;line-height:1.04!important;letter-spacing:.01em!important;
+ text-align:center!important;white-space:normal!important;text-shadow:2px 2px 0 #07132f!important;
+ box-shadow:inset 0 -4px 0 #0a1634,0 3px 0 #d9481f!important;
+}
+.product-title-row .product-code{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:auto!important;min-width:0!important;min-height:48px!important;padding:4px!important;
+ border:2px solid #a93220!important;border-radius:13px!important;background:#d9481f!important;
+ color:#fff!important;font-size:14px!important;font-weight:1000!important;letter-spacing:0!important;
+ box-shadow:inset 0 -4px 0 #a72e1c,0 2px 0 #f2a93b!important;
+}
+.product-description{
+ display:block!important;margin:0!important;min-height:0!important;max-height:none!important;
+ color:#14234f!important;font-size:clamp(13px,3.3vw,17px)!important;
+ font-weight:800!important;line-height:1.23!important;overflow:visible!important;
+}
+.product-ingredients{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ gap:3px!important;margin:0!important;padding:8px 10px!important;
+ border:2px solid #f2a93b!important;border-left:7px solid #f0642a!important;
+ border-radius:5px 14px 14px 5px!important;background:linear-gradient(100deg,#f5dcae,#fff0d0)!important;
+}
+.ingredients-label{font-size:clamp(10px,2.7vw,13px)!important;color:#a83221!important;font-weight:1000!important;letter-spacing:.08em!important}
+.ingredients-list{font-size:clamp(12px,3vw,16px)!important;color:#14234f!important;font-weight:950!important;line-height:1.2!important}
+.product-action-row{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+ align-items:center!important;gap:7px!important;margin:auto 0 0!important;padding:2px 0 0!important;
+}
+.product-prices{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;gap:4px 8px!important;margin:0!important}
+.price-marks{
+ grid-column:1;grid-row:1/3;position:relative!important;z-index:0;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ min-width:82px!important;min-height:66px!important;padding:8px!important;
+ color:#fff3d9!important;font-family:'Ranchers',Impact,sans-serif!important;
+ font-size:clamp(24px,6.2vw,34px)!important;line-height:.9!important;text-align:center!important;
+ text-shadow:2px 3px 0 #14234f,3px 4px 0 #a92f1c!important;
+}
+.price-marks:before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:#d9481f;clip-path:polygon(50% 0%,60% 12%,73% 3%,78% 18%,94% 15%,91% 32%,100% 43%,91% 56%,98% 72%,80% 77%,77% 96%,59% 88%,48% 100%,37% 88%,20% 96%,18% 78%,2% 70%,10% 53%,0 40%,12% 29%,7% 12%,27% 16%,37% 2%);
+ filter:drop-shadow(0 3px 0 #14234f);
+}
+.price-egp{grid-column:2;grid-row:1/3;padding-left:8px;border-left:2px solid #b97936!important;color:#14234f!important;font-size:clamp(17px,4.5vw,24px)!important;font-weight:1000!important;line-height:1.1!important;white-space:nowrap}
+.marks-breakdown{grid-column:1/3;grid-row:3;display:flex!important;align-items:center!important;gap:3px!important;flex-wrap:wrap!important;margin:1px 0 0!important}
+.mark-token{flex:0 0 35px!important;width:35px!important;height:35px!important;min-width:35px!important;min-height:35px!important;background-size:300% 200%!important;border-radius:50%!important;box-shadow:0 2px 4px #14234f30!important}
+.quantity-row{width:auto!important;margin:0!important;padding:5px!important;display:flex!important;align-items:center!important;justify-content:center!important;border:3px solid #f2a93b!important;border-radius:18px!important;background:#14234f!important;box-shadow:inset 0 -4px 0 #09142e,0 3px 0 #d9481f!important}
+.quantity-control{display:flex!important;align-items:center!important;gap:5px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.quantity-control button{
+ width:37px!important;height:37px!important;border:2px solid #fff0ca!important;border-radius:50%!important;
+ background:linear-gradient(145deg,#ff9a3e,#e64a1e)!important;color:#fff7e6!important;
+ font-family:Arial,sans-serif!important;font-size:25px!important;font-weight:1000!important;
+ box-shadow:inset 0 -3px 0 #a92f1c,0 2px 0 #07132f!important;
+}
+.quantity-control button:disabled{opacity:.55!important}
+.quantity-value{min-width:18px!important;color:#fff3d9!important;font-size:22px!important;font-weight:1000!important}
+.product-card.is-selected{background:linear-gradient(145deg,#fff2d4,#f4d8a9)!important;border-color:#d9481f!important}
+.product-card.is-selected .product-title-row .product-name{background:#14234f!important;color:#fff3d9!important}
+.product-card.is-selected .product-description{color:#14234f!important}
+.product-card.is-selected .product-ingredients{background:#f5dcae!important}
+.product-card.is-selected .price-marks{color:#fff3d9!important}
+.product-card.is-selected .quantity-row{background:#14234f!important}
+.basket-bar{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:9px!important;
+ padding:10px 12px calc(10px + var(--safe-bottom))!important;
+ border-top:4px solid #f2a93b!important;background:linear-gradient(100deg,#fff4dc,#fffdf5)!important;
+ box-shadow:0 -5px 18px #14234f22!important;
+}
+.basket-summary{grid-template-columns:34px minmax(0,1fr) auto!important;gap:7px!important}
+.basket-icon{background:#f0642a!important;color:#fff!important;border:2px solid #14234f!important;border-radius:10px!important}
+.basket-copy strong{font-family:'Ranchers',Impact,sans-serif!important;font-size:18px!important;font-weight:400!important;color:#14234f!important}
+.basket-copy small{font-size:10px!important;color:#7e321f!important;font-weight:850!important;white-space:normal!important}
+.basket-total{font-family:'Ranchers',Impact,sans-serif!important;font-size:clamp(16px,4vw,22px)!important;color:#d9481f!important}
+.build-button{min-height:50px!important;padding:0 13px!important;border:3px solid #ffb54c!important;border-radius:999px!important;background:linear-gradient(180deg,#f47732,#d9431d)!important;font-family:'Ranchers',Impact,sans-serif!important;font-size:clamp(12px,3vw,16px)!important;font-weight:400!important;letter-spacing:.025em!important;box-shadow:inset 0 -4px 0 #a82e18,0 3px 0 #14234f!important}
+@media(max-width:430px){
+ .app-header.retro-world-header{grid-template-columns:68px minmax(0,1fr) 88px!important;min-height:104px!important;padding:9px 9px!important;gap:5px!important}
+ .bruna-mascot{width:66px;height:83px}
+ .world-menu-badge{max-height:82px}
+ .header-subtitle{font-size:6px}
+ .family-heading{grid-template-columns:62px minmax(0,1fr) 20px!important;min-height:76px!important;padding:7px 8px!important;gap:0 7px!important}
+ .family-art{width:60px;height:55px}
+ .family-intro{font-size:10px!important}
+ .family-heading h3{font-size:clamp(20px,5.5vw,26px)!important}
+ .product-card{grid-template-columns:minmax(98px,32%) minmax(0,1fr)!important;gap:0 8px!important;padding:8px!important;border-radius:18px!important}
+ .product-visual,.product-visual img{min-height:190px!important}
+ .product-info{gap:6px!important}
+ .product-title-row{grid-template-columns:minmax(0,1fr) 43px!important;gap:5px!important}
+ .product-title-row .product-name{min-height:43px!important;font-size:clamp(16px,4.8vw,22px)!important;padding:5px!important}
+ .product-title-row .product-code{min-height:43px!important;font-size:11px!important}
+ .product-description{font-size:12px!important;line-height:1.2!important}
+ .product-ingredients{padding:6px 7px!important}
+ .ingredients-label{font-size:9px!important}
+ .ingredients-list{font-size:11px!important}
+ .product-action-row{grid-template-columns:minmax(0,1fr) auto!important;gap:4px!important}
+ .price-marks{min-width:65px!important;min-height:55px!important;font-size:25px!important}
+ .price-egp{font-size:16px!important;padding-left:5px!important}
+ .mark-token{flex-basis:29px!important;width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important}
+ .quantity-row{padding:4px!important;border-radius:14px!important}
+ .quantity-control{gap:3px!important}
+ .quantity-control button{width:30px!important;height:31px!important;font-size:21px!important}
+ .quantity-value{font-size:19px!important;min-width:14px!important}
+ .basket-bar{grid-template-columns:minmax(0,1fr) auto!important;gap:5px!important;padding-inline:8px!important}
+ .basket-summary{grid-template-columns:29px minmax(0,1fr) auto!important;gap:5px!important}
+ .basket-icon{width:29px!important;height:29px!important}
+ .basket-copy strong{font-size:15px!important}
+ .basket-copy small{font-size:8px!important}
+ .basket-total{font-size:14px!important}
+ .build-button{min-height:44px!important;padding:0 9px!important;font-size:11px!important}
+}
+@media(max-width:360px){
+ .app-header.retro-world-header{grid-template-columns:58px minmax(0,1fr) 76px!important}
+ .bruna-mascot{width:56px;height:75px}
+ .world-menu-badge{max-height:72px}
+ .product-card{grid-template-columns:90px minmax(0,1fr)!important}
+ .product-visual,.product-visual img{min-height:176px!important}
+ .product-title-row .product-name{font-size:16px!important}
+ .price-marks{min-width:57px!important;font-size:22px!important}
+ .quantity-control button{width:27px!important;height:28px!important}
+}
