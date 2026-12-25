@@ -536,11 +536,6 @@
     }
     $("cdTab").addEventListener("click", () => setTab("cd"));
     $("qrTab").addEventListener("click", () => setTab("qr"));
-    $("redeemButton").addEventListener("click", openRedeem);
-    $("redeemCancel").addEventListener("click", () => closeModal("redeemModal"));
-    $("redeemConfirm").addEventListener("click", () => { closeModal("redeemModal"); renderTotals(); });
-    $("redeemClear").addEventListener("click", () => { redeemCustomer = null; closeModal("redeemModal"); renderTotals(); });
-    $("redeemManualButton").addEventListener("click", () => processMarksQr($("redeemManual").value.trim()));
     $("orderManualButton").addEventListener("click", () => onOrderQr($("orderManual").value.trim()));
     $("orderDetectedOk").addEventListener("click", () => {
       if (!pendingOrder) return;
