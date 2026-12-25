@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14234F">
-  <meta name="description" content="Browse the BARAMEEL menu and build your order.">
+  <meta name="description" content="Build your BARAMEEL order on your phone. No payment here — show your order QR to the cashier.">
   <title>BARAMEEL — Digital Menu</title>
-  <link rel="stylesheet" href="./menu-v2.css?v=barameel-compact-card-r3">
-  <script defer src="./menu-v2.js?v=barameel-compact-card-r3"></script>
+  <link rel="stylesheet" href="./menu-v2.css?v=barameel-arcade-menu-r25">
+  <script defer src="./menu-v2.js?v=barameel-arcade-menu-r25"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -41,29 +41,29 @@
       <div class="intro-row">
         <div>
           <p class="eyebrow">FRESHLY MADE. FULL OF CHARACTER.</p>
-          <h2>Choose your favourites</h2>
+          <h2>Build your order</h2><p class="menu-intro-note">NO PAYMENT HERE · SHOW YOUR ORDER QR TO THE CASHIER</p>
         </div>
         <span class="catalog-count">24 ITEMS</span>
       </div>
       <div id="menuSections" class="menu-sections" aria-live="polite"></div>
     </main>
 
-    <aside class="basket-bar" aria-label="Your basket">
-      <button class="basket-summary" id="openBasket" type="button" aria-label="Review your basket">
+    <aside class="basket-bar" aria-label="Your order summary">
+      <button class="basket-summary" id="openBasket" type="button" aria-label="Review your order">
         <span class="basket-icon" aria-hidden="true">▣</span>
-        <span class="basket-copy"><strong>Your basket</strong><small id="basketMeta">No items selected</small></span>
+        <span class="basket-copy"><strong>YOUR ORDER</strong><small id="basketMeta">No items selected · No payment here</small></span>
         <span class="basket-total" id="basketTotal">0 EGP</span>
         <span class="basket-chevron" aria-hidden="true">›</span>
       </button>
-      <button class="build-button" id="buildOrder" type="button" disabled>BUILD MY ORDER <span aria-hidden="true">→</span></button>
+      <button class="build-button" id="buildOrder" type="button" disabled>CREATE ORDER QR <span aria-hidden="true">→</span></button>
     </aside>
 
     <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
     <section class="basket-sheet" id="basketSheet" aria-labelledby="basketTitle" aria-modal="true" role="dialog" hidden>
       <div class="sheet-handle"></div>
-      <div class="sheet-heading"><div><p class="eyebrow">YOUR SELECTION</p><h2 id="basketTitle">Basket</h2></div><button class="close-sheet" id="closeBasket" type="button" aria-label="Close basket">×</button></div>
+      <div class="sheet-heading"><div><p class="eyebrow">YOUR SELECTION</p><h2 id="basketTitle">Your order</h2></div><button class="close-sheet" id="closeBasket" type="button" aria-label="Close basket">×</button></div>
       <div class="basket-lines" id="basketLines"></div>
-      <div class="sheet-footer"><div class="sheet-total"><span>Total</span><strong id="sheetTotal">0 EGP</strong></div><button class="build-button full" id="sheetBuild" type="button" disabled>BUILD MY ORDER →</button></div>
+      <div class="sheet-footer"><div class="sheet-total"><span>Total</span><strong id="sheetTotal">0 EGP</strong></div><button class="build-button full" id="sheetBuild" type="button" disabled>CREATE ORDER QR →</button></div>
     </section>
   </div>
 </body>
