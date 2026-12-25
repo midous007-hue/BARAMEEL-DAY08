@@ -1048,3 +1048,25 @@ body.pos-redesign-page{height:100dvh!important;min-height:100dvh!important;overf
 .flow-shell .review-code-row{height:auto!important;min-height:42px!important;max-height:48px!important;align-self:start!important}
 .flow-shell .review-code-row strong{line-height:1.1!important}
 @media(max-height:760px){.flow-shell .review-code-list{max-height:32vh!important}.flow-shell .review-code-row{min-height:38px!important;max-height:42px!important}}
+
+/* Compact review rows: code, unit marks price, quantity */
+.flow-shell .review-code-row{display:grid!important;grid-template-columns:58px minmax(0,1fr) 58px!important;gap:7px!important;align-items:center!important;min-height:42px!important;padding:5px 8px!important}
+.flow-shell .review-code-row .review-line-price{display:block!important;text-align:center!important;background:#fff0d6!important;color:#14234f!important;border-radius:7px!important;padding:5px 2px!important;font-size:13px!important;font-weight:900!important;white-space:nowrap!important}
+.flow-shell .review-code-row .review-line-qty{min-width:48px!important;text-align:center!important}
+.flow-shell .review-code-list{max-height:36vh!important;flex:0 1 auto!important;gap:5px!important}
+.payment-card .payment-change-block{height:76px!important;min-height:76px!important;max-height:76px!important;padding:6px!important;flex:0 0 76px!important}
+.payment-card .payment-cash-input{height:52px!important;min-height:52px!important;flex:0 0 52px!important}
+.payment-card .payment-stat-grid{margin:4px 0!important}
+.payment-redeem-button{min-height:44px!important;width:100%!important;border:2px solid #16834f!important;border-radius:10px!important;background:#e4f4e7!important;color:#145b3b!important;font-weight:1000!important;font-size:14px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;padding:0 12px!important}
+.payment-redeem-button span{background:#16834f!important;color:white!important;border-radius:7px!important;padding:4px 10px!important}
+.payment-marks-modal{display:none;position:fixed;inset:0;z-index:10000;background:#07182ddd;align-items:center;justify-content:center;padding:14px}
+.payment-marks-modal.show{display:flex}
+.payment-marks-dialog{width:min(100%,430px);max-height:90dvh;overflow:auto;background:#fff8eb;border:3px solid #14234f;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:9px;color:#14234f}
+.payment-marks-dialog h2{margin:0;background:#14234f;color:#fff;padding:10px;border-radius:10px;text-align:center;font-size:18px}
+#paymentMarksReader{width:100%;min-height:180px;background:#f3e7ce;border-radius:10px;overflow:hidden}
+.payment-customer-result{display:flex;flex-direction:column;gap:4px;padding:10px;background:#e4f4e7;border:2px solid #16834f;border-radius:10px;text-align:center}
+.payment-marks-dialog input{height:46px;border:2px solid #14234f;border-radius:9px;padding:8px;font-size:16px}
+.payment-marks-controls{display:flex;gap:7px}
+.payment-marks-controls button{flex:1;min-height:42px;border:2px solid #14234f;border-radius:9px;background:#fff0d6;color:#14234f;font-weight:900;padding:5px}
+#paymentMarksLookup,#paymentApplyMarks{background:#f0642a;color:#fff;border-color:#14234f}
+#paymentMarksMessage{margin:0;min-height:18px;font-size:12px;font-weight:800}
