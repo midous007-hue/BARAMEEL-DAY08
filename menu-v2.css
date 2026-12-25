@@ -735,3 +735,5 @@ button{font:inherit}
  .basket-total{font-size:12px!important}
  .build-button{font-size:11px!important;padding-inline:8px!important}
 }
+
+.menu-intro-note{margin:7px 0 0;color:#a33b23;font-size:clamp(10px,2.7vw,13px);font-weight:1000;letter-spacing:.07em;line-height:1.3}
