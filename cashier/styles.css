@@ -1400,3 +1400,53 @@ body.pos-redesign-page .pos-review-count{padding:3px 6px!important;font-size:11p
  body.pos-redesign-page .pos-cart-panel{padding:5px!important}
  body.pos-redesign-page .pos-review-button{height:43px!important;min-height:43px!important}
 }
+
+
+/* R15 — Android system-navigation clearance + denser item grid */
+body.pos-redesign-page .pos-cart-panel{
+  bottom:calc(58px + env(safe-area-inset-bottom, 0px))!important;
+  padding:5px!important;
+  z-index:2147483000!important;
+}
+body.pos-redesign-page .pos-cart-heading{margin:0 0 3px!important;font-size:14px!important}
+body.pos-redesign-page .pos-cart-heading span:last-child{font-size:12px!important;padding:2px 6px!important}
+body.pos-redesign-page .pos-cart-metrics{margin:0 0 4px!important;gap:4px!important}
+body.pos-redesign-page .pos-cart-metric{padding:2px!important}
+body.pos-redesign-page .pos-cart-metric small{font-size:9px!important}
+body.pos-redesign-page .pos-cart-metric strong{font-size:clamp(14px,3.8vw,17px)!important}
+body.pos-redesign-page .pos-review-button{
+  height:43px!important;min-height:43px!important;padding:3px 9px!important;
+  font-size:clamp(17px,4.5vw,20px)!important;
+}
+body.pos-redesign-page .pos-review-count{font-size:10px!important;padding:2px 5px!important}
+body.pos-redesign-page #itemGrid.pos-item-catalog{
+  gap:3px!important;padding:0 1px 190px!important;
+  scroll-padding-bottom:190px!important;
+}
+body.pos-redesign-page #itemGrid .pos-family-group{
+  padding:4px!important;border-radius:12px!important;
+}
+body.pos-redesign-page #itemGrid .pos-family-heading{
+  margin:0 0 2px!important;padding:0 1px 2px!important;gap:5px!important;
+}
+body.pos-redesign-page #itemGrid .pos-family-code{
+  width:26px!important;height:26px!important;font-size:17px!important;border-radius:7px!important;
+}
+body.pos-redesign-page #itemGrid .pos-family-name{font-size:clamp(15px,3.9vw,18px)!important}
+body.pos-redesign-page #itemGrid .pos-family-heading small{font-size:10px!important}
+body.pos-redesign-page #itemGrid .pos-family-items{gap:4px!important}
+body.pos-redesign-page #itemGrid .pos-code-card{
+  height:42px!important;min-height:42px!important;max-height:42px!important;
+  padding:2px!important;gap:3px!important;border-radius:9px!important;
+}
+body.pos-redesign-page #itemGrid .pos-code-label{
+  font-size:clamp(18px,5.1vw,22px)!important;
+}
+body.pos-redesign-page #itemGrid .pos-code-quantity{
+  min-width:23px!important;height:23px!important;padding:0 3px!important;
+  font-size:16px!important;border-radius:7px!important;
+}
+@media(max-height:760px){
+ body.pos-redesign-page .pos-cart-panel{bottom:calc(52px + env(safe-area-inset-bottom,0px))!important}
+ body.pos-redesign-page #itemGrid.pos-item-catalog{padding-bottom:178px!important;scroll-padding-bottom:178px!important}
+}
