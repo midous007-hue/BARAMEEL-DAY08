@@ -1429,3 +1429,18 @@ body{
  .quantity-control button{width:24px!important;height:25px!important;flex-basis:24px!important;font-size:17px!important}
  .quantity-value{font-size:15px!important}
 }
+
+
+/* R30.1 — ensure real mark-chip sprite wins over legacy decorative gradients */
+.mark-token{
+ background-image:url('./assets/assets/mark-coins/mark-coins-sprite.webp')!important;
+ background-color:transparent!important;
+ background-repeat:no-repeat!important;
+}
+.price-marks{flex-direction:column!important;gap:0!important;white-space:nowrap!important}
+.price-marks span{display:block!important;font-size:1em!important;line-height:.82!important}
+.price-marks small{display:block!important;margin-top:2px!important;font-family:'Ranchers',Impact,sans-serif!important;font-size:.43em!important;line-height:1!important;letter-spacing:.02em!important}
+@media(max-width:430px){
+ .price-marks span{font-size:1em!important}
+ .price-marks small{font-size:.43em!important}
+}
