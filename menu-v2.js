@@ -124,10 +124,15 @@
       const breakdown = document.createElement("div");
       breakdown.className = "marks-breakdown";
       breakdown.setAttribute("aria-label","Marks denomination breakdown");
+      const markPositions={20:"0% 0%",50:"50% 0%",100:"100% 0%",200:"0% 100%",500:"50% 100%",1000:"100% 100%"};
       markPieces(marks).forEach(value=>{
         const token=document.createElement("span");
         token.className="mark-token";
-        token.textContent=money(value);
+        token.setAttribute("role","img");
+        token.setAttribute("aria-label",value+" Mark");
+        token.title=value+" MARK";
+        token.style.backgroundImage="url('./assets/assets/mark-coins/mark-coins-sprite.webp')";
+        token.style.backgroundPosition=markPositions[value]||"0% 0%";
         breakdown.append(token);
       });
       prices.append(marksPrice,egpPrice,breakdown);
