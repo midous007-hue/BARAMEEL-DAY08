@@ -2,12 +2,12 @@
   "use strict";
   const families = [
     {code:"C",name:"CORN DOGS",items:[["C01","CORVETTE CRUNCH",45,450]]},
-    {code:"F",name:"FRIED STUFFED BURGERS",items:[["F01","FLYING DUTCHMAN",75,750],["F02","POWERBOMB",75,750],["F03","TECTONIC",75,750]]},
+    {code:"F",name:"FRIED BURGERS",items:[["F01","FLYING DUTCHMAN",75,750],["F02","POWERBOMB",75,750],["F03","TECTONIC",75,750]]},
     {code:"G",name:"MAGMA",items:[["G01","MAGMA",45,450],["G02","MAGMA PLUS",65,650]]},
     {code:"K",name:"KIKO & CARGO",items:[["K01","KIKO",35,350],["K02","CARGO BEEF",55,550],["K03","CARGO CRISPY",55,550]]},
-    {code:"M",name:"DESSERT",items:[["M01","GHOURI",45,450]]},
+    {code:"M",name:"DESSERTS",items:[["M01","GHOURI",45,450]]},
     {code:"R",name:"WRAPS",items:[["R01","PISTON BEEF",65,650],["R02","NITRO CHICK",65,650],["R03","CRUNCH SHIFT",65,650],["R04","TORPEDO WRAP",35,350],["R05","RICHTER",65,650]]},
-    {code:"S",name:"SOFT SERVE",items:[["S01","NEVADO",25,250]]},
+    {code:"S",name:"ICE CREAM",items:[["S01","NEVADO",25,250]]},
     {code:"V",name:"FRIES",items:[["V01","NANO VOLT",20,200],["V02","SUPER VOLT",35,350],["V03","MEGA VOLT",55,550],["V04","LOADED",55,550],["V05","PHANTOM",55,550],["V06","SIGNAL",55,550]]},
     {code:"D",name:"DRINKS",items:[["D01","VOLUME",20,200]]},
     {code:"T",name:"UNASSIGNED FAMILY",items:[["T01","TAMTAM",75,750]]}
@@ -96,14 +96,18 @@
     art.className="family-art";
     art.src="./assets/menu-families-home/"+(familyArt[family.code]||"menu-category-banner.webp");
     art.alt="";
+    const copy=document.createElement("div");
+    copy.className="family-heading-copy";
     const title=document.createElement("h3");
     title.textContent=family.name;
     const intro=document.createElement("p");
     intro.className="family-intro";
     intro.textContent=familyCopy[family.code]||familyIntros[family.code]||"Discover Barameel favourites.";
+    copy.append(title,intro);
     const checker=document.createElement("span");
     checker.className="family-checker";
-    heading.append(art,title,intro,checker);
+    checker.setAttribute("aria-hidden","true");
+    heading.append(art,copy,checker);
 
     const list=document.createElement("div");
     list.className="product-list";
@@ -116,9 +120,10 @@
       const visual=document.createElement("div");
       visual.className="product-visual";
       const photo=document.createElement("img");
-      photo.src="./assets/assets/menu-products/"+(productImages[code]||productImages.C01);
-      photo.alt=name;
+      photo.src="./assets/burger-placeholder.webp";
+      photo.alt="Barameel burger product photo placeholder for "+name;
       photo.loading="lazy";
+      photo.onerror=()=>{photo.onerror=null;photo.src="./assets/assets/menu-products/c01-corvette-crunch.webp";};
       photo.decoding="async";
       visual.append(photo);
 
