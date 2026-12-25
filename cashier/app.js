@@ -145,6 +145,16 @@
     } catch {}
   }
 
+  // Unlock mobile browser audio on the first cashier touch without playing an extra sound.
+  document.addEventListener("pointerdown", () => {
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!cashierAudioContext) cashierAudioContext = new AudioContextClass();
+      if (cashierAudioContext.state === "suspended") cashierAudioContext.resume().catch(() => {});
+    } catch {}
+  }, { capture: true, once: true });
+
   // One clear arcade click for all cashier controls. Item cards already play their own quantity tone.
   document.addEventListener("click", (event) => {
     const control = event.target.closest("button, [role='button']");
