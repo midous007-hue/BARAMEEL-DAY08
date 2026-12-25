@@ -65,79 +65,100 @@
   const money = n => new Intl.NumberFormat("en-EG",{maximumFractionDigits:0}).format(n);
   const allItems = new Map();
 
+  const familyArt = {
+    C:"menu-category-retro-crunchers.webp",F:"menu-category-fried-burgers.webp",
+    G:"menu-category-baked-fills.webp",K:"menu-category-baked-fills.webp",
+    M:"menu-category-ice-cream.webp",R:"menu-category-wraps.webp",
+    S:"menu-category-ice-cream.webp",V:"menu-category-fries.webp",
+    D:"menu-category-drinks.webp",T:"menu-category-banner.webp"
+  };
+  const familyCopy = {
+    C:"Golden, crispy corn dogs with a big Barameel attitude.",
+    F:"Signature beef & chicken burgers, loaded with special sauces and premium toppings.",
+    G:"Crunchy, flavour-packed Magma favourites made for big bites.",
+    K:"Baked golden pockets packed with generous savoury fillings.",
+    M:"Sweet, golden Barameel treats made for a little indulgence.",
+    R:"Big-flavour wraps layered with satisfying fillings and sauces.",
+    S:"Cool, creamy soft serve for a smooth sweet finish.",
+    V:"Golden and crispy fries with unique Barameel flavours.",
+    D:"Refreshing drinks to complete your Barameel break.",
+    T:"Discover more Barameel favourites."
+  };
   families.forEach(family => {
-    const section = document.createElement("section");
-    section.className = "family-section";
-    section.id = "family-" + family.code;
-    section.dataset.familySection = family.code;
+    const section=document.createElement("section");
+    section.className="family-section";
+    section.id="family-"+family.code;
+    section.dataset.familySection=family.code;
 
-    const heading = document.createElement("header");
-    heading.className = "family-heading";
-    const headingMain = document.createElement("div");
-    headingMain.className = "family-heading-main";
-    const title = document.createElement("h3");
-    title.textContent = family.name;
-    const count = document.createElement("span");
-    count.className = "family-count";
-    count.textContent = family.items.length + (family.items.length === 1 ? " ITEM" : " ITEMS");
-    headingMain.append(title,count);
-    const intro = document.createElement("p");
-    intro.className = "family-intro";
-    intro.textContent = familyIntros[family.code] || "Discover more Barameel favourites.";
-    heading.append(headingMain,intro);
+    const heading=document.createElement("header");
+    heading.className="family-heading";
+    const art=document.createElement("img");
+    art.className="family-art";
+    art.src="./assets/menu-families-home/"+(familyArt[family.code]||"menu-category-banner.webp");
+    art.alt="";
+    const title=document.createElement("h3");
+    title.textContent=family.name;
+    const intro=document.createElement("p");
+    intro.className="family-intro";
+    intro.textContent=familyCopy[family.code]||familyIntros[family.code]||"Discover Barameel favourites.";
+    const checker=document.createElement("span");
+    checker.className="family-checker";
+    heading.append(art,title,intro,checker);
 
-    const list = document.createElement("div");
-    list.className = "product-list";
-    family.items.forEach(([code,name,price,marks]) => {
-      const item = {code,name,price,marks,family:family.name};
+    const list=document.createElement("div");
+    list.className="product-list";
+    family.items.forEach(([code,name,price,marks])=>{
+      const item={code,name,price,marks,family:family.name};
       allItems.set(code,item);
-      const card = document.createElement("article");
-      card.className = "product-card";
+      const card=document.createElement("article");
+      card.className="product-card";
 
-      const codeEl = document.createElement("span");
-      codeEl.className = "product-code";
-      codeEl.textContent = code;
-      const nameEl = document.createElement("h4");
-      nameEl.className = "product-name";
-      nameEl.textContent = name;
-      const titleRow = document.createElement("div");
-      titleRow.className = "product-title-row";
+      const visual=document.createElement("div");
+      visual.className="product-visual";
+      const photo=document.createElement("img");
+      photo.src="./assets/assets/menu-products/"+(productImages[code]||productImages.C01);
+      photo.alt=name;
+      photo.loading="lazy";
+      photo.decoding="async";
+      visual.append(photo);
+
+      const info=document.createElement("div");
+      info.className="product-info";
+      const titleRow=document.createElement("div");
+      titleRow.className="product-title-row";
+      const nameEl=document.createElement("h4");
+      nameEl.className="product-name";
+      nameEl.textContent=name;
+      const codeEl=document.createElement("span");
+      codeEl.className="product-code";
+      codeEl.textContent=code;
       titleRow.append(nameEl,codeEl);
 
-      const description = document.createElement("p");
-      description.className = "product-description";
-      description.textContent = descriptions[code] || "Product details will be added after the final specification is approved.";
-
-      const ingredientRow = document.createElement("div");
-      ingredientRow.className = "product-ingredients";
-      const ingredientLabel = document.createElement("span");
-      ingredientLabel.className = "ingredients-label";
-      ingredientLabel.textContent = "MAIN INGREDIENTS";
-      const ingredientText = document.createElement("span");
-      ingredientText.className = "ingredients-list";
-      ingredientText.textContent = ingredients[code] || "Details to be confirmed";
+      const description=document.createElement("p");
+      description.className="product-description";
+      description.textContent=descriptions[code]||"Product details will be updated soon.";
+      const ingredientRow=document.createElement("div");
+      ingredientRow.className="product-ingredients";
+      const ingredientLabel=document.createElement("span");
+      ingredientLabel.className="ingredients-label";
+      ingredientLabel.textContent="MAIN INGREDIENTS";
+      const ingredientText=document.createElement("span");
+      ingredientText.className="ingredients-list";
+      ingredientText.textContent=ingredients[code]||"Details to be confirmed";
       ingredientRow.append(ingredientLabel,ingredientText);
 
-      // Current archive art is a printed CD label, not a food photograph.
-      // Reserve a compact photo well until the user supplies product-only photos.
-      const visual = document.createElement("div");
-      visual.className = "product-visual product-photo-pending";
-      visual.setAttribute("aria-label",name+" product photo area");
-      const photoNote = document.createElement("span");
-      photoNote.className = "photo-note";
-      photoNote.textContent = "PRODUCT PHOTO";
-      visual.append(photoNote);
-
-      const prices = document.createElement("div");
-      prices.className = "product-prices";
-      const marksPrice = document.createElement("strong");
-      marksPrice.className = "price-marks";
-      marksPrice.textContent = money(marks) + " MARKS";
-      const egpPrice = document.createElement("span");
-      egpPrice.className = "price-egp";
-      egpPrice.textContent = money(price) + " EGP";
-      const breakdown = document.createElement("div");
-      breakdown.className = "marks-breakdown";
+      const actionRow=document.createElement("div");
+      actionRow.className="product-action-row";
+      const prices=document.createElement("div");
+      prices.className="product-prices";
+      const marksPrice=document.createElement("strong");
+      marksPrice.className="price-marks";
+      marksPrice.textContent=money(marks)+" MARKS";
+      const egpPrice=document.createElement("span");
+      egpPrice.className="price-egp";
+      egpPrice.textContent=money(price)+" EGP";
+      const breakdown=document.createElement("div");
+      breakdown.className="marks-breakdown";
       breakdown.setAttribute("aria-label","Marks denomination breakdown");
       const markPositions={20:"0% 0%",50:"50% 0%",100:"100% 0%",200:"0% 100%",500:"50% 100%",1000:"100% 100%"};
       markPieces(marks).forEach(value=>{
@@ -152,27 +173,25 @@
       });
       prices.append(marksPrice,egpPrice,breakdown);
 
-      const quantityRow = document.createElement("div");
-      quantityRow.className = "quantity-row";
-      quantityRow.innerHTML = '<div class="quantity-control"><button type="button" data-delta="-1" aria-label="Decrease quantity">−</button><output class="quantity-value">0</output><button type="button" data-delta="1" aria-label="Increase quantity">+</button></div>';
-      const output = quantityRow.querySelector("output");
-      const buttons = quantityRow.querySelectorAll("button");
-      buttons[0].disabled = true;
-      buttons.forEach(button => button.addEventListener("click", () => {
+      const quantityRow=document.createElement("div");
+      quantityRow.className="quantity-row";
+      quantityRow.innerHTML='<div class="quantity-control"><button type="button" data-delta="-1" aria-label="Decrease quantity">−</button><output class="quantity-value">0</output><button type="button" data-delta="1" aria-label="Increase quantity">+</button></div>';
+      const output=quantityRow.querySelector("output");
+      const buttons=quantityRow.querySelectorAll("button");
+      buttons[0].disabled=true;
+      buttons.forEach(button=>button.addEventListener("click",()=>{
         const delta=Number(button.dataset.delta);
-        const next = Math.max(0,(quantities.get(code)||0)+delta);
-        if (next) quantities.set(code,next); else quantities.delete(code);
-        output.textContent = String(next);
-        card.classList.toggle("is-selected", next > 0);
-        buttons[0].disabled = next===0;
+        const next=Math.max(0,(quantities.get(code)||0)+delta);
+        if(next)quantities.set(code,next);else quantities.delete(code);
+        output.textContent=String(next);
+        card.classList.toggle("is-selected",next>0);
+        buttons[0].disabled=next===0;
         playArcadeSound(delta);
         updateBasket();
       }));
-
-      const actionRow=document.createElement("div");
-      actionRow.className="product-action-row";
-      actionRow.append(visual,prices,quantityRow);
-      card.append(titleRow,description,ingredientRow,actionRow);
+      actionRow.append(prices,quantityRow);
+      info.append(titleRow,description,ingredientRow,actionRow);
+      card.append(visual,info);
       list.append(card);
     });
     section.append(heading,list);
