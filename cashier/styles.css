@@ -1136,3 +1136,39 @@ body.live-page:has(#shiftStartForm) .live-logout-button{flex:0 0 auto!important;
  .pos-redesign-page .pos-redeem-button{height:31px!important;min-height:31px!important}
  .pos-redesign-page .pos-review-button{height:39px!important;min-height:39px!important}
 }
+
+
+/* POS SCREEN 1 — keep the basket CTA visible; marks redemption belongs to Payment only */
+.pos-redesign-page #redeemButton{display:none!important}
+.pos-redesign-page .pos-cart-panel{
+  position:relative!important;inset:auto!important;bottom:auto!important;
+  flex:0 0 auto!important;min-height:0!important;max-height:none!important;
+  margin:0 0 2px!important;padding:6px!important;overflow:visible!important;
+}
+.pos-redesign-page .pos-cart-heading{margin:0 0 3px!important;font-size:14px!important;line-height:1.15!important}
+.pos-redesign-page .pos-cart-metrics{margin:0 0 5px!important;gap:5px!important}
+.pos-redesign-page .pos-cart-metric{padding:4px 3px!important}
+.pos-redesign-page .pos-cart-metric small{font-size:10px!important}
+.pos-redesign-page .pos-cart-metric strong{font-size:clamp(16px,4.2vw,20px)!important}
+.pos-redesign-page .pos-review-button{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;height:48px!important;min-height:48px!important;
+  margin:0!important;padding:5px 12px!important;border-radius:12px!important;
+  align-items:center!important;justify-content:space-between!important;
+  font-size:clamp(17px,4.8vw,21px)!important;line-height:1!important;
+}
+.pos-redesign-page .pos-review-button:disabled{opacity:.55!important}
+.pos-redesign-page .pos-review-count{font-size:11px!important;padding:4px 7px!important}
+.pos-redesign-page #cdPanel.pos-cd-screen{gap:5px!important}
+.pos-redesign-page #itemGrid.pos-item-catalog{
+  flex:1 1 0!important;min-height:0!important;max-height:none!important;
+  overflow-y:auto!important;overscroll-behavior:contain!important;
+  padding-bottom:5px!important;
+}
+@media(max-height:760px){
+ .pos-redesign-page .pos-cart-panel{padding:4px!important}
+ .pos-redesign-page .pos-cart-heading{margin-bottom:2px!important}
+ .pos-redesign-page .pos-cart-metrics{margin-bottom:3px!important}
+ .pos-redesign-page .pos-cart-metric{padding:2px!important}
+ .pos-redesign-page .pos-review-button{height:43px!important;min-height:43px!important}
+}
