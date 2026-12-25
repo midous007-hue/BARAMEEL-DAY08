@@ -1070,3 +1070,69 @@ body.pos-redesign-page{height:100dvh!important;min-height:100dvh!important;overf
 .payment-marks-controls button{flex:1;min-height:42px;border:2px solid #14234f;border-radius:9px;background:#fff0d6;color:#14234f;font-weight:900;padding:5px}
 #paymentMarksLookup,#paymentApplyMarks{background:#f0642a;color:#fff;border-color:#14234f}
 #paymentMarksMessage{margin:0;min-height:18px;font-size:12px;font-weight:800}
+
+
+/* DEC 25 FIX — viewport-safe action dock, compact login/shift start and POS basket */
+html,body{overscroll-behavior:none}
+.cashier-login-page{height:100dvh!important;min-height:100dvh!important;overflow:hidden!important;display:flex!important;align-items:stretch!important}
+.cashier-login-shell{height:100dvh!important;min-height:0!important;max-height:100dvh!important;padding: max(10px,env(safe-area-inset-top)) clamp(16px,5vw,28px) max(10px,env(safe-area-inset-bottom))!important;justify-content:space-evenly!important;gap:clamp(10px,2.4vh,22px)!important;overflow:hidden!important}
+.cashier-login-shell .brand-header{gap:8px!important;padding:4px 0 8px!important}
+.cashier-login-shell .brand-header:before{top:-20px!important;height:125px!important}
+.cashier-login-shell .brand-mark{height:clamp(58px,11vh,82px)!important;width:min(62%,220px)!important}
+.cashier-login-form{gap:clamp(12px,2.5vh,20px)!important;margin:0!important}
+.cashier-login-form .login-field{margin:0!important}
+.cashier-login-form input{height:clamp(48px,8vh,62px)!important}
+.cashier-login-form .login-primary{min-height:clamp(52px,9vh,66px)!important;margin-top:4px!important}
+.cashier-login-shell .login-footer{margin-top:0!important;padding-bottom:2px!important}
+
+body.live-page:has(#shiftStartForm){height:100dvh!important;min-height:100dvh!important;overflow:hidden!important;display:flex!important;align-items:stretch!important}
+body.live-page:has(#shiftStartForm) .live-page-shell{height:100dvh!important;min-height:0!important;max-height:100dvh!important;width:min(100%,620px)!important;padding: max(7px,env(safe-area-inset-top)) clamp(12px,3.5vw,20px) max(7px,env(safe-area-inset-bottom))!important;display:flex!important;flex-direction:column!important;gap:7px!important;overflow:hidden!important}
+body.live-page:has(#shiftStartForm) .live-brand-header{flex:0 0 auto!important;gap:6px!important;padding:0 0 3px!important}
+body.live-page:has(#shiftStartForm) .live-brand-header>img{height:clamp(42px,8vh,58px)!important;width:min(55%,190px)!important}
+body.live-page:has(#shiftStartForm) .live-brand-stripes{height:7px!important;min-height:7px!important}
+body.live-page:has(#shiftStartForm) .live-screen-heading{min-height:clamp(48px,8vh,62px)!important;padding:7px 12px!important;border-radius:13px!important}
+body.live-page:has(#shiftStartForm) .live-screen-heading strong{font-size:clamp(20px,5.2vw,26px)!important}
+body.live-page:has(#shiftStartForm) .shift-live-card{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;padding:clamp(9px,2.5vh,16px)!important;border-radius:18px!important}
+body.live-page:has(#shiftStartForm) .shift-live-row{padding:clamp(6px,1.7vh,11px) 5px!important;gap:10px!important}
+body.live-page:has(#shiftStartForm) .shift-live-icon{width:clamp(36px,6vh,46px)!important;height:clamp(36px,6vh,46px)!important;font-size:21px!important}
+body.live-page:has(#shiftStartForm) .shift-live-row strong{font-size:clamp(16px,4.3vw,20px)!important}
+body.live-page:has(#shiftStartForm) .shift-live-card form{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;padding-top:clamp(8px,2vh,14px)!important}
+body.live-page:has(#shiftStartForm) .live-input-label{margin:0 0 5px!important;font-size:clamp(14px,3.8vw,17px)!important}
+body.live-page:has(#shiftStartForm) .shift-live-input input{height:clamp(46px,7.5vh,58px)!important}
+body.live-page:has(#shiftStartForm) .shift-live-note{margin-top:3px!important;min-height:0!important}
+body.live-page:has(#shiftStartForm) #addNotebook{min-height:clamp(42px,7vh,52px)!important;margin-top:7px!important}
+body.live-page:has(#shiftStartForm) #shiftStartError{min-height:0!important;margin:4px 0!important}
+body.live-page:has(#shiftStartForm) #startShiftButton{min-height:clamp(54px,9vh,66px)!important;margin-top:auto!important}
+body.live-page:has(#shiftStartForm) .live-logout-button{flex:0 0 auto!important;width:auto!important;min-width:150px!important;min-height:34px!important;margin:0 auto!important;padding:3px 18px!important;font-size:13px!important}
+
+.flow-shell .flow-card{overflow-y:auto!important;overflow-x:hidden!important;padding-bottom:76px!important;scrollbar-width:none!important}
+.flow-shell .flow-card::-webkit-scrollbar{display:none!important}
+.flow-shell .flow-actions{position:fixed!important;left:50%!important;bottom:max(5px,env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(calc(100vw - 20px),700px)!important;z-index:90!important;margin:0!important;padding:7px!important;border:2px solid #14234f!important;border-radius:14px!important;background:#fff8eb!important;box-shadow:0 3px 0 #14234f,0 5px 16px #082d4830!important}
+.flow-shell .flow-actions button,.flow-shell .flow-actions .live-primary-button{min-height:44px!important;height:44px!important}
+.flow-shell .live-status{scroll-margin-bottom:80px!important}
+.payment-card .payment-redeem-button{flex:0 0 auto!important}
+.payment-card .payment-actions{grid-template-columns:1fr 1.3fr!important}
+.payment-marks-modal{z-index:10000!important}
+.payment-marks-dialog{max-height:calc(100dvh - 28px)!important;overscroll-behavior:contain!important}
+#paymentMarksReader{min-height:190px!important;height: min(34dvh,260px)!important}
+#paymentMarksReader video{width:100%!important;height:100%!important;object-fit:cover!important}
+
+.pos-redesign-page #cdPanel.pos-cd-screen{gap:5px!important}
+.pos-redesign-page #itemGrid.pos-item-catalog{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding-bottom:8px!important}
+.pos-redesign-page .pos-cart-panel{position:relative!important;inset:auto!important;flex:0 0 auto!important;min-height:0!important;width:100%!important;margin:0!important;padding:6px!important;z-index:50!important}
+.pos-redesign-page .pos-cart-heading{margin:0 0 3px!important;line-height:1.1!important}
+.pos-redesign-page .pos-cart-metrics{margin:0 0 4px!important}
+.pos-redesign-page .pos-cart-metric{padding:3px 2px!important}
+.pos-redesign-page .pos-redeem-button{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;min-height:36px!important;height:36px!important;margin:0 0 4px!important;font-size:14px!important;border-radius:10px!important}
+.pos-redesign-page .pos-review-button{display:flex!important;width:100%!important;min-height:44px!important;height:44px!important;margin:0!important;padding:4px 10px!important;font-size:17px!important;border-radius:11px!important}
+.pos-redesign-page .pos-review-count{padding:3px 6px!important;font-size:10px!important}
+.pos-redesign-page #cdPanel{padding-bottom:env(safe-area-inset-bottom)!important}
+@media(max-height:700px){
+ .pos-redesign-page .pos-brand-image{height:34px!important}
+ .pos-redesign-page .pos-cd-header{padding:2px 6px!important}
+ .pos-redesign-page .pos-order-tabs .pos-tab-button{min-height:32px!important}
+ .pos-redesign-page .pos-cart-panel{padding:4px!important}
+ .pos-redesign-page .pos-cart-metric{padding:2px!important}
+ .pos-redesign-page .pos-redeem-button{height:31px!important;min-height:31px!important}
+ .pos-redesign-page .pos-review-button{height:39px!important;min-height:39px!important}
+}
