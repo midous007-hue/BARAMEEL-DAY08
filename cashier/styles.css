@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Righteous&family=Roboto+Condensed:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Righteous&family=Roboto+Condensed:wght@400;500;600;700;800;900&display=swap');
 :root{--navy:#082d48;--cream:#fff0d6;--paper:#fff8eb;--orange:#f04a0d;--gold:#f9b628;--teal:#208b95;--red:#b72131;--green:#14734b;--ink:#092e49;--muted:#65717c}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'Roboto Condensed',Arial,sans-serif;color:var(--navy)}body{background:var(--cream)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.42}.hidden{display:none!important}
 .art-page{margin:0;background:var(--cream);height:100dvh;min-height:100dvh;overflow:hidden;display:flex;justify-content:center;align-items:center}
@@ -1629,7 +1629,6 @@ body.pos-redesign-page .pos-review-count{
 
 
 /* R20 — Barameel retro typography, bottom-anchored review totals, optional cash entry */
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Righteous&display=swap');
 body.live-page,body.pos-redesign-page{font-family:'Barlow Condensed','Roboto Condensed',Arial,sans-serif!important}
 .live-screen-heading strong,.flow-order-number span,.flow-section-title strong,
 .flow-actions button,.live-primary-button,.live-secondary-button,.flow-cancel-button,
