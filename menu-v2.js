@@ -158,7 +158,11 @@
       prices.className="product-prices";
       const marksPrice=document.createElement("strong");
       marksPrice.className="price-marks";
-      marksPrice.textContent=money(marks)+" MARKS";
+      const marksAmount=document.createElement("span");
+      marksAmount.textContent=money(marks);
+      const marksLabel=document.createElement("small");
+      marksLabel.textContent="MARKS";
+      marksPrice.append(marksAmount,marksLabel);
       const egpPrice=document.createElement("span");
       egpPrice.className="price-egp";
       egpPrice.textContent=money(price)+" EGP";
