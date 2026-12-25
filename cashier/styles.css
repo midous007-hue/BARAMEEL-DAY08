@@ -2017,3 +2017,99 @@ body.live-page,body.pos-redesign-page{
   #reviewRoot .review-card .flow-totals>div{min-height:48px!important}
   #reviewRoot .review-card .flow-totals .flow-grand{min-height:46px!important}
 }
+
+
+/* R25 — fixed, always-visible action docks for review and payment */
+body.live-page:has(#reviewRoot),
+body.live-page:has(#paymentRoot){
+  height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+  overflow:hidden!important;display:block!important;
+}
+body.live-page:has(#reviewRoot) .flow-shell,
+body.live-page:has(#paymentRoot) .flow-shell{
+  height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+  overflow:hidden!important;display:flex!important;flex-direction:column!important;
+  padding: max(6px,env(safe-area-inset-top)) 12px calc(112px + env(safe-area-inset-bottom))!important;
+  gap:6px!important;
+}
+body.live-page:has(#reviewRoot) .flow-shell .live-brand-header,
+body.live-page:has(#paymentRoot) .flow-shell .live-brand-header{
+  flex:0 0 auto!important;gap:6px!important;padding:0 0 2px!important;
+}
+body.live-page:has(#reviewRoot) .flow-shell .live-brand-header>img,
+body.live-page:has(#paymentRoot) .flow-shell .live-brand-header>img{
+  height:clamp(36px,6vh,46px)!important;width:auto!important;max-width:180px!important;
+}
+body.live-page:has(#reviewRoot) .flow-shell .live-brand-stripes,
+body.live-page:has(#paymentRoot) .flow-shell .live-brand-stripes{
+  height:7px!important;min-height:7px!important;
+}
+body.live-page:has(#reviewRoot) .flow-shell .live-screen-heading,
+body.live-page:has(#paymentRoot) .flow-shell .live-screen-heading{
+  min-height:clamp(46px,7.5vh,62px)!important;padding:6px 12px 9px!important;
+}
+body.live-page:has(#reviewRoot) .flow-shell .flow-card,
+body.live-page:has(#paymentRoot) .flow-shell .flow-card{
+  flex:1 1 0!important;min-height:0!important;max-height:none!important;
+  overflow-y:auto!important;overscroll-behavior:contain!important;
+  padding:9px!important;gap:7px!important;
+}
+.flow-fixed-actions{
+  position:fixed!important;z-index:1000!important;
+  left:50%!important;bottom:0!important;transform:translateX(-50%)!important;
+  width:min(100%,620px)!important;
+  padding:9px 12px calc(10px + env(safe-area-inset-bottom))!important;
+  background:linear-gradient(180deg,rgba(255,248,235,.94),#fff8eb 22%)!important;
+  border:3px solid #14234f!important;border-bottom:0!important;
+  border-radius:22px 22px 0 0!important;
+  box-shadow:0 -5px 16px rgba(20,35,79,.12)!important;
+}
+.flow-fixed-actions .flow-actions{
+  display:grid!important;align-items:stretch!important;gap:8px!important;
+  margin:0!important;width:100%!important;
+}
+.review-fixed-actions .flow-actions{grid-template-columns:1fr 1fr 1.18fr!important}
+.payment-fixed-actions .flow-actions{grid-template-columns:.85fr 1.5fr!important}
+.flow-fixed-actions .flow-actions button{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-width:0!important;width:100%!important;min-height:58px!important;height:58px!important;
+  margin:0!important;padding:6px 7px!important;border-radius:15px!important;
+  white-space:normal!important;line-height:1.08!important;
+  font-family:'Oswald','Roboto Condensed',Arial,sans-serif!important;
+  font-size:clamp(13px,3.5vw,17px)!important;font-weight:700!important;
+}
+.flow-fixed-actions .live-primary-button{box-shadow:0 3px 0 #14234f!important}
+#reviewRoot .review-card .flow-actions,#paymentRoot .payment-card .flow-actions{display:none!important}
+#reviewRoot .review-card .flow-totals{margin-top:8px!important}
+#reviewRoot .review-card .flow-grand{grid-column:1/-1!important}
+#paymentRoot .payment-card .live-status{margin:0!important;padding:0!important;min-height:0!important}
+#paymentRoot .payment-card .wallet-change-button{display:none!important}
+@media(max-height:760px){
+ body.live-page:has(#reviewRoot) .flow-shell,
+ body.live-page:has(#paymentRoot) .flow-shell{
+  padding-top:4px!important;padding-bottom:calc(98px + env(safe-area-inset-bottom))!important;gap:4px!important;
+ }
+ body.live-page:has(#reviewRoot) .flow-shell .live-brand-header>img,
+ body.live-page:has(#paymentRoot) .flow-shell .live-brand-header>img{height:34px!important}
+ body.live-page:has(#reviewRoot) .flow-shell .live-screen-heading,
+ body.live-page:has(#paymentRoot) .flow-shell .live-screen-heading{min-height:43px!important}
+ .flow-fixed-actions{padding:7px 9px calc(7px + env(safe-area-inset-bottom))!important}
+ .flow-fixed-actions .flow-actions button{height:52px!important;min-height:52px!important}
+}
+@media(max-width:380px){
+ .review-fixed-actions .flow-actions{grid-template-columns:.95fr .95fr 1.1fr!important;gap:5px!important}
+ .flow-fixed-actions .flow-actions button{font-size:12px!important;padding:5px 4px!important}
+}
+
+/* Dedicated END SHIFT action in the top-right of the order-entry header. */
+.pos-cd-header{grid-template-columns:auto 1fr!important}
+.pos-end-shift-button{
+  position:absolute!important;top:8px!important;right:10px!important;z-index:5!important;
+  min-width:92px!important;height:38px!important;padding:5px 10px!important;
+  border:2px solid #14234f!important;border-radius:12px!important;
+  background:linear-gradient(110deg,#f2a93b,#f0642a)!important;color:#14234f!important;
+  font-family:'Oswald','Roboto Condensed',Arial,sans-serif!important;
+  font-size:14px!important;font-weight:700!important;letter-spacing:.04em!important;
+  box-shadow:0 2px 0 #14234f!important;
+}
+.pos-cd-header .pos-brand-image{margin-top:18px!important}
