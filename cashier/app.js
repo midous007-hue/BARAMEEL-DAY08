@@ -378,6 +378,20 @@
           card.type = "button";
           card.className = "pos-code-card" + (qty ? " selected" : "");
           card.dataset.quantity = String(qty);
+          const quantityPalette = {
+            0: { bg: "#fffdf7", fg: "#092e49", border: "#14234f" },
+            1: { bg: "#f2a93b", fg: "#14234f", border: "#a66b08" },
+            2: { bg: "#14234f", fg: "#fff8eb", border: "#08172f" },
+            3: { bg: "#176b4d", fg: "#fff8eb", border: "#0b4932" },
+            4: { bg: "#f0642a", fg: "#ffffff", border: "#b83b12" },
+            5: { bg: "#168b91", fg: "#ffffff", border: "#075b60" },
+            6: { bg: "#8c3155", fg: "#ffffff", border: "#5f1d38" }
+          };
+          const cardTone = quantityPalette[Math.min(qty, 6)] || { bg: "#59636f", fg: "#ffffff", border: "#303943" };
+          card.style.setProperty("background-color", cardTone.bg, "important");
+          card.style.setProperty("color", cardTone.fg, "important");
+          card.style.setProperty("border-color", cardTone.border, "important");
+
           card.setAttribute("aria-label", item.code + (qty ? ", quantity " + qty : ""));
           const code = document.createElement("strong");
           code.className = "pos-code-label";
