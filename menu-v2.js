@@ -120,10 +120,10 @@
       const visual=document.createElement("div");
       visual.className="product-visual";
       const photo=document.createElement("img");
-      photo.src="./assets/burger-placeholder.webp";
-      photo.alt="Barameel burger product photo placeholder for "+name;
+      photo.src="./assets/assets/menu-products/"+(productImages[code]||"c01-corvette-crunch.webp");
+      photo.alt=name+" — Barameel product photo";
       photo.loading="lazy";
-      photo.onerror=()=>{photo.onerror=null;photo.src="./assets/assets/menu-products/c01-corvette-crunch.webp";};
+      photo.onerror=()=>{photo.onerror=null;photo.src="./assets/burger-placeholder.webp";};
       photo.decoding="async";
       visual.append(photo);
 
