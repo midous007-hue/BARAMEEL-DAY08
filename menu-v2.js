@@ -22,6 +22,18 @@
     S01:"s01-nevado.webp",V01:"v01-nano-volt.webp",V02:"v02-super-volt.webp",V03:"v03-mega-volt.webp",V04:"v04-loaded.webp",V05:"v05-phantom.webp",V06:"v06-signal.webp",
     D01:"d01-volume.webp",T01:"t01-tamtam.webp"
   };
+  const productBadges = {
+    C01:"Retro Corvette Crunch Badge.webp",F01:"Flying Dutchman Retro Capsule Sign.webp",
+    F02:"Retro Powerbomb Badge.webp",F03:"Retro Tectonic Badge Logo.webp",
+    G01:"Magma Retro Badge Logo.webp",G02:"Retro Magma Plus Badge.webp",
+    K01:"Retro Kiko Badge Logo.webp",K02:"Retro CARGO BEEF Badge.webp",K03:"Cargo Crispy Retro Badge.webp",
+    M01:"Retro GHOURI Striped Badge.webp",R01:"Retro Piston Beef Badge.webp",
+    R02:"Nitro Chick Retro Racing Badge.webp",R03:"Retro Crunch Shift Badge.webp",
+    R04:"Retro Torpedo Wrap Badge.webp",R05:"Retro Richter Badge Logo.webp",
+    T01:"TAMTAM Retro Purple Capsule Logo.webp",V02:"Super Volt Retro Badge.webp",
+    V03:"Mega Volt Retro Badge.webp",V04:"Retro Loaded Badge Logo.webp",
+    V05:"Retro PHANTOM Capsule Badge.webp",V06:"Retro Signal Bubble Banner.webp"
+  };
   const markDenominations = [1000,500,200,100,50,20];
   function markPieces(value){
     let remaining = Number(value)||0;
@@ -66,11 +78,16 @@
   const allItems = new Map();
 
   const familyArt = {
-    C:"menu-category-retro-crunchers.webp",F:"menu-category-fried-burgers.webp",
-    G:"menu-category-baked-fills.webp",K:"menu-category-baked-fills.webp",
-    M:"menu-category-ice-cream.webp",R:"menu-category-wraps.webp",
-    S:"menu-category-ice-cream.webp",V:"menu-category-fries.webp",
-    D:"menu-category-drinks.webp",T:"menu-category-banner.webp"
+    C:"./assets/Retro Corn Dogs Menu Banner.webp",
+    F:"./assets/Crispy Fried Burgers Retro Banner.webp",
+    G:"./assets/Retro Magma Chicken Banner.webp",
+    K:"./assets/Retro Kiko & Cargo Crispy Bites Banner.webp",
+    M:"./assets/menu-families-home/menu-category-banner.webp",
+    R:"./assets/Retro Diner Wraps Banner.webp",
+    S:"./assets/menu-families-home/menu-category-ice-cream.webp",
+    V:"./assets/Retro Golden Fries Banner.webp",
+    D:"./assets/menu-families-home/menu-category-drinks.webp",
+    T:"./assets/menu-families-home/menu-category-banner.webp"
   };
   const familyCopy = {
     C:"Golden, crispy corn dogs with a big Barameel attitude.",
@@ -94,7 +111,8 @@
     heading.className="family-heading";
     const art=document.createElement("img");
     art.className="family-art";
-    art.src="./assets/menu-families-home/"+(familyArt[family.code]||"menu-category-banner.webp");
+    art.src=familyArt[family.code]||"./assets/menu-families-home/menu-category-banner.webp";
+    heading.classList.toggle("has-artwork",Boolean(familyArt[family.code]&&!familyArt[family.code].includes("/menu-families-home/")));
     art.alt="";
     const copy=document.createElement("div");
     copy.className="family-heading-copy";
@@ -137,7 +155,13 @@
       const codeEl=document.createElement("span");
       codeEl.className="product-code";
       codeEl.textContent=code;
-      titleRow.append(nameEl,codeEl);
+      const badgeArt=document.createElement("img");
+      badgeArt.className="product-name-art";
+      badgeArt.alt=name;
+      badgeArt.decoding="async";
+      if(productBadges[code]) badgeArt.src="./assets/"+productBadges[code];
+      else badgeArt.hidden=true;
+      titleRow.append(nameEl,badgeArt,codeEl);
 
       const description=document.createElement("p");
       description.className="product-description";
@@ -169,15 +193,12 @@
       const breakdown=document.createElement("div");
       breakdown.className="marks-breakdown";
       breakdown.setAttribute("aria-label","Marks denomination breakdown");
-      const markPositions={20:"0% 0%",50:"50% 0%",100:"100% 0%",200:"0% 100%",500:"50% 100%",1000:"100% 100%"};
       markPieces(marks).forEach(value=>{
         const token=document.createElement("span");
         token.className="mark-token";
-        token.setAttribute("role","img");
-        token.setAttribute("aria-label",value+" Mark");
-        token.title=value+" MARK";
-        token.style.backgroundImage="url('./assets/assets/mark-coins/mark-coins-sprite.webp')";
-        token.style.backgroundPosition=markPositions[value]||"0% 0%";
+        token.setAttribute("aria-hidden","true");
+        token.title="Mark denomination placeholder";
+        token.dataset.denomination=String(value);
         breakdown.append(token);
       });
       prices.append(marksPrice,egpPrice,breakdown);
