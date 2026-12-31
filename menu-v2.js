@@ -23,16 +23,35 @@
     D01:"d01-volume.webp",T01:"t01-tamtam.webp"
   };
   const productBadges = {
-    C01:"Retro Corvette Crunch Badge.webp",F01:"Flying Dutchman Retro Capsule Sign.webp",
-    F02:"Retro Powerbomb Badge.webp",F03:"Retro Tectonic Badge Logo.webp",
-    G01:"Magma Retro Badge Logo.webp",G02:"Retro Magma Plus Badge.webp",
-    K01:"Retro Kiko Badge Logo.webp",K02:"Retro CARGO BEEF Badge.webp",K03:"Cargo Crispy Retro Badge.webp",
-    M01:"Retro GHOURI Striped Badge.webp",R01:"Retro Piston Beef Badge.webp",
-    R02:"Nitro Chick Retro Racing Badge.webp",R03:"Retro Crunch Shift Badge.webp",
-    R04:"Retro Torpedo Wrap Badge.webp",R05:"Retro Richter Badge Logo.webp",
-    T01:"TAMTAM Retro Purple Capsule Logo.webp",V02:"Super Volt Retro Badge.webp",
-    V03:"Mega Volt Retro Badge.webp",V04:"Retro Loaded Badge Logo.webp",
-    V05:"Retro PHANTOM Capsule Badge.webp",V06:"Retro Signal Bubble Banner.webp"
+    C01:"Retro Corvette Crunch Badge.webp",
+    F01:"Flying Dutchman Retro Capsule Sign.webp",
+    F02:"Retro Powerbomb Capsule Badge.webp",
+    F03:"Retro Tectonic Badge Logo.webp",
+    G01:"Magma Retro Badge Logo.webp",
+    G02:"Retro Magma Plus Badge.webp",
+    K01:"Retro Kiko Badge Logo.webp",
+    K02:"Retro CARGO BEEF Badge.webp",
+    K03:"Cargo Crispy Retro Badge.webp",
+    M01:"Retro GHOURI Striped Badge.webp",
+    R01:"Retro Piston Beef Badge.webp",
+    R02:"Nitro Chick Retro Racing Badge.webp",
+    R03:"Retro Crunch Shift Badge.webp",
+    R04:"Retro Torpedo Wrap Badge.webp",
+    R05:"Retro Richter Capsule Badge.webp",
+    T01:"TAMTAM Retro Purple Capsule Logo.webp",
+    V02:"Super Volt Retro Badge.webp",
+    V03:"Mega Volt Retro Badge.webp",
+    V04:"Retro Loaded Badge Logo.webp",
+    V05:"Retro PHANTOM Capsule Badge.webp",
+    V06:"Retro Signal Bubble Banner.webp"
+  };
+  const markBadgeArt = {
+    250:"Retro Comic 250 Marks Badge.webp",
+    350:"350 Marks Retro Badge.webp",
+    450:"Retro 450 Marks Starburst Badge.webp",
+    550:"Retro 550 Marks Starburst Badge.webp",
+    650:"650 Marks Retro Starburst Badge.webp",
+    750:"Retro 750 Marks Starburst Badge.webp"
   };
   const markDenominations = [1000,500,200,100,50,20];
   function markPieces(value){
@@ -78,16 +97,16 @@
   const allItems = new Map();
 
   const familyArt = {
-    C:"./assets/Retro Corn Dogs Menu Banner.webp",
-    F:"./assets/Crispy Fried Burgers Retro Banner.webp",
-    G:"./assets/Retro Magma Chicken Banner.webp",
-    K:"./assets/Retro Kiko & Cargo Crispy Bites Banner.webp",
-    M:"./assets/menu-families-home/menu-category-banner.webp",
-    R:"./assets/Retro Diner Wraps Banner.webp",
-    S:"./assets/menu-families-home/menu-category-ice-cream.webp",
-    V:"./assets/Retro Golden Fries Banner.webp",
-    D:"./assets/menu-families-home/menu-category-drinks.webp",
-    T:"./assets/menu-families-home/menu-category-banner.webp"
+    C:"./assets/menu-artwork/Retro Corn Dogs Menu Banner.webp",
+    F:"./assets/menu-artwork/Crispy Fried Burgers Retro Banner.webp",
+    G:"./assets/menu-artwork/Retro Magma Chicken Banner.webp",
+    K:"./assets/menu-artwork/Retro Kiko & Cargo Crispy Bites Banner.webp",
+    M:null,
+    R:"./assets/menu-artwork/Retro Diner Wraps Banner.webp",
+    S:null,
+    V:"./assets/menu-artwork/Retro Golden Fries Banner.webp",
+    D:null,
+    T:null
   };
   const familyCopy = {
     C:"Golden, crispy corn dogs with a big Barameel attitude.",
@@ -111,9 +130,14 @@
     heading.className="family-heading";
     const art=document.createElement("img");
     art.className="family-art";
-    art.src=familyArt[family.code]||"./assets/menu-families-home/menu-category-banner.webp";
-    heading.classList.toggle("has-artwork",Boolean(familyArt[family.code]&&!familyArt[family.code].includes("/menu-families-home/")));
-    art.alt="";
+    art.alt=family.name+" family banner";
+    if(familyArt[family.code]){
+      art.src=familyArt[family.code];
+      heading.classList.add("has-artwork");
+    }else{
+      art.hidden=true;
+      heading.classList.add("text-artwork");
+    }
     const copy=document.createElement("div");
     copy.className="family-heading-copy";
     const title=document.createElement("h3");
@@ -159,8 +183,12 @@
       badgeArt.className="product-name-art";
       badgeArt.alt=name;
       badgeArt.decoding="async";
-      if(productBadges[code]) badgeArt.src="./assets/"+productBadges[code];
-      else { badgeArt.hidden=true; nameEl.classList.add("plain-name"); }
+      if(productBadges[code]){
+        badgeArt.src="./assets/menu-artwork/"+productBadges[code];
+      }else{
+        badgeArt.hidden=true;
+        nameEl.classList.add("plain-name");
+      }
       titleRow.append(nameEl,badgeArt,codeEl);
 
       const description=document.createElement("p");
@@ -180,13 +208,23 @@
       actionRow.className="product-action-row";
       const prices=document.createElement("div");
       prices.className="product-prices";
-      const marksPrice=document.createElement("strong");
+      const marksPrice=document.createElement("div");
       marksPrice.className="price-marks";
-      const marksAmount=document.createElement("span");
-      marksAmount.textContent=money(marks);
-      const marksLabel=document.createElement("small");
-      marksLabel.textContent="MARKS";
-      marksPrice.append(marksAmount,marksLabel);
+      const priceArtwork=markBadgeArt[marks];
+      if(priceArtwork){
+        const priceImage=document.createElement("img");
+        priceImage.className="price-marks-art";
+        priceImage.src="./assets/menu-artwork/"+priceArtwork;
+        priceImage.alt=money(marks)+" MARKS";
+        priceImage.decoding="async";
+        marksPrice.append(priceImage);
+      }else{
+        const marksAmount=document.createElement("span");
+        marksAmount.textContent=money(marks);
+        const marksLabel=document.createElement("small");
+        marksLabel.textContent="MARKS";
+        marksPrice.append(marksAmount,marksLabel);
+      }
       const egpPrice=document.createElement("span");
       egpPrice.className="price-egp";
       egpPrice.textContent=money(price)+" EGP";
