@@ -160,7 +160,7 @@
       badgeArt.alt=name;
       badgeArt.decoding="async";
       if(productBadges[code]) badgeArt.src="./assets/"+productBadges[code];
-      else badgeArt.hidden=true;
+      else { badgeArt.hidden=true; nameEl.classList.add("plain-name"); }
       titleRow.append(nameEl,badgeArt,codeEl);
 
       const description=document.createElement("p");
