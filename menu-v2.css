@@ -131,6 +131,6 @@
   .product-description{font-size:12px}
   .ingredients-list{font-size:10px}
   .mark-token{width:26px;height:26px}
-  .quantity-row{min-width:98px}
-  .quantity-control button{width:35px;height:35px;font-size:24px}
+  .quantity-row{min-width:108px}
+  .quantity-control button{width:39px;height:39px;font-size:26px}
 }
