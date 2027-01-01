@@ -5,12 +5,12 @@
     {code:"F",name:"FRIED BURGERS",items:[["F01","FLYING DUTCHMAN",75,750],["F02","POWERBOMB",75,750],["F03","TECTONIC",75,750]]},
     {code:"G",name:"MAGMA",items:[["G01","MAGMA",45,450],["G02","MAGMA PLUS",65,650]]},
     {code:"K",name:"KIKO & CARGO",items:[["K01","KIKO",35,350],["K02","CARGO BEEF",55,550],["K03","CARGO CRISPY",55,550]]},
-    {code:"M",name:"DESSERTS",items:[["M01","GHOURI",45,450]]},
+    {code:"M",name:"BARAMEEL SPECIALS",items:[["M01","GHOURI",45,450],["S01","NEVADO",25,250]]},
     {code:"R",name:"WRAPS",items:[["R01","PISTON BEEF",65,650],["R02","NITRO CHICK",65,650],["R03","CRUNCH SHIFT",65,650],["R04","TORPEDO WRAP",35,350],["R05","RICHTER",65,650]]},
-    {code:"S",name:"ICE CREAM",items:[["S01","NEVADO",25,250]]},
+    
     {code:"V",name:"FRIES",items:[["V01","NANO VOLT",20,200],["V02","SUPER VOLT",35,350],["V03","MEGA VOLT",55,550],["V04","LOADED",55,550],["V05","PHANTOM",55,550],["V06","SIGNAL",55,550]]},
     {code:"D",name:"DRINKS",items:[["D01","VOLUME",20,200]]},
-    {code:"T",name:"UNASSIGNED FAMILY",items:[["T01","TAMTAM",75,750]]}
+    {code:"T",name:"BARAMEEL SIGNATURES",items:[["T01","TAMTAM",75,750]]}
   ];
   const familyIntros = {"C":"Crispy golden corn dogs with a bold Barameel twist — made for a fun, satisfying bite.","F":"Our signature stuffed burgers, packed with rich fillings, melted cheese and a golden crispy finish.","G":"Golden crunchy cones loaded with fries, cheese and bold Barameel flavours.","K":"Kiko & Cargo bring baked pastry creations with generous, savoury fillings.","M":"Sweet Barameel treats with a golden crunch and a rich, indulgent finish.","R":"Big-flavour wraps layered with savoury fillings, signature sauces and satisfying crunch.","S":"Cool, creamy soft serve for a smooth and refreshing sweet finish.","V":"Crispy fries transformed into loaded Barameel favourites, full of flavour.","D":"Refreshing drinks made to complete your Barameel break.","T":"A special Barameel creation from our assorted collection."};
   const descriptions = {"C01":"Sausage and mozzarella, breaded and fried on a stick.","F01":"Beef burger with fries, mozzarella and crispy coating.","F02":"Beef luncheon, sausage and hot dog with melted cheese.","F03":"Chicken luncheon, sausage and shawarma with melted cheese.","G01":"Crispy fried cone filled with fries and cheese.","G02":"Crispy fried cone with fries, protein and cheese.","K01":"Baked patty with fries, sauces and crunchy pickles.","K02":"Baked patty with beef doner, fries and cheese.","K03":"Baked patty with crispy chicken, fries and cheese.","M01":"Golden kunafa roll with sweet filling and syrup.","R01":"Beef doner wrap with fries, cheese and tahini.","R02":"Chicken shawarma wrap with fries, cheese and garlic.","R03":"Crispy chicken wrap with fries, cheese and ranch.","R04":"Fries wrap with pickles and creamy cheddar sauce.","R05":"Crispy goulash rolls filled with minced meat and cheese.","S01":"Chocolate hazelnut soft serve in a cone.","V01":"Golden fries tossed with Barameel seasoning.","V02":"Loaded fries with cheddar, garlic sauce and pickles.","V03":"Large loaded fries with cheddar, garlic sauce and pickles.","V04":"Fries topped with chicken shawarma, cheddar and garlic.","V05":"Fries topped with beef doner, tahini and cheddar.","V06":"Fries topped with crispy chicken and paprika cheddar.","D01":"A refreshing Barameel drink.","T01":"Toasted pastry with a savoury or sweet filling."};
@@ -101,24 +101,24 @@
     F:"./assets/menu-artwork/Crispy Fried Burgers Retro Banner.webp",
     G:"./assets/menu-artwork/Retro Magma Chicken Banner.webp",
     K:"./assets/menu-artwork/Retro Kiko & Cargo Crispy Bites Banner.webp",
-    M:null,
+    M:"./assets/menu-artwork/Barameel Specials Family Banner.svg",
     R:"./assets/menu-artwork/Retro Diner Wraps Banner.webp",
-    S:null,
+
     V:"./assets/menu-artwork/Retro Golden Fries Banner.webp",
-    D:null,
-    T:null
+    D:"./assets/menu-artwork/Drinks Family Banner.svg",
+    T:"./assets/menu-artwork/Barameel Signatures Family Banner.svg"
   };
   const familyCopy = {
     C:"Golden, crispy corn dogs with a big Barameel attitude.",
     F:"Signature beef & chicken burgers, loaded with special sauces and premium toppings.",
     G:"Crunchy, flavour-packed Magma favourites made for big bites.",
     K:"Baked golden pockets packed with generous savoury fillings.",
-    M:"Sweet, golden Barameel treats made for a little indulgence.",
+    M:"Sweet Barameel favourites, from golden kunafa to cool and creamy treats.",
     R:"Big-flavour wraps layered with satisfying fillings and sauces.",
     S:"Cool, creamy soft serve for a smooth sweet finish.",
     V:"Golden and crispy fries with unique Barameel flavours.",
     D:"Refreshing drinks to complete your Barameel break.",
-    T:"Discover more Barameel favourites."
+    T:"Exclusive house creations, made to be remembered."
   };
   families.forEach(family => {
     const section=document.createElement("section");
