@@ -339,3 +339,96 @@
   .quantity-control button{flex-basis:39px;width:39px;height:39px;font-size:26px}
   .quantity-value{font-size:24px}
 }
+
+
+/* Sticky transparent brand header — Bruna + combined Barameel World logo */
+html,body{min-height:100%;overflow-x:clip}
+.app-shell{overflow:clip}
+.app-header.retro-world-header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(125px,27%) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(8px,2vw,22px);
+  min-height:190px;
+  padding:calc(7px + var(--safe-top)) clamp(12px,3vw,30px) 12px;
+  overflow:visible;
+  background:linear-gradient(180deg,#14234f 0%,#14234f 78%,#192c55 100%);
+  border-bottom:7px solid var(--orange);
+  box-shadow:0 7px 16px #14234f35;
+}
+.app-header.retro-world-header:before{
+  z-index:-1;
+  bottom:-30px;
+  height:48px;
+}
+.app-header .bruna-mascot{
+  display:block;
+  width:100%;
+  height:166px;
+  max-width:205px;
+  object-fit:contain;
+  object-position:center bottom;
+  align-self:end;
+  filter:drop-shadow(0 5px 3px #0008);
+}
+.app-header .world-brand-lockup{
+  display:block;
+  justify-self:center;
+  width:min(100%,560px);
+  height:170px;
+  max-height:170px;
+  object-fit:contain;
+  object-position:center;
+  transform:rotate(-1.2deg);
+  filter:drop-shadow(0 5px 3px #0008);
+}
+@media(min-width:900px){
+  .app-header.retro-world-header{
+    min-height:205px;
+    grid-template-columns:minmax(170px,25%) minmax(0,1fr);
+    padding-left:max(26px,calc((100vw - 1120px)/2));
+    padding-right:max(26px,calc((100vw - 1120px)/2));
+  }
+  .app-header .bruna-mascot{height:180px;max-width:220px}
+  .app-header .world-brand-lockup{height:185px;max-height:185px;width:min(100%,590px)}
+}
+@media(max-width:899px){
+  .app-header.retro-world-header{
+    min-height:138px;
+    grid-template-columns:minmax(92px,27%) minmax(0,1fr);
+    gap:5px;
+    padding:calc(5px + var(--safe-top)) 8px 9px;
+  }
+  .app-header .bruna-mascot{height:120px;max-width:150px}
+  .app-header .world-brand-lockup{height:120px;max-height:120px;width:100%}
+}
+@media(max-width:560px){
+  .app-header.retro-world-header{
+    min-height:116px;
+    grid-template-columns:minmax(76px,25%) minmax(0,1fr);
+    gap:4px;
+    padding:calc(4px + var(--safe-top)) 7px 7px;
+    border-bottom-width:5px;
+  }
+  .app-header .bruna-mascot{height:100px;max-width:112px}
+  .app-header .world-brand-lockup{
+    width:100%;
+    height:103px;
+    max-height:103px;
+    transform:rotate(-1deg);
+  }
+}
+@media(max-width:380px){
+  .app-header.retro-world-header{
+    min-height:104px;
+    grid-template-columns:minmax(68px,24%) minmax(0,1fr);
+    padding-left:5px;
+    padding-right:5px;
+  }
+  .app-header .bruna-mascot{height:90px}
+  .app-header .world-brand-lockup{height:91px;max-height:91px}
+}
