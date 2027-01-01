@@ -432,3 +432,45 @@ html,body{min-height:100%;overflow-x:clip}
   .app-header .bruna-mascot{height:90px}
   .app-header .world-brand-lockup{height:91px;max-height:91px}
 }
+
+
+/* Three-piece transparent header composition matching the supplied reference */
+.app-header.retro-world-header{
+  grid-template-columns:minmax(105px,20%) minmax(0,1fr) minmax(112px,25%);
+  gap:clamp(5px,1.4vw,16px);
+}
+.app-header.retro-world-header .bruna-mascot{
+  width:100%;height:166px;max-width:205px;object-fit:contain;object-position:center bottom;
+}
+.app-header.retro-world-header .barameel-logo{
+  width:100%;height:154px;max-height:154px;object-fit:contain;object-position:center;
+  filter:drop-shadow(0 4px 3px #0008);
+}
+.app-header.retro-world-header .world-menu-badge{
+  width:100%;height:150px;max-height:150px;object-fit:contain;object-position:center;
+  transform:rotate(-3deg);filter:drop-shadow(0 4px 3px #0008);
+}
+@media(min-width:900px){
+  .app-header.retro-world-header{grid-template-columns:minmax(170px,20%) minmax(0,1fr) minmax(175px,25%)}
+  .app-header.retro-world-header .bruna-mascot{height:180px}
+  .app-header.retro-world-header .barameel-logo{height:174px;max-height:174px}
+  .app-header.retro-world-header .world-menu-badge{height:168px;max-height:168px}
+}
+@media(max-width:899px){
+  .app-header.retro-world-header{grid-template-columns:minmax(75px,20%) minmax(0,1fr) minmax(90px,25%);gap:5px}
+  .app-header.retro-world-header .bruna-mascot{height:118px}
+  .app-header.retro-world-header .barameel-logo{height:105px;max-height:105px}
+  .app-header.retro-world-header .world-menu-badge{height:102px;max-height:102px}
+}
+@media(max-width:560px){
+  .app-header.retro-world-header{grid-template-columns:minmax(58px,20%) minmax(0,1fr) minmax(68px,25%);gap:3px}
+  .app-header.retro-world-header .bruna-mascot{height:94px}
+  .app-header.retro-world-header .barameel-logo{height:86px;max-height:86px}
+  .app-header.retro-world-header .world-menu-badge{height:84px;max-height:84px}
+}
+@media(max-width:380px){
+  .app-header.retro-world-header{grid-template-columns:minmax(52px,19%) minmax(0,1fr) minmax(62px,25%);gap:2px}
+  .app-header.retro-world-header .bruna-mascot{height:86px}
+  .app-header.retro-world-header .barameel-logo{height:78px;max-height:78px}
+  .app-header.retro-world-header .world-menu-badge{height:76px;max-height:76px}
+}
